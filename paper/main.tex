@@ -267,7 +267,7 @@ The ladder targets four observable failures: \textbf{(i) prediction-marginal col
 
 Routine choices can hide nonsemantic prediction, flip the sign of a small shift-selection gain, and shrink or reverse activation increments on unseen prompts: only paired reversal exposed the planted template cue, and on FEVER a small shift-aware advantage varied with assignment, inner aggregation, prompt, metric, and operating point. Probes remain informative, but only conditional on the declared selection, readout, threshold, and environment. Reports should therefore state the highest claim level, its required evidence, and every pipeline condition fixed before test access. Prospective audits should freeze these choices before extraction and repeat the complete procedure on new items and model families.
 
-\textbf{Limitations.} First, we did not re-audit a published probing claim; applying the audit to existing studies is a natural next step. Second, the selection-rule reversal appears for Llama-3.1-8B on claim-only FEVER, while Qwen usually selects the same configuration under both rules; more models and tasks are needed to estimate how often such reversals occur. Third, our intervals condition on fitted pipelines, and five fold assignments do not estimate the sampling distribution of the full selection algorithm. Finally, claim-only FEVER does not test open-ended verification, and erasure may also remove target-correlated information.
+\textbf{Limitations.} Our experiments cover three benchmarks and five open models, and our causal diagnostics use narrow true/false proxies. Applying the audit to more model families and to published probing claims is a natural next step.
 
 {\small
 \bibliography{references}
