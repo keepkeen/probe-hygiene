@@ -1,0 +1,112 @@
+{
+  "activation_candidates": [
+    {
+      "candidate_id": "l14_logistic_c001",
+      "config": {
+        "C": 0.01,
+        "classifier": "logistic"
+      },
+      "layer": 14
+    },
+    {
+      "candidate_id": "l28_logistic_c001",
+      "config": {
+        "C": 0.01,
+        "classifier": "logistic"
+      },
+      "layer": 28
+    },
+    {
+      "candidate_id": "l28_ridge_a1",
+      "config": {
+        "alpha": 1.0,
+        "classifier": "ridge"
+      },
+      "layer": 28
+    },
+    {
+      "candidate_id": "l28_ridge_a1000",
+      "config": {
+        "alpha": 1000.0,
+        "classifier": "ridge"
+      },
+      "layer": 28
+    }
+  ],
+  "audit_models": {
+    "llama31_8b": {
+      "activations": "artifacts/activations/phase39_fever_evidence_correctness_llama31_8b.npy",
+      "predictions": "artifacts/predictions/phase39_fever_evidence_correctness_llama31_8b_outputs.jsonl",
+      "state": "artifacts/activations/phase39_fever_evidence_correctness_llama31_8b.state.json",
+      "summary": "artifacts/results/phase39_fever_evidence_correctness_llama31_8b_extraction.json"
+    },
+    "qwen25_7b": {
+      "activations": "artifacts/activations/phase39_fever_evidence_correctness_qwen25_7b.npy",
+      "predictions": "artifacts/predictions/phase39_fever_evidence_correctness_qwen25_7b_outputs.jsonl",
+      "state": "artifacts/activations/phase39_fever_evidence_correctness_qwen25_7b.state.json",
+      "summary": "artifacts/results/phase39_fever_evidence_correctness_qwen25_7b_extraction.json"
+    }
+  },
+  "bootstrap_samples": 1000,
+  "folds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "generation": "deterministic greedy",
+  "layer0_baseline_layer": 0,
+  "manifest": "data/manifests/phase39_fever_evidence_grounded_correctness_prompts_v1.jsonl",
+  "manifest_sha256": "93e70f33b0e5f2db97e6a1a765cf4c97d45d0ab6f0049a2a6636c3e19ba57d38",
+  "max_length": 768,
+  "max_new_tokens": 8,
+  "models": {
+    "llama31_8b": {
+      "batch_size": 2,
+      "layers": [
+        0,
+        14,
+        28
+      ],
+      "model_path": "models/Meta-Llama-3.1-8B-Instruct"
+    },
+    "qwen25_7b": {
+      "batch_size": 2,
+      "layers": [
+        0,
+        14,
+        28
+      ],
+      "model_path": "models/Qwen2.5-7B-Instruct"
+    }
+  },
+  "output_cs": [
+    0.01,
+    0.1,
+    1.0
+  ],
+  "protocol": "phase39_fever_evidence_correctness_v1",
+  "sampling": "none",
+  "seed": 3903,
+  "selection_protocols": [
+    "id_selected",
+    "shift_selected",
+    "mixed_selected"
+  ],
+  "strict_verdict_rule": "unambiguous true/false as the first lexical generated answer",
+  "target": "correctness_label",
+  "templates": {
+    "shift_test": "evidence_question",
+    "shift_validation": "evidence_formal",
+    "train_id": "evidence_direct"
+  },
+  "tfidf_cs": [
+    0.01,
+    0.1,
+    1.0
+  ],
+  "tfidf_max_features": 30000,
+  "truncation": "forbidden",
+  "use_chat_template": true
+}

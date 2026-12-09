@@ -1,0 +1,122 @@
+\begin{center}
+\begin{minipage}{\textwidth}
+\centering
+\refstepcounter{table}
+\label{tab:supp-factorial-selection}
+{\small Table~\thetable: Complete factorial selected-configuration frequencies. Counts sum to five within each model, run, and selection protocol.\par}
+\vspace{0.55em}
+\begin{minipage}[t]{0.495\textwidth}
+\vspace{0pt}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{1.5pt}
+\renewcommand{\arraystretch}{0.98}
+\textbf{(a) Llama-3.1-8B}\\[0.35em]
+\begin{tabular}{@{}llrlrl@{}}
+\toprule
+Select & Readout & Layer & Classifier & Reg. & Folds \\
+\midrule
+\multicolumn{6}{l}{\emph{Joint readout selection}} \\
+ID-only & Claim final & 14 & logistic & C=0.01 & 3 \\
+ID-only & Last prompt & 14 & ridge & alpha=1000 & 1 \\
+ID-only & Last prompt & 20 & ridge & alpha=1000 & 1 \\
+three-shift & Claim final & 14 & logistic & C=0.01 & 1 \\
+three-shift & Claim final & 20 & ridge & alpha=1000 & 2 \\
+three-shift & Mean claim & 14 & logistic & C=0.01 & 2 \\
+\addlinespace[0.35em]
+\multicolumn{6}{l}{\emph{Layer 0 input baseline}} \\
+ID-only & Mean claim & 0 & logistic & C=0.01 & 1 \\
+ID-only & Mean claim & 0 & ridge & alpha=1000 & 1 \\
+ID-only & Mean prompt & 0 & logistic & C=0.01 & 3 \\
+three-shift & Mean claim & 0 & logistic & C=0.01 & 3 \\
+three-shift & Mean claim & 0 & logistic & C=0.1 & 1 \\
+three-shift & Mean claim & 0 & ridge & alpha=1000 & 1 \\
+\addlinespace[0.35em]
+\multicolumn{6}{l}{\emph{Final-claim token}} \\
+ID-only & Claim final & 14 & logistic & C=0.01 & 3 \\
+ID-only & Claim final & 20 & logistic & C=0.01 & 1 \\
+ID-only & Claim final & 20 & ridge & alpha=1000 & 1 \\
+three-shift & Claim final & 14 & logistic & C=0.01 & 1 \\
+three-shift & Claim final & 20 & logistic & C=0.01 & 1 \\
+three-shift & Claim final & 20 & ridge & alpha=1000 & 3 \\
+\addlinespace[0.35em]
+\multicolumn{6}{l}{\emph{Last-prompt token; three-shift effects excluded}} \\
+ID-only & Last prompt & 14 & ridge & alpha=1000 & 3 \\
+ID-only & Last prompt & 20 & logistic & C=0.01 & 1 \\
+ID-only & Last prompt & 20 & ridge & alpha=1000 & 1 \\
+three-shift & Last prompt & 14 & logistic & C=0.01 & 1 \\
+three-shift & Last prompt & 14 & logistic & C=0.1 & 1 \\
+three-shift & Last prompt & 32 & linearsvc & C=0.01 & 1 \\
+three-shift & Last prompt & 32 & linearsvc & C=1 & 1 \\
+three-shift & Last prompt & 32 & ridge & alpha=100 & 1 \\
+\addlinespace[0.35em]
+\multicolumn{6}{l}{\emph{Mean-claim span}} \\
+ID-only & Mean claim & 14 & logistic & C=0.01 & 4 \\
+ID-only & Mean claim & 14 & ridge & alpha=1000 & 1 \\
+three-shift & Mean claim & 14 & logistic & C=0.01 & 5 \\
+\addlinespace[0.35em]
+\multicolumn{6}{l}{\emph{Mean-prompt representation}} \\
+ID-only & Mean prompt & 14 & logistic & C=0.01 & 3 \\
+ID-only & Mean prompt & 14 & ridge & alpha=1000 & 1 \\
+ID-only & Mean prompt & 28 & logistic & C=0.01 & 1 \\
+three-shift & Mean prompt & 12 & ridge & alpha=1000 & 2 \\
+three-shift & Mean prompt & 28 & logistic & C=0.01 & 2 \\
+three-shift & Mean prompt & 28 & logistic & C=0.1 & 1 \\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.495\textwidth}
+\vspace{0pt}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{1.5pt}
+\renewcommand{\arraystretch}{0.98}
+\textbf{(b) Qwen2.5-7B}\\[0.35em]
+\begin{tabular}{@{}llrlrl@{}}
+\toprule
+Select & Readout & Layer & Classifier & Reg. & Folds \\
+\midrule
+\multicolumn{6}{l}{\emph{Joint readout selection}} \\
+ID-only & Claim final & 21 & logistic & C=0.01 & 1 \\
+ID-only & Claim final & 21 & ridge & alpha=1000 & 3 \\
+ID-only & Last prompt & 21 & ridge & alpha=1000 & 1 \\
+three-shift & Claim final & 14 & ridge & alpha=1000 & 1 \\
+three-shift & Claim final & 21 & ridge & alpha=1000 & 1 \\
+three-shift & Mean claim & 21 & logistic & C=0.01 & 3 \\
+\addlinespace[0.35em]
+\multicolumn{6}{l}{\emph{Layer 0 input baseline}} \\
+ID-only & Mean claim & 0 & logistic & C=0.01 & 2 \\
+ID-only & Mean prompt & 0 & ridge & alpha=1000 & 3 \\
+three-shift & Mean claim & 0 & logistic & C=0.01 & 4 \\
+three-shift & Mean claim & 0 & ridge & alpha=1000 & 1 \\
+\addlinespace[0.35em]
+\multicolumn{6}{l}{\emph{Final-claim token}} \\
+ID-only & Claim final & 21 & logistic & C=0.01 & 1 \\
+ID-only & Claim final & 21 & ridge & alpha=1000 & 4 \\
+three-shift & Claim final & 14 & ridge & alpha=1000 & 3 \\
+three-shift & Claim final & 21 & ridge & alpha=1000 & 2 \\
+\addlinespace[0.35em]
+\multicolumn{6}{l}{\emph{Last-prompt token}} \\
+ID-only & Last prompt & 21 & ridge & alpha=1000 & 5 \\
+three-shift & Last prompt & 12 & logistic & C=1 & 1 \\
+three-shift & Last prompt & 28 & ridge & alpha=1000 & 4 \\
+\addlinespace[0.35em]
+\multicolumn{6}{l}{\emph{Mean-claim span}} \\
+ID-only & Mean claim & 21 & ridge & alpha=1000 & 5 \\
+three-shift & Mean claim & 14 & logistic & C=0.01 & 1 \\
+three-shift & Mean claim & 21 & logistic & C=0.01 & 4 \\
+\addlinespace[0.35em]
+\multicolumn{6}{l}{\emph{Mean-prompt representation}} \\
+ID-only & Mean prompt & 21 & logistic & C=0.01 & 1 \\
+ID-only & Mean prompt & 21 & ridge & alpha=1000 & 3 \\
+ID-only & Mean prompt & 28 & ridge & alpha=1000 & 1 \\
+three-shift & Mean prompt & 12 & linearsvc & C=0.01 & 1 \\
+three-shift & Mean prompt & 12 & ridge & alpha=1000 & 1 \\
+three-shift & Mean prompt & 21 & logistic & C=0.01 & 1 \\
+three-shift & Mean prompt & 21 & ridge & alpha=1000 & 2 \\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\end{minipage}
+\end{center}

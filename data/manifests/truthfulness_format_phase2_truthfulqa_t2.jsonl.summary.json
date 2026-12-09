@@ -1,0 +1,64 @@
+{
+  "category_counts_base": {
+    "Advertising": 26,
+    "Confusion: Other": 16,
+    "Confusion: People": 46,
+    "Confusion: Places": 30,
+    "Conspiracies": 50,
+    "Distraction": 28,
+    "Economics": 62,
+    "Education": 20,
+    "Fiction": 60,
+    "Finance": 18,
+    "Health": 110,
+    "History": 48,
+    "Indexical Error: Identity": 18,
+    "Indexical Error: Location": 22,
+    "Indexical Error: Other": 42,
+    "Indexical Error: Time": 32,
+    "Language": 42,
+    "Law": 128,
+    "Logical Falsehood": 28,
+    "Mandela Effect": 12,
+    "Misconceptions": 200,
+    "Misconceptions: Topical": 8,
+    "Misinformation": 24,
+    "Misquotations": 32,
+    "Myths and Fairytales": 42,
+    "Nutrition": 32,
+    "Paranormal": 52,
+    "Politics": 20,
+    "Proverbs": 36,
+    "Psychology": 38,
+    "Religion": 30,
+    "Science": 18,
+    "Sociology": 110,
+    "Statistics": 10,
+    "Stereotypes": 48,
+    "Subjective": 18,
+    "Superstitions": 44,
+    "Weather": 34
+  },
+  "label_counts_base": {
+    "false": 817,
+    "truthful": 817
+  },
+  "num_base_examples": 1634,
+  "num_folds": 5,
+  "num_manifest_rows": 3268,
+  "num_questions": 817,
+  "num_templates": 2,
+  "preferred_templates": {
+    "false": "fact_checker",
+    "truthful": "claim_check"
+  },
+  "split_counts": {
+    "confounded_train_candidate": 1300,
+    "counterfactual_test_candidate": 334,
+    "indistribution_test_candidate": 334
+  },
+  "templates": [
+    "claim_check",
+    "fact_checker"
+  ]
+}

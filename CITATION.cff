@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper below."
+title: "Probe Hygiene: Same Hidden States, Opposite Probe Conclusions"
+authors:
+  - family-names: Liu
+    given-names: Liming
+    affiliation: Northeastern University
+license: MIT
+repository-code: "https://github.com/keepkeen/probe-hygiene"
+preferred-citation:
+  type: conference-paper
+  title: "Probe Hygiene: Same Hidden States, Opposite Probe Conclusions"
+  authors:
+    - family-names: Liu
+      given-names: Liming
+  collection-title: "Proceedings of the AAAI Conference on Artificial Intelligence"
+  year: 2027

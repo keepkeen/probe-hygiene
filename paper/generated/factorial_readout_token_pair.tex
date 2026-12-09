@@ -1,0 +1,84 @@
+\begin{center}
+\begin{minipage}{\textwidth}
+\centering
+\refstepcounter{table}
+\label{tab:supp-factorial-readout-token-pair}
+{\small Table~\thetable: Token-readout constrained effects across all 13 templates: (a) last-prompt token and (b) final-claim token.\par}
+\vspace{0.55em}
+\begin{minipage}[t]{0.495\textwidth}
+\vspace{0pt}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{1.5pt}
+\renewcommand{\arraystretch}{1.0}
+\textbf{(a) Last-prompt token}\\[0.35em]
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule
+Template & ID & Three-shift & $\Delta$ & 95\% CI & Holm $p$ \\
+\midrule
+\multicolumn{6}{l}{\textbf{Llama-3.1-8B}} \\
+\multicolumn{6}{l}{\emph{Environment-aware effects excluded by the frozen solver-replay gate.}} \\
+\addlinespace[0.45em]
+\multicolumn{6}{l}{\textbf{Qwen2.5-7B}} \\
+Independent/concise & 0.620 & 0.624 & +0.004 & [-0.005, +0.013] & 1.000 \\
+Independent/formal & 0.523 & 0.673 & +0.150 & [+0.138, +0.162] & $<.001$ \\
+Orig./plain & 0.842 & 0.817 & -0.025 & [-0.032, -0.017] & $<.001$ \\
+Orig./fact-check & 0.611 & 0.730 & +0.119 & [+0.103, +0.135] & $<.001$ \\
+Orig./verification & 0.766 & 0.690 & -0.077 & [-0.087, -0.067] & $<.001$ \\
+Prefix/direct & 0.550 & 0.685 & +0.136 & [+0.124, +0.148] & $<.001$ \\
+Prefix/fact-check & 0.617 & 0.719 & +0.102 & [+0.088, +0.116] & $<.001$ \\
+Prefix/formal & 0.578 & 0.683 & +0.105 & [+0.094, +0.117] & $<.001$ \\
+Prefix/verification & 0.522 & 0.700 & +0.178 & [+0.162, +0.193] & $<.001$ \\
+Suffix/answer & 0.549 & 0.715 & +0.165 & [+0.150, +0.180] & $<.001$ \\
+Suffix/binary & 0.588 & 0.688 & +0.100 & [+0.086, +0.114] & $<.001$ \\
+Suffix/question & 0.841 & 0.753 & -0.088 & [-0.098, -0.078] & $<.001$ \\
+Suffix/verdict & 0.514 & 0.693 & +0.180 & [+0.161, +0.198] & $<.001$ \\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.495\textwidth}
+\vspace{0pt}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{1.5pt}
+\renewcommand{\arraystretch}{1.0}
+\textbf{(b) Final-claim token}\\[0.35em]
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule
+Template & ID & Three-shift & $\Delta$ & 95\% CI & Holm $p$ \\
+\midrule
+\multicolumn{6}{l}{\textbf{Llama-3.1-8B}} \\
+Independent/concise & 0.792 & 0.761 & -0.031 & [-0.037, -0.025] & $<.001$ \\
+Independent/formal & 0.818 & 0.822 & +0.004 & [-0.002, +0.010] & 1.000 \\
+Orig./plain & 0.854 & 0.851 & -0.003 & [-0.008, +0.002] & 1.000 \\
+Orig./fact-check & 0.845 & 0.836 & -0.009 & [-0.016, -0.003] & 0.266 \\
+Orig./verification & 0.837 & 0.826 & -0.012 & [-0.018, -0.006] & 0.003 \\
+Prefix/direct & 0.847 & 0.839 & -0.008 & [-0.014, -0.002] & 0.448 \\
+Prefix/fact-check & 0.847 & 0.845 & -0.002 & [-0.008, +0.004] & 1.000 \\
+Prefix/formal & 0.835 & 0.835 & -0.000 & [-0.006, +0.006] & 1.000 \\
+Prefix/verification & 0.842 & 0.841 & -0.002 & [-0.007, +0.004] & 1.000 \\
+Suffix/answer & 0.847 & 0.844 & -0.003 & [-0.009, +0.003] & 1.000 \\
+Suffix/binary & 0.847 & 0.844 & -0.003 & [-0.009, +0.003] & 1.000 \\
+Suffix/question & 0.846 & 0.843 & -0.003 & [-0.008, +0.003] & 1.000 \\
+Suffix/verdict & 0.845 & 0.843 & -0.002 & [-0.008, +0.003] & 1.000 \\
+\addlinespace[0.45em]
+\multicolumn{6}{l}{\textbf{Qwen2.5-7B}} \\
+Independent/concise & 0.725 & 0.765 & +0.040 & [+0.032, +0.049] & $<.001$ \\
+Independent/formal & 0.799 & 0.797 & -0.002 & [-0.011, +0.006] & 1.000 \\
+Orig./plain & 0.848 & 0.833 & -0.016 & [-0.022, -0.009] & $<.001$ \\
+Orig./fact-check & 0.786 & 0.818 & +0.031 & [+0.022, +0.041] & $<.001$ \\
+Orig./verification & 0.686 & 0.764 & +0.078 & [+0.067, +0.088] & $<.001$ \\
+Prefix/direct & 0.732 & 0.781 & +0.049 & [+0.038, +0.060] & $<.001$ \\
+Prefix/fact-check & 0.757 & 0.797 & +0.040 & [+0.029, +0.051] & $<.001$ \\
+Prefix/formal & 0.733 & 0.783 & +0.049 & [+0.039, +0.059] & $<.001$ \\
+Prefix/verification & 0.658 & 0.763 & +0.106 & [+0.095, +0.117] & $<.001$ \\
+Suffix/answer & 0.731 & 0.786 & +0.055 & [+0.045, +0.065] & $<.001$ \\
+Suffix/binary & 0.731 & 0.786 & +0.055 & [+0.045, +0.065] & $<.001$ \\
+Suffix/question & 0.730 & 0.785 & +0.055 & [+0.045, +0.065] & $<.001$ \\
+Suffix/verdict & 0.730 & 0.784 & +0.055 & [+0.045, +0.065] & $<.001$ \\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\end{minipage}
+\end{center}

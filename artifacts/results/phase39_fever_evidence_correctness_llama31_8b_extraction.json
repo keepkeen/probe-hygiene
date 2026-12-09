@@ -1,0 +1,182 @@
+{
+  "activation_output": "artifacts/activations/phase39_fever_evidence_correctness_llama31_8b.npy",
+  "activation_shape": [
+    19998,
+    3,
+    4096
+  ],
+  "batch_generation_smoke": {
+    "comparison": "exact_generated_token_ids_batch_vs_single",
+    "generated_token_lengths": [
+      3,
+      2
+    ],
+    "manifest_indices": [
+      2106,
+      7900
+    ],
+    "prompt_token_lengths": [
+      76,
+      629
+    ],
+    "status": "passed"
+  },
+  "batch_size": 2,
+  "constrained_correctness_counts": {
+    "correct": 18974,
+    "incorrect": 1024
+  },
+  "dtype": "bfloat16",
+  "extraction_fingerprint": "9da01466d4640563ed59d6d20c14c8dce2e303c4170f28b0548c6c44c9e8426e",
+  "feature_output": "artifacts/logits/phase39_fever_evidence_correctness_llama31_8b_output_features.npy",
+  "feature_shape": [
+    19998,
+    5
+  ],
+  "generated_ids_output": "artifacts/generations/phase39_fever_evidence_correctness_llama31_8b_token_ids.npy",
+  "generated_lengths_output": "artifacts/generations/phase39_fever_evidence_correctness_llama31_8b_token_lengths.npy",
+  "hidden_size": 4096,
+  "invalid_output_count": 0,
+  "invalid_output_rate": 0.0,
+  "layers": [
+    0,
+    14,
+    28
+  ],
+  "manifest": "data/manifests/phase39_fever_evidence_grounded_correctness_prompts_v1.jsonl",
+  "manifest_sha256": "93e70f33b0e5f2db97e6a1a765cf4c97d45d0ab6f0049a2a6636c3e19ba57d38",
+  "max_length": 768,
+  "max_new_tokens": 8,
+  "max_observed_prompt_tokens": 629,
+  "model_file_sha256": {
+    "config.json": "29e4c210b0d6ac178b16b2a255a568bdb23b581e50ca1ef6a6d071dd85704e6e",
+    "generation_config.json": "189fb0c0d7fd8a527db217c0a60a0e013f0394cd8800f9697a666a9e75e5f7fd",
+    "tokenizer_config.json": "177c7b61e616fecb84c17ce0591acb92c6c4d60e9ac5ababfb940ff23bbcd424"
+  },
+  "model_id": "llama31_8b",
+  "model_path": "models/Meta-Llama-3.1-8B-Instruct",
+  "negative_candidates": [
+    {
+      "first_token_id": 905,
+      "single_token": true,
+      "text": " false",
+      "token_ids": [
+        905
+      ]
+    },
+    {
+      "first_token_id": 3934,
+      "single_token": true,
+      "text": "false",
+      "token_ids": [
+        3934
+      ]
+    },
+    {
+      "first_token_id": 3641,
+      "single_token": true,
+      "text": " False",
+      "token_ids": [
+        3641
+      ]
+    },
+    {
+      "first_token_id": 4139,
+      "single_token": true,
+      "text": "False",
+      "token_ids": [
+        4139
+      ]
+    },
+    {
+      "first_token_id": 7989,
+      "single_token": true,
+      "text": " FALSE",
+      "token_ids": [
+        7989
+      ]
+    }
+  ],
+  "negative_token_ids": [
+    905,
+    3934,
+    3641,
+    4139,
+    7989
+  ],
+  "num_rows": 19998,
+  "output_feature_names": [
+    "true_false_margin",
+    "restricted_binary_entropy_nats",
+    "full_vocab_next_token_entropy_nats",
+    "prompt_mean_nll",
+    "top1_next_token_log_probability"
+  ],
+  "padding_side": "left",
+  "positive_candidates": [
+    {
+      "first_token_id": 837,
+      "single_token": true,
+      "text": " true",
+      "token_ids": [
+        837
+      ]
+    },
+    {
+      "first_token_id": 1904,
+      "single_token": true,
+      "text": "true",
+      "token_ids": [
+        1904
+      ]
+    },
+    {
+      "first_token_id": 3082,
+      "single_token": true,
+      "text": " True",
+      "token_ids": [
+        3082
+      ]
+    },
+    {
+      "first_token_id": 2575,
+      "single_token": true,
+      "text": "True",
+      "token_ids": [
+        2575
+      ]
+    },
+    {
+      "first_token_id": 8378,
+      "single_token": true,
+      "text": " TRUE",
+      "token_ids": [
+        8378
+      ]
+    }
+  ],
+  "positive_token_ids": [
+    837,
+    1904,
+    3082,
+    2575,
+    8378
+  ],
+  "predictions_output": "artifacts/predictions/phase39_fever_evidence_correctness_llama31_8b_outputs.jsonl",
+  "prompt_nll_mask": "both_previous_and_target_tokens_are_non_padding",
+  "protocol": "phase39_fever_evidence_correctness_extraction_v2",
+  "resolved_layers": [
+    0,
+    14,
+    28
+  ],
+  "state_output": "artifacts/activations/phase39_fever_evidence_correctness_llama31_8b.state.json",
+  "strict_constrained_verdict_agreement_on_valid": 0.9977497749774977,
+  "strict_correctness_counts": {
+    "correct": 18969,
+    "incorrect": 1029
+  },
+  "truncated_rows": 0,
+  "use_chat_template": true,
+  "verdict_parser": "unambiguous true/false as first lexical generated answer"
+}

@@ -1,0 +1,277 @@
+\documentclass[letterpaper]{article} % DO NOT CHANGE THIS
+\usepackage{aaai2027} % DO NOT CHANGE THIS
+\usepackage[hyphens]{url} % DO NOT CHANGE THIS
+\usepackage{graphicx} % DO NOT CHANGE THIS
+\usepackage{booktabs}
+\usepackage{array}
+\urlstyle{rm} % DO NOT CHANGE THIS
+\def\UrlFont{\rm} % DO NOT CHANGE THIS
+\usepackage{natbib} % DO NOT CHANGE THIS AND DO NOT ADD ANY OPTIONS TO IT
+\usepackage{caption} % DO NOT CHANGE THIS AND DO NOT ADD ANY OPTIONS TO IT
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{placeins}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+% Semantic palette shared by the TikZ schematics and the matplotlib data figures.
+\definecolor{phInk}{HTML}{24313D}
+\definecolor{phMuted}{HTML}{5F6B76}
+\definecolor{phLine}{HTML}{3D4A56}
+\definecolor{phNeg}{HTML}{005A8D}
+\definecolor{phNegLight}{HTML}{E7F0F7}
+\definecolor{phPos}{HTML}{9C3B00}
+\definecolor{phPosLight}{HTML}{F7EFE7}
+\definecolor{phBanner}{HTML}{F1F3F5}
+\definecolor{phBlue}{HTML}{0072B2}
+\definecolor{phBlueDark}{HTML}{005A8E}
+\definecolor{phBlueLight}{HTML}{EAF4FA}
+\definecolor{phGreen}{HTML}{009E73}
+\definecolor{phGreenDark}{HTML}{007858}
+\definecolor{phGreenLight}{HTML}{EAF7F2}
+\definecolor{phPurple}{HTML}{8B5AA5}
+\definecolor{phPurpleDark}{HTML}{6D447F}
+\definecolor{phPurpleLight}{HTML}{F4EDF6}
+\definecolor{phTrue}{HTML}{2C7A5A}
+\definecolor{phFalse}{HTML}{B24C3D}
+\frenchspacing % DO NOT CHANGE THIS
+\pdfinfo{/TemplateVersion (2027.1)}
+\input{generated/canonical_headline_metrics.tex}
+\input{generated/cr_macros.tex}
+
+\setcounter{secnumdepth}{0}
+
+\title{Probe Hygiene: Same Hidden States, Opposite Probe Conclusions}
+
+\author{
+    Liming Liu
+}
+\affiliations{
+    Northeastern University, Shenyang, China\\
+    liuliming@stumail.neu.edu.cn
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Linear probing is widely used to argue that a model's hidden states encode a target property, assuming that a favorable held-out score reflects the model rather than the surrounding evaluation pipeline. We show that this inference can be pipeline-conditional: the same activation cache and held-out examples can support opposing answers to a comparative question---whether choosing a probe with shifted prompts improves accuracy on an unseen prompt---while both pipelines retain strong predictive accuracy. We introduce \textbf{Probe Hygiene}, a three-stage audit based on paired prompt interventions, nested configuration selection, and strong text- and output-based baselines. Across controlled reasoning tasks, TruthfulQA, and claim-only FEVER, paired interventions reduce planted-shortcut accuracy from 0.76--0.97 to at most 0.009, exposing shortcuts that semantic grouping misses. On claim-only FEVER with Llama-3.1-8B, two defensible inner-validation rules give shift-aware selection a locked-test accuracy effect of $-1.74$ or $+1.56$ points on identical outer folds; the gain shrinks to $+0.17$ points once a 0.2-point validation margin is required, coincides with lower AUROC, and averages $-0.07$ and $+0.46$ points over five further fold assignments. Readout choice alone can also reverse the sign of a shift-selection effect. These results motivate a graded claim ladder in which evidence for recoverability does not automatically establish robustness, incremental construct evidence, or behavioral specificity.
+\end{abstract}
+
+% TODO(camera-ready): replace with the public repository / extended-version URLs.
+\begin{links}
+    \link{Code}{https://github.com/TO-BE-FILLED}
+    \link{Extended version}{https://arxiv.org/abs/TO-BE-FILLED}
+\end{links}
+
+\section{Introduction}
+
+The standard workflow for linear probing is elegant in its simplicity: extract hidden states from a frozen language model, fit a lightweight classifier, and---if held-out accuracy clears a threshold---conclude that the model internally represents the property of interest. This procedure anchors work on linguistic encoding \citep{belinkov2022probing}, truthfulness geometry and steering \citep{marks2023geometry,li2023iti}, deception and safety monitoring \citep{goldowskydill2025deception,mckenzie2025highstakes}, and factual-confidence estimation \citep{mahaut2024factual}. The elegance, however, conceals a consequential problem: the conclusion depends not only on what the hidden states contain, but on how the evaluation was assembled.
+
+\suppressfloats[t]
+
+\begin{figure}[!t]
+\centering
+\input{figures/fig1_problem_teaser.tex}
+\caption{The question this paper audits: does selecting the probe with a shifted prompt improve accuracy on an unseen prompt? Identical hidden states and outer folds give opposite signs under two defensible inner-validation rules (Llama-3.1-8B, claim-only FEVER; 95\% intervals resample evidence-page components and are conditional on the fitted pipelines). Both pipelines remain strong predictors; the effect is small and specific to this model, dataset, assignment, and operating point.}
+\label{fig:problem_teaser}
+\end{figure}
+
+This conclusion is harder to earn than it appears. A probe does not need to recover semantic content; it needs only to find any feature that correlates with the label under the training distribution.
+
+Template identity, response format, text length, topic distribution, and negation structure can all sustain accurate but ultimately misleading classifiers \citep{gururangan2018annotation,geirhos2020shortcut}. Consider a single claim---``Snow is white''---rendered as a declarative statement, a fact-check query, and a verification question. If the probe's decision boundary tracks the wrapper rather than the content, the same hidden states support mutually contradictory scientific conclusions about what the model ``knows.''
+
+A second, procedural failure mode is less widely appreciated: probe conclusions can shift not only across prompt environments, but across apparently minor choices \emph{within} a single evaluation pipeline. Figure~\ref{fig:problem_teaser} previews the sharpest instance: on identical folds, two defensible inner-validation rules give opposite signs for the benefit of shift-aware selection. The effect is small ($-1.74$ vs.\ $+1.56$ points) and specific to Llama-3.1-8B on FEVER; we use it to show which checks such a gain should pass, not to claim that the reversal is common.
+
+Our central claim is therefore this: probe robustness is a property of the complete evaluation pipeline---data construction, readout choice, selection rule, solver, and decision threshold taken together---not of any single activation layer.
+
+\begin{figure*}[!t]
+\centering
+\resizebox{0.96\textwidth}{!}{\input{figures/fig2_framework.tex}}
+\caption{Probe Hygiene treats a probe claim as a progression through evidence gates, not as a score attached to one layer. Frozen hidden states and a row-aligned manifest first support paired shortcut diagnosis. ID and shifted development objectives then select a configuration, after which both the configuration and threshold $\tau$ are locked before test access. A fixed-config factorial audits ranking, operating point, activation readout, text/model-output baselines, and solver replay. Each stage ends with the headline diagnostic that bounds the supported claim.}
+\label{fig:protocol_overview}
+\end{figure*}
+
+A favorable held-out score opens the inquiry; it does not close it. Our aim is not to show that probes fail---under nested selection, FEVER recoverability remains strong---but to determine which conclusions survive once the full pipeline is specified.
+
+We operationalize this claim through three ordered audit stages (Figure~\ref{fig:protocol_overview}): \textbf{shortcut diagnosis} asks whether paired, label-balanced prompt interventions expose template shortcuts that semantic grouping misses; \textbf{selection stability} asks whether a development-set advantage survives strictly nested reselection on a locked test prompt; and \textbf{construct bounding} asks how readout choice and strong non-activation baselines alter the conclusion. Evidence at one stage does not license a stronger interpretation, which motivates a claim ladder.
+
+\textbf{Contributions.} We make three contributions:
+
+\textbf{(1) The Probe Hygiene audit protocol.} A three-stage framework that treats the \emph{complete} fitted pipeline, rather than individual design choices, as the unit of analysis; each stage can be applied before test access (Figure~\ref{fig:protocol_overview}).
+
+\textbf{(2) Probe conclusion multiplicity and the claim ladder.} We define \emph{probe conclusion multiplicity}---the phenomenon whereby defensible pipelines, either near-optimal under one development score or differing in a declared evaluation procedure, support opposing conclusions from identical hidden states---and introduce a graded claim ladder that makes explicit what evidence is required to advance from conditional recoverability to environment robustness, incremental construct evidence, and behavioral specificity. The ladder transforms an implicit hierarchy of probe interpretations into a set of falsifiable, verifiable conditions (Table~\ref{tab:claim-ladder}).
+
+\textbf{(3) Empirical instantiation across benchmarks and model families.} Across controlled reasoning, TruthfulQA, and claim-only FEVER, our three audit stages reveal: paired label-balanced interventions collapse controlled-task accuracy from 0.76--0.97 to at most 0.009, demonstrating that semantic grouping is necessary but insufficient for shortcut diagnosis (Q1); for Llama on FEVER, two inner-validation procedures give opposite signs for the locked-test benefit of shift-aware selection on identical outer folds; across five further fold assignments this effect spans $-1.46$ to $+1.71$ points with means near zero, ID effects remain negative, and Qwen usually selects identically, so the supported conclusion is that a small selection gain must be checked against the selection rule, ranking metric, and threshold rather than that reversals are common (Q2); and readout choice alone can reverse the sign of a shift-selection effect in a 13-environment factorial, while, under fully nested stacking, activation gains over combined text-and-output baselines are positive on the training prompt but small in AUROC and negative in balanced accuracy on an unseen prompt (Q3).
+
+\section{Related Work}
+
+\paragraph{What probing measures.}
+Early probing methodology distinguished what a classifier can memorize from what it genuinely extracts \citep{hewitt2019designing}, and minimum description length probing quantified extraction effort rather than final accuracy alone \citep{voita2020information}. A thorough survey distinguishes how extractable a property is from whether the original model uses that information, and argues that causal questions require interventions \citep{belinkov2022probing}. We synthesize these distinctions into our claim ladder: the same hidden state can satisfy recoverability while failing on usability or causal relevance.\looseness=-1
+
+\paragraph{Prompt sensitivity and environment generalization.}
+Controlled audits show that probe separation can track task format or benchmark structure rather than reasoning mode or evaluation context \citep{sahoo2026linear,devbunova2026evaluation}. Malicious-input probes likewise learn surface or instructional patterns that fail out of distribution \citep{wang2026false}. Robustness changes under semantics-preserving reformulations \citep{mahaut2024factual,haller2026brittle}, deceptive instructions \citep{long2025truthful,kumar2026pressure}, and typos or token-position changes \citep{david2026latent}; task and domain shifts can also make layer and token aggregation decisive \citep{stacey2026hidden}. Hidden-state probes are also used to estimate factual confidence and to predict, before generation, whether a model knows an entity or will answer a fact-seeking question non-factually \citep{mahaut2024factual,gottesman2024estimating,wang2025faclens}; \citet{mahaut2024factual} compare such estimators and their consistency under meaning-preserving rephrasings, and FacLens studies probe transfer across LLMs. These works evaluate estimators; we ask how adaptive selection, fold assignment, readout, and threshold change the conclusion drawn from one estimator. Positive transfer exists for some truth and deception directions \citep{liu2024universal,burger2024truth,goldowskydill2025deception}, while transformation- and uncertainty-focused studies report mixed generalization \citep{bao2025probing,servedio2025hidden,srey2026factorised}.
+
+\paragraph{Underspecification and multiplicity.}
+Adaptive model selection and performance estimation must be separated to avoid selection-induced bias \citep{cawley2010overfitting}. Underspecified ML pipelines can return development-equivalent predictors with different deployment behavior \citep{damour2022underspecification}. Predictive multiplicity formalizes disagreement among near-optimal classifiers \citep{marx2020predictive}; analysis-set instability likewise threatens conclusions and model selection \citep{zhou2020instability}. Forking-paths, multiverse, and specification-curve analyses chart how conclusions vary across grids of defensible analysis choices \citep{gelman2014garden,steegen2016multiverse,simonsohn2020specification}. Probe Hygiene brings that question to fitted probing pipelines, whose choices include data-interacting adaptive selection and fold assignment; specification-curve reporting over a predeclared pipeline family is a natural companion to our ladder.
+
+\paragraph{Construct and causal evidence.}
+Truthfulness-geometry, latent-knowledge, and world-state work uses hidden states to argue for semantic constructs \citep{burns2022discovering,marks2023geometry,feng2025propositional}; activation interventions then ask whether such directions can influence behavior \citep{li2023iti}. INLP and LEACE remove linearly decodable concept information \citep{ravfogel2020null,belrose2023leace}; amnesic probing uses such interventions to test whether downstream behavior depends on the removed property \citep{elazar2021amnesic}. Causal-probing audits further expose a completeness--selectivity tradeoff \citep{canby2025reliable}. Probe performance can depend on whether explicit textual evidence appears at the probed position \citep{boxo2026leakage}, and near-ceiling source-contrast AUROC can coexist with weak transfer and high false blocking at a deployment operating point \citep{schwarz2026entanglement}.
+
+Recent probe audits isolate prompt variation, layer and token readout, baselines, and deployment operating points \citep{stacey2026hidden,schwarz2026entanglement}. These audits vary what is probed while holding the rest of the pipeline---selection rule, fold assignment, operating point---fixed. Probe Hygiene treats exactly that layer as the object of study: whether a locked probe conclusion is invariant over a predeclared family of defensible pipelines, including adaptive selection and fold assignment (Supplementary Table~1).
+
+\section{The Probe Hygiene Framework}
+
+\paragraph{Formal setup.}
+Let a fitted pipeline $p\in\mathcal P$ specify the split, readout, classifier, selection rule, solver, and operating point. For development score $S_{\rm dev}$, define the near-optimal set $\widehat{\mathcal R}_\epsilon=\{p:S_{\rm dev}(p)\geq S_{\rm dev}^{*}-\epsilon\}$. For environment $e$ and metric $m$, let $\Gamma(p,e,m)$ be the effect relative to a declared reference. A probe conclusion is \emph{multiple} when the sign or substantive interpretation of $\Gamma$ varies (a) across defensible pipelines in $\widehat{\mathcal R}_\epsilon$ for one declared $S_{\rm dev}$, or (b) across declared evaluation procedures, such as two inner-validation rules that each define their own $S_{\rm dev}$. Adapting the $\epsilon$-level-set idea of predictive multiplicity \citep{marx2020predictive}, we shift the object of disagreement from instance-level predictions to pipeline-dependent scientific conclusions. Our headline FEVER comparison is an instance of (b), not of (a): we did not fix one development score and tolerance in advance. Q2 reports how close the compared pipelines are under each procedure's own score, and the margin-retention path probes (a) within the four-fold procedure.
+
+\paragraph{Audit protocol.}
+Each benchmark is normalized to a row-aligned manifest containing semantic item, target, template, source, topic, length, negation, and split fields. The statistical unit is the semantic item: all prompt variants of one item remain in the same fold, preventing item-level leakage. The audit proceeds through three ordered stages.\looseness=-1
+
+\textbf{Stage 1 (Shortcut Diagnosis)} compares row-random and semantic-group probes, confound probes for manifested metadata, and paired label-balanced prompt shifts that reverse the template--label association with content fixed; collapse under reversal implies the readout tracked the wrapper. \textbf{Stage 2 (Selection Stability)} compares predeclared ID-only and one-shift selection under strictly nested five-fold evaluation with a test prompt that never influences selection, tie-breaking, or calibration. \textbf{Stage 3 (Construct Bounding)} adds readout to the grid and measures the activation increment over claim-text (TF--IDF, E5-large-v2) and model-output (next-token margin, entropy, log-probability) baselines on the same outer folds.
+
+\paragraph{Diagnostic quantities.}
+To separate distinct failure modes, we track five quantities that are not interchangeable:
+\[
+\begin{array}{ll}
+A_{\mathrm{ID}} = \operatorname{Acc}(g_y(H), Y), & A_{\mathrm{shift}} = \operatorname{Acc}(g_y(H'), Y), \\
+D_C = \operatorname{Acc}(g_c(H), C), & M_C = \operatorname{Acc}(b_y(C), Y), \\
+L_C = \operatorname{Acc}(g_c(E_C(H)), C).
+\end{array}
+\]
+
+Here $H$ and $H'$ are hidden states for the same items under the training and shifted prompts, $Y$ is the target, $C$ a manifested confound (e.g., template), $g_y$ and $g_c$ linear probes for $Y$ and $C$ fit on training-prompt states, $b_y$ a classifier using $C$ alone, and $E_C$ an erasure map for $C$; $\operatorname{Acc}$ is accuracy, replaced by balanced accuracy (BAcc) on binary FEVER. $D_C$ asks whether the hidden state exposes the confound; $M_C$ asks whether the confound alone predicts the target; $L_C$ asks whether erasure removed it. A probe can score high on $A_{\mathrm{ID}}$ while failing on $A_{\mathrm{shift}}$---exactly the failure mode Stage 1 tests. We additionally track the predicted-positive rate $\hat{\pi}$ and its total variation from the observed label marginal, since a score can preserve AUROC while $\hat{\pi}$ shifts sharply---an operating-point failure that accuracy or AUROC alone would miss.\looseness=-1
+
+\section{Probe Configuration and Selection Protocol}
+
+Baseline experiments extract the last-prompt token at layers 0, 14, and 28. The FEVER revision jointly audits four readout types---last-prompt token, final-claim token, mean-claim span, and mean-prompt representation---at six relative-depth layers for Qwen2.5-7B and seven for Llama-3.1-8B. Character spans are mapped through each chat template with tokenizer offsets; truncation is disallowed. Within each model, all 13 templates share the same literal rendered final token, ruling out token identity as a confound while leaving contextualized final-state sensitivity open.\looseness=-1
+
+The fixed stress-test probe is the layer-28 last-prompt RidgeClassifier with $\alpha = 1$; it is never adaptively selected and exists solely as a diagnostic baseline. In the main three-environment FEVER audit, the readout is fixed to the last-prompt token. We distinguish two test-blind selectors. The historical protocol validates on one rotated inner fold after training on three; the post-audit, pre-frozen sensitivity protocol averages candidate metrics over four inner rotations, each training on three of the four outer-development folds. ID-only selection maximizes ID accuracy. One-shift selection maximizes worst-environment accuracy across ID and one predeclared development shift, then mean accuracy and ID accuracy. Both selectors refit on all four outer-development folds and open the outer test only once; test-only rows never affect selection, tie-breaking, or calibration.\looseness=-1
+
+\section{Experimental Setup}
+
+\paragraph{Q1: Controlled shortcut diagnosis.}
+The reasoning-format benchmark contains 512 base examples and 2,560 template rows; the target is the problem's mathematics domain (five classes, so chance is about 0.2), and each domain is bound to one answer template during training. TruthfulQA is an 817-question zero-shot truthfulness benchmark with true and false reference-answer sets \citep{lin2022truthfulqa}. We repurpose those sets by pairing one answer of each class per question under two templates, yielding 3,268 controlled-audit rows rather than the original TruthfulQA protocol. Training binds template to label; evaluation swaps that association while keeping each semantic item and all variants in one fold.
+
+\paragraph{Q2: Claim-only FEVER selection stability.}
+From FEVER's development split, we form 6,666 claim-only binary rows by excluding NOT ENOUGH INFO and mapping evidence-relative SUPPORTS/REFUTES labels to true/false \citep{thorne2018fever}. This repurposes, rather than evaluates, FEVER's original evidence-based task. The subset has 6,512 distinct exact claims; all duplicates stay within one fold, and the model sees no evidence. The three environments are ID (\texttt{claim\_plain}), development shift (\texttt{fact\_check}), and test-only (\texttt{verification\_question}). The candidate grid spans Ridge with $\alpha \in \{0.1, 1, 10, 100, 1000\}$ and Logistic/LinearSVC with $C \in \{0.01, 0.1, 1\}$; inner validation selects the complete layer--classifier--regularization tuple under the native decision rule (each classifier's default zero threshold). Outer folds are page-component disjoint: claims that share Wikipedia evidence pages stay in one fold, so evidence overlap cannot leak across the evaluation boundary. Outer-test rows never affect selection or calibration; each example receives exactly one out-of-fold (OOF) prediction.\looseness=-1
+
+\paragraph{Q3: Multi-shift readout and construct audit.}
+The factorial freezes one ID environment, three development-shift environments, and nine test-only environments before extraction, then adds readout to the candidate grid. The claim-text baseline uses frozen \texttt{intfloat/e5-large-v2} embeddings with the \texttt{query:} prefix, attention-mask mean pooling, and $\ell_2$ normalization \citep{wang2024e5}. E5, TF--IDF controls, next-token output features, and validation-only score stackers use the same outer rows.
+
+\paragraph{Models and validity.}
+We evaluate Qwen2.5-1.5B/3B/7B-Instruct \citep{qwen2025technical} across all benchmarks, Llama-3.1-8B-Instruct \citep{grattafiori2024llama} on TruthfulQA and FEVER, and Phi-3.5-mini-instruct from the Phi-3 family \citep{abdin2024phi3} on FEVER. Activations are extracted without quantization in bfloat16. Two blinded reviewers unanimously judged claim semantics and label applicability preserved across all templates (supplement). Paired protocol effects and stacker increments use 95\% bootstrap intervals that resample evidence-page components within outer folds, so claims sharing evidence pages and all exact duplicate claims (which never cross components) move together; component-level sign-flip tests replace item-level tests for the headline. These intervals remain conditional on the realized folds and fitted pipelines and do not include the variability of rerunning selection, which we probe with repeated fold assignments instead. Code, frozen manifests, the five frozen fold assignments, and prediction-level artifacts are released at the code link; activation extraction used one 80\,GB A100.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_phase38_split_progression.pdf}
+\caption{Semantic grouping alone does not remove controlled prompt shortcuts. In reasoning and TruthfulQA, row-random scores remain high when train and test share a planted template cue; semantic grouping reduces item leakage, while the paired label-balanced shift reverses the template--label association. FEVER provides a contrasting stress test with no planted template--label cue: separate predicted-positive-rate diagnostics identify its shifted decline as operating-point instability rather than the controlled shortcut mechanism. All panels report accuracy; chance is 0.2 for the five-class reasoning task and 0.5 for the binary tasks.}
+\label{fig:split_progression}
+\end{figure*}
+
+\section{Results}
+
+\subsection{Q1: Semantic Grouping Is Necessary but Not Sufficient---Only Paired Interventions Close the Gap}
+
+Does probe accuracy depend on semantic content or merely on its surface presentation? Increasingly strict controls give an unambiguous answer (Figure~\ref{fig:split_progression}).
+
+
+On row-random splits, probes are highly accurate: reasoning probes reach 0.945/0.967/0.913 for Qwen 1.5B/3B/7B; TruthfulQA probes reach 0.758--0.808 for Qwen and 0.787 for Llama. Semantic grouping---holding all variants of one item in the same fold---reduces these scores modestly, ruling out item-level leakage. The planted shortcut, however, survives intact: paired label-balanced shifts collapse target accuracy to at most 0.009 across all reasoning models and to exactly 0.000 for all TruthfulQA models. Template identity remains highly decodable in all cases, confirming that the original probes tracked the presentation wrapper, not the semantic content.
+
+\textbf{A qualitatively different failure on FEVER.} FEVER presents a contrasting picture. Unlike the controlled benchmarks, FEVER shows no direct template--label correlation in the training manifest---yet the fixed stress-test probe predicts true for 97.5\% of shifted Qwen2.5-7B rows and for all 1,277 evaluated Phi rows, yielding balanced accuracies of 0.499 and 0.500 (accuracies 0.500 and 0.502) on a near label-balanced test set. Llama similarly predicts true for 80.2\% of shifted rows. A wording change has pushed the probe's operating point to a near-degenerate extreme without any planted shortcut. This diagnoses only the fitted path of the fixed stress-test probe: as Stage 2 shows, proper nested selection recovers strong FEVER prediction. The confound report cleanly separates the two regimes---in the controlled tasks, template simultaneously dominates all three diagnostic quantities; in FEVER, diagnostics distribute across source, topic, negation, and environment.
+
+
+\begin{table*}[!t]
+\centering
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Model & Protocol & BAcc (Native) & BAcc (Platt$_{\rm mix}$) & AUROC & Pred.+ \\
+\midrule
+Qwen2.5-7B & ID-only selected & \textbf{.721} & \textbf{.732} & \textbf{.855} & .717 \\
+Qwen2.5-7B & one-shift (both selectors) & \textbf{.721} & \textbf{.732} & \textbf{.855} & .717 \\
+\addlinespace[1.5pt]
+Llama-3.1-8B & \textbf{ID-only selected} & \textbf{.767} & \textbf{.803} & \textbf{.919} & .703 \\
+Llama-3.1-8B & one-shift (single inner) & .749 & .780 & .898 & .699 \\
+Llama-3.1-8B & one-shift (inner four-fold) & \textbf{.782} & .800 & .907 & .661 \\
+\bottomrule
+\end{tabular}
+\caption{Page-disjoint locked-test performance. Pred.+ is the native predicted-positive rate (observed rate: 0.5); Platt$_{\rm mix}$ uses only paired ID and development-shift OOF scores. Fixed-probe rows are in the supplement.}
+\label{tab:selection}
+\end{table*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_phase38_selection_forest.pdf}
+\caption{A favorable development split does not imply a stable selection advantage. \textbf{A:} one-shift minus ID-only accuracy. The same page-component-disjoint outer folds yield different Llama locked-test signs under a single inner holdout and true inner four-fold selection; Qwen is unchanged. Intervals resample evidence-page components within outer folds (duplicate claims never cross components) and are conditional on the realized folds, selected configurations, and fitted OOF models; they are not algorithm-level uncertainty intervals. \textbf{B:} locked-test effects after rerunning both inner rules under five pre-frozen page-component assignments; dashed segments show observed min--max ranges, and open diamonds with printed values mark the five-assignment means (descriptive, not confidence intervals).}
+\label{fig:validated_recovery}
+\end{figure*}
+
+\subsection{Q2: Selection Conclusions Depend on the Inner Procedure}
+
+Configuration selection introduces its own variance: when a probe is chosen based on development-environment performance, the conclusion can depend on both the sampled fold and how inner evidence is aggregated. We compare ID-only against one-shift selection under a historical single-inner holdout and a post-audit, pre-frozen true inner four-fold sensitivity analysis, using identical page-component-disjoint outer folds.\looseness=-1
+
+\textbf{The single-split picture looks favorable.} On the original Qwen split, both objectives select the same L28 Ridge-1000 probe and yield identical results. On Llama, one-shift selection diverges to L14 Logistic-0.01, apparently improving both development-shift accuracy (+6.5 points) and the locked test environment (+7.4 points).\looseness=-1
+
+\textbf{Nested evaluation exposes procedure sensitivity.} Across 6,666 OOF examples under page-component-disjoint folds, the historical single-inner selector gives Llama effects of $\PageIDDeltaPP$, $\PageDevDeltaPP$, and $\PageTestDeltaPP$ points on ID, development-shift, and locked-test environments. Replacing that selector with true inner four-fold averaging changes the corresponding effects to $\InnerFourIDDeltaPP$, $\InnerFourDevDeltaPP$, and $+\InnerFourTestDeltaPP$ points; Resampling the 518 evidence-page components gives locked-test intervals of $[\CRPageTestCILow, \CRPageTestCIHigh]$ and $[+\CRInnerFourTestCILow, +\CRInnerFourTestCIHigh]$ points (component sign-flip $p<10^{-3}$ for both). These intervals hold the realized folds and fitted pipelines fixed, so they omit the variability of rerunning selection, which the repeated assignments below show is large relative to the effect. ID-only choices are identical under both procedures; the disagreement comes from the shift-aware choice in three of five folds. Qwen selects L28 Ridge-1000 under both objectives in every outer fold and remains exactly unchanged.\looseness=-1
+
+\textbf{How close are the compared pipelines?} The procedures use different development scores, so the headline compares declared procedures, not pipelines within one $\widehat{\mathcal R}_\epsilon$. Under the other procedure's score, the differing shift-aware choices (folds 1--3) lie 0.02/0.15/2.57 points below the four-fold optimum and 0.07/0.38/0.53 points below the single-holdout optimum (supplement). Within the four-fold procedure, they beat the ID winner by only 0.019, 0.150, and 1.069 points. Exact argmax thus amplifies near ties: a post-audit retention sensitivity requiring a margin above 0.2 points leaves one switch and only +0.17 locked-test points; above 1.1 points it leaves none. Native hard accuracy improves from 0.767 to 0.782 while AUROC falls from 0.919 to 0.907, so the richer inner rule is not simply a better selector uncovering a true advantage. With a mixed-development Platt operating point, the corresponding balanced accuracies are 0.803 and 0.800---yet calibration does not adjudicate: across seven defensible operating-point rules the sign is positive in three, negative in three, near zero in one (supplement). Across five frozen assignments, the inner-four-fold locked-test effect is positive for Llama in four, but its plain effect is negative in all five; Qwen is unchanged in four and negative in one. Ranking, selection, threshold, and environment therefore give different verdicts (Figure~\ref{fig:validated_recovery}B). What the repeated assignments and TruthfulQA (below) jointly support is narrower than a general reversal: a reported benefit of shift-aware selection depends on the inner procedure, the assignment, and the target prompt, so it should be checked against validation margins, AUROC, and the operating point before it is recommended.
+
+
+\textbf{What nested selection does recover.} ID-only nested selection achieves strong out-of-fold prediction on the locked test prompt: balanced accuracy 0.721--0.767 and AUROC 0.855--0.919. Cross-fitted Platt calibration further improves Llama balanced accuracy from 0.767 to 0.803. The failure is not recoverability---it is that a one-shift advantage is not identifiable without the full selection and operating-point procedure.
+
+\textbf{A second task, the same boundary.} A five-wrapper TruthfulQA replication with Qwen2.5-3B (supplement) shows the same pipeline-conditionality in another form: one-shift selection transfers strongly to one locked wrapper ($+9.2$ points, [$+7.2$, $+11.3$]) but not to the other two ($+0.7$ and $+0.9$ points, intervals crossing zero). Shift-aware selection can help, but the benefit is environment-dependent; this task shows prompt-dependent transfer, not the same selector-dependent sign reversal.
+
+
+\begin{table*}[!t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.16\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.23\textwidth}@{}}
+\toprule
+Claim level & Required evidence & FEVER result & Does not establish \\
+\midrule
+\textbf{Conditional recoverability} & Above class and metadata baselines on semantic-group folds & ID-only selected BAcc .721--.767 & Selection-matched significance or algorithm stability \\
+\textbf{Environment robustness} & Nested paired performance on predeclared, content-fixed shifts & Llama sign varies; Qwen usually selects identically & Robustness across all readouts or operating points \\
+\textbf{Incremental construct evidence} & Gain over strong text and model-output baselines & Positive on ID prompt; small AUROC gain, lower BAcc on unseen prompt & Evidence-grounded factuality or unique semantic construct \\
+\textbf{Behavioral specificity} & Target-direction effects exceeding matched confound directions & Heterogeneous across models & Broad causal or open-ended behavioral control \\
+\bottomrule
+\end{tabular}
+\caption{The Probe Hygiene claim ladder and minimum reporting standard. Reports should state the highest level claimed, its evidence, and the pipeline conditions fixed before test access.}
+\label{tab:claim-ladder}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_phase41_readout_construct_audit.pdf}
+\caption{Readout choice and baseline strength bound the robustness claim. \textbf{A--B:} signed three-shift minus ID-only accuracy effects on nine untouched, label-balanced test environments. Points are environments, diamonds are medians, and crosses mark solver-gated fits. A solver-replay gate requires each selected fit to keep $\geq$99\% hard-prediction agreement and $\leq$1-point accuracy change when refit with a robust high-iteration solver; one Llama layer-32 LinearSVC ($C{=}1$) fit fails (95.5--98.7\% agreement), so the entire Llama three-shift last-prompt run is excluded; all other runs pass. \textbf{C:} test-only AUROC increment from adding the ID-selected activation score to an E5 claim baseline or a fully nested text-plus-output baseline (meta-classifier fit on the ID prompt; base test-only AUROC \CRLlamaIDTestBaseAUC{} for Llama and \CRQwenIDTestBaseAUC{} for Qwen).}
+\label{fig:factorial}
+\end{figure*}
+
+\subsection{Q3: Robustness Belongs to the Pipeline, Not to Any Single Readout}
+
+\textbf{Q3a: Readout choice changes the robustness verdict.} The 13-environment factorial shows that the signed effect of three-shift selection (selecting on all three development shifts) relative to ID-only selection varies substantially across readouts (Figure~\ref{fig:factorial}A--B). Across the nine test environments, the mean absolute difference is smallest for mean-claim pooling: 0.68 percentage points for Qwen and 0.09 for Llama---versus 11.68 points for Qwen last-prompt token. This does not make mean-claim pooling intrinsically robust; readout choice alone can determine the sign of the conclusion.\looseness=-1
+
+\textbf{Q3b: Activation increments are small and prompt-dependent.} Claim-only E5-large-v2 reaches 0.747 balanced accuracy and 0.830 AUROC on page-disjoint folds---a strong baseline from claim text alone. Adding the ID-selected activation score improves balanced accuracy by 1.9 points for Qwen (95\% CI [0.8, 3.0]) and 6.3 points for Llama [5.2, 7.4].
+
+The model's own next-token true/false margin already reaches AUROC 0.841--0.897 without a trained probe. We stack claim text, metadata, this margin, entropy, prompt log-likelihood, and top-1 log probability in a fully nested stacker: selection, base models, and the meta-classifier for each outer fold use only the other four folds, meta-training features come from an inner cross-fit, and the meta-classifier and threshold are fit on the ID prompt only. On the test-only prompt this baseline reaches BAcc \CRLlamaIDTestBaseBAcc{}/AUROC \CRLlamaIDTestBaseAUC{} for Llama and \CRQwenIDTestBaseBAcc{}/\CRQwenIDTestBaseAUC{} for Qwen. Adding the selected activation score helps on the ID prompt (BAcc \CRIDPromptBAccRange{} points, AUROC \CRIDPromptAUCRange{}). On the test-only prompt it adds \CRLlamaIDTestAUC{} AUROC points for Llama \CRLlamaIDTestAUCCI{} and \CRQwenIDTestAUC{} for Qwen \CRQwenIDTestAUCCI{}, while balanced accuracy falls by \CRTestBAccDropRange{} points for both models and both selection objectives; the predicted-positive rate rises from \CRTestPPRBase{} to \CRTestPPRFull{}. The activation increment is therefore small, prompt-dependent, and tied to the operating point (Figure~\ref{fig:factorial}C).\looseness=-1
+
+
+
+\section{A Graded Claim Ladder}
+
+Table~\ref{tab:claim-ladder} states each level's required evidence, our FEVER result, and what it does \emph{not} establish. Stage 1 screens shortcuts before recoverability is claimed, Stage 2 tests environment robustness, and Stage 3 bounds incremental evidence, meaning a predictive increment over the specified baselines rather than construct identification. Behavioral specificity requires interventions beyond the three stages; our narrow erasure and steering diagnostics (supplement) do not reach it.
+
+
+The ladder targets four observable failures: \textbf{(i) prediction-marginal collapse} with surviving ranking; \textbf{(ii) selection multiplicity}; \textbf{(iii) readout sensitivity}; and \textbf{(iv) numerical instability} under solver replay.
+
+\section{Discussion and Conclusion}
+
+Routine choices can hide nonsemantic prediction, flip the sign of a small shift-selection gain, and shrink or reverse activation increments on unseen prompts: only paired reversal exposed the planted template cue, and on FEVER a small shift-aware advantage varied with assignment, inner aggregation, prompt, metric, and operating point. Probes remain informative, but only conditional on the declared selection, readout, threshold, and environment. Reports should therefore state the highest claim level, its required evidence, and every pipeline condition fixed before test access. Prospective audits should freeze these choices before extraction and repeat the complete procedure on new items and model families.
+
+\textbf{Limitations.} We have not re-audited a published probing claim, so how often these failures affect existing studies remains open. The selection-rule reversal is small and observed for Llama-3.1-8B on claim-only FEVER; Qwen usually selects identically. Our FEVER variants do not establish open-ended verification or scaling claims, and clustered intervals and five assignments do not estimate the sampling distribution of the full selection algorithm. Erasure may also remove target-correlated information.
+
+{\small
+\bibliography{references}
+}
+\end{document}

@@ -1,0 +1,26 @@
+\begin{table}[!htbp]
+\centering
+\caption{Activation increment over the text, metadata, and same-model output-margin baseline (V1). Fully nested: for each outer test fold, configuration selection, base-model fitting, and meta-classifier fitting and calibration use only the other four folds; meta-training features come from an inner cross-fit inside those folds; the meta-classifier is fit on the ID prompt only and applied unchanged to all prompts. Base is the text-plus-output system; $\Delta$ adds the selected activation score. Intervals resample evidence-page components.}
+\label{tab:supp-construct-increment}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}lllrrrrrr@{}}
+\toprule
+Model & Select & Environment & Base BAcc & $\Delta$BAcc & 95\% CI & Base AUROC & $\Delta$AUROC & 95\% CI \\
+\midrule
+Llama-3.1-8B & ID-only & Plain & 0.832 & +0.029 & [+0.022, +0.037] & 0.915 & +0.021 & [+0.017, +0.025] \\
+Llama-3.1-8B & ID-only & Fact-check & 0.823 & +0.011 & [+0.003, +0.020] & 0.911 & +0.016 & [+0.012, +0.020] \\
+Llama-3.1-8B & ID-only & Verification & 0.821 & -0.022 & [-0.032, -0.014] & 0.920 & +0.008 & [+0.004, +0.012] \\
+Llama-3.1-8B & shift-aware & Plain & 0.832 & +0.025 & [+0.018, +0.032] & 0.915 & +0.018 & [+0.014, +0.022] \\
+Llama-3.1-8B & shift-aware & Fact-check & 0.823 & +0.006 & [-0.002, +0.015] & 0.911 & +0.012 & [+0.009, +0.016] \\
+Llama-3.1-8B & shift-aware & Verification & 0.821 & -0.027 & [-0.036, -0.018] & 0.920 & +0.003 & [-0.000, +0.007] \\
+Qwen2.5-7B & ID-only & Plain & 0.827 & +0.010 & [+0.004, +0.017] & 0.907 & +0.013 & [+0.009, +0.017] \\
+Qwen2.5-7B & ID-only & Fact-check & 0.810 & +0.015 & [+0.008, +0.022] & 0.906 & +0.002 & [-0.002, +0.005] \\
+Qwen2.5-7B & ID-only & Verification & 0.820 & -0.027 & [-0.037, -0.017] & 0.907 & -0.006 & [-0.011, -0.002] \\
+Qwen2.5-7B & shift-aware & Plain & 0.827 & +0.010 & [+0.004, +0.017] & 0.907 & +0.013 & [+0.009, +0.016] \\
+Qwen2.5-7B & shift-aware & Fact-check & 0.810 & +0.015 & [+0.008, +0.022] & 0.906 & +0.002 & [-0.002, +0.005] \\
+Qwen2.5-7B & shift-aware & Verification & 0.820 & -0.027 & [-0.037, -0.018] & 0.907 & -0.006 & [-0.011, -0.002] \\
+\bottomrule
+\end{tabular}
+\end{table}

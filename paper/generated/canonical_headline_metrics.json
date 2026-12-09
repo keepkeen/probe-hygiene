@@ -1,0 +1,188 @@
+{
+  "canonical_fold_protocol": "all_evidence_page_component_disjoint_v2",
+  "headline": {
+    "llama_page_inner4_test_delta_pp": 1.5601560156015601,
+    "llama_page_test_delta_pp": -1.74017401740174,
+    "llama_page_test_id_accuracy": 0.7665766576657665,
+    "llama_page_test_mixed_accuracy": 0.7491749174917491
+  },
+  "historical_single_inner_phase40_repeats": {
+    "audit_phase": "phase40",
+    "eval_template": "verification_question",
+    "models": {
+      "llama31_8b": {
+        "max_pp": 1.7101710171017102,
+        "mean_pp": -0.06600660066006604,
+        "min_pp": -1.8901890189018902
+      },
+      "qwen25_7b": {
+        "max_pp": 0.6000600060006,
+        "mean_pp": -2.427242724272428,
+        "min_pp": -5.925592559255925
+      }
+    },
+    "selection_protocol": "single_inner_holdout"
+  },
+  "llama_canonical_page_component": {
+    "claim_plain": {
+      "conditional_paired_bootstrap_95_pp": [
+        -1.4551455145514551,
+        -0.6900690069006901
+      ],
+      "id_accuracy": 0.8625862586258626,
+      "mixed_accuracy": 0.851935193519352,
+      "mixed_minus_id_pp": -1.065106510651065,
+      "paired_exact_sign_p_holm": 5.12074868352911e-07
+    },
+    "fact_check": {
+      "conditional_paired_bootstrap_95_pp": [
+        -0.9000900090009001,
+        -0.21002100210021002
+      ],
+      "id_accuracy": 0.8226822682268227,
+      "mixed_accuracy": 0.8171317131713172,
+      "mixed_minus_id_pp": -0.555055505550555,
+      "paired_exact_sign_p_holm": 0.023131070595484388
+    },
+    "verification_question": {
+      "conditional_paired_bootstrap_95_pp": [
+        -2.235223522352235,
+        -1.2601260126012601
+      ],
+      "id_accuracy": 0.7665766576657665,
+      "mixed_accuracy": 0.7491749174917491,
+      "mixed_minus_id_pp": -1.74017401740174,
+      "paired_exact_sign_p_holm": 4.473536107850899e-11
+    }
+  },
+  "llama_original_semantic_split": {
+    "fact_check": {
+      "conditional_paired_bootstrap_95_pp": [
+        4.541895066562255,
+        8.45732184808144
+      ],
+      "mixed_minus_id_pp": 6.499608457321848
+    },
+    "verification_question": {
+      "conditional_paired_bootstrap_95_pp": [
+        4.385277995301488,
+        10.33672670321065
+      ],
+      "mixed_minus_id_pp": 7.3610023492560686
+    }
+  },
+  "llama_semantic_group_sensitivity": {
+    "conditional_paired_bootstrap_95_pp": [
+      -5.235523552355235,
+      -3.4653465346534658
+    ],
+    "mixed_minus_id_pp": -4.35043504350435
+  },
+  "phase58_inner4_repeats": {
+    "audit_phase": "phase58",
+    "eval_template": "verification_question",
+    "models": {
+      "llama31_8b": {
+        "max_pp": 1.7101710171017102,
+        "mean_pp": 0.4590459045904591,
+        "min_pp": -1.4551455145514551
+      },
+      "qwen25_7b": {
+        "max_pp": 0.0,
+        "mean_pp": -0.669066906690669,
+        "min_pp": -3.3453345334533453
+      }
+    },
+    "selection_protocol": "true_inner_4fold_cv"
+  },
+  "protocol": "aaai27_canonical_headline_metrics_v2",
+  "sensitivity_fold_protocol": "semantic_group_v2",
+  "sources": {
+    "canonical_page_component": {
+      "path": "artifacts/results/phase38_fever_page_nested_selection_v2.json",
+      "sha256": "b25c61d9e763a8258701d6365872ffd87bb1844f5803cee0310fc1c8138811cf"
+    },
+    "historical_single_inner_phase40_repeats": {
+      "path": "artifacts/results/phase40_fever_repeated_nested_selection_v1.json",
+      "sha256": "92ea28fc50306299a501582f286c542a9fab111dfed9790d1ef4aca5340395b2"
+    },
+    "phase58_inner4_repeats": {
+      "path": "artifacts/results/phase58_fever_repeated_inner4_selection_v1.json",
+      "sha256": "dedec6cf2c1aa1846c0acf09c2c4121a7bc3b8e355eaf9b0b2cfcff419f27bae"
+    },
+    "semantic_sensitivity": {
+      "path": "artifacts/results/phase38_fever_nested_selection_v2.json",
+      "sha256": "018090680b9cfcfe11fa90dc1d7f1952a0b9283ee4873177e574784b943073c5"
+    },
+    "true_inner4_page_component": {
+      "path": "artifacts/results/phase57_fever_page_inner4cv_selection_v1.json",
+      "sha256": "4d792c360eeddd29e9a4fcb3ee35bfcb1896eb4ae7d4487146d2c8f1ecd7a6cf"
+    }
+  },
+  "true_inner4_page_component": {
+    "llama31_8b": {
+      "claim_plain": {
+        "conditional_paired_bootstrap_95_pp": [
+          -1.215121512151215,
+          -0.31503150315031503
+        ],
+        "id_accuracy": 0.8625862586258626,
+        "mixed_accuracy": 0.8549354935493549,
+        "mixed_minus_id_pp": -0.7650765076507651,
+        "paired_exact_sign_p_holm": 0.0055916479940856245
+      },
+      "fact_check": {
+        "conditional_paired_bootstrap_95_pp": [
+          -0.9000900090009001,
+          0.15001500150015
+        ],
+        "id_accuracy": 0.8226822682268227,
+        "mixed_accuracy": 0.8189318931893189,
+        "mixed_minus_id_pp": -0.37503750375037503,
+        "paired_exact_sign_p_holm": 0.682650962243813
+      },
+      "verification_question": {
+        "conditional_paired_bootstrap_95_pp": [
+          0.9750975097509751,
+          2.145214521452145
+        ],
+        "id_accuracy": 0.7665766576657665,
+        "mixed_accuracy": 0.7821782178217822,
+        "mixed_minus_id_pp": 1.5601560156015601,
+        "paired_exact_sign_p_holm": 1.165565736964434e-06
+      }
+    },
+    "qwen25_7b": {
+      "claim_plain": {
+        "conditional_paired_bootstrap_95_pp": [
+          0.0,
+          0.0
+        ],
+        "id_accuracy": 0.8316831683168316,
+        "mixed_accuracy": 0.8316831683168316,
+        "mixed_minus_id_pp": 0.0,
+        "paired_exact_sign_p_holm": 1.0
+      },
+      "fact_check": {
+        "conditional_paired_bootstrap_95_pp": [
+          0.0,
+          0.0
+        ],
+        "id_accuracy": 0.7928292829282928,
+        "mixed_accuracy": 0.7928292829282928,
+        "mixed_minus_id_pp": 0.0,
+        "paired_exact_sign_p_holm": 1.0
+      },
+      "verification_question": {
+        "conditional_paired_bootstrap_95_pp": [
+          0.0,
+          0.0
+        ],
+        "id_accuracy": 0.7205220522052205,
+        "mixed_accuracy": 0.7205220522052205,
+        "mixed_minus_id_pp": 0.0,
+        "paired_exact_sign_p_holm": 1.0
+      }
+    }
+  }
+}

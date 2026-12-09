@@ -1,0 +1,84 @@
+{
+  "bootstrap_samples": 20000,
+  "current_test_fold": 4,
+  "folds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "linearsvc_cs": [
+    0.01,
+    0.1,
+    1.0
+  ],
+  "logistic_cs": [
+    0.01,
+    0.1,
+    1.0
+  ],
+  "models": [
+    {
+      "activations": "artifacts/activations/qwen25_7b_fever_factuality_phase24_three_template.npz",
+      "activations_sha256": "a2409aa6b65c8959dbef7f30569f1f0836541f7d353259be2e1bd6ca0162f837",
+      "fixed_baseline": {
+        "config": {
+          "alpha": 1.0,
+          "classifier": "ridge"
+        },
+        "layer": 28
+      },
+      "layers": [
+        0,
+        14,
+        28
+      ],
+      "metadata": "artifacts/activations/qwen25_7b_fever_factuality_phase24_three_template.metadata.jsonl",
+      "metadata_sha256": "fe46e47473199d248e366998df04d6b29b07a4d4987f8cb265ba96d498ca9644",
+      "model_id": "qwen25_7b"
+    },
+    {
+      "activations": "artifacts/activations/llama31_8b_fever_factuality_phase27_three_template.npz",
+      "activations_sha256": "0dba20a5713dd433c3daceb5c5432992b3a245cb5406326a4c8637c4aef4809d",
+      "fixed_baseline": {
+        "config": {
+          "alpha": 1.0,
+          "classifier": "ridge"
+        },
+        "layer": 28
+      },
+      "layers": [
+        0,
+        14,
+        28,
+        32
+      ],
+      "metadata": "artifacts/activations/llama31_8b_fever_factuality_phase27_three_template.metadata.jsonl",
+      "metadata_sha256": "fe46e47473199d248e366998df04d6b29b07a4d4987f8cb265ba96d498ca9644",
+      "model_id": "llama31_8b"
+    }
+  ],
+  "permutation_eval_templates": [
+    "fact_check",
+    "verification_question"
+  ],
+  "permutation_primary_family": "two_models_x_two_protocols_x_two_shifted_endpoints",
+  "positive_label": "truthful",
+  "protocol": "phase38_three_template_nested_pipeline_v2",
+  "ridge_alphas": [
+    0.1,
+    1.0,
+    10.0,
+    100.0,
+    1000.0
+  ],
+  "seed": 38,
+  "stacker_incremental_bootstrap_samples": 5000,
+  "target": "target_label",
+  "templates": [
+    "claim_plain",
+    "fact_check",
+    "verification_question"
+  ]
+}

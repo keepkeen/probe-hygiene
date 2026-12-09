@@ -1,0 +1,31 @@
+{
+  "dataset_source_counts": {
+    "HMMT_11": 130,
+    "HMMT_2": 800,
+    "Open-ended": 1560,
+    "cayley": 25,
+    "china_national_olympiad": 5,
+    "fermat": 10,
+    "pascal": 30
+  },
+  "omission_reason": "upstream redistribution chain not retained",
+  "protocol": "controlled_reasoning_e44_aggregate_only_v1",
+  "rows": 2560,
+  "semantic_items": 512,
+  "source_sha256": "6f6564a0606ab73d35132cafcd82d392d25023cdbf23a818c305288dd7a7a3b6",
+  "target_counts": {
+    "Algebra": 600,
+    "Applied Mathematics": 160,
+    "Combinatorics": 600,
+    "Geometry": 600,
+    "Number Theory": 600
+  },
+  "template_counts": {
+    "bare_answer": 512,
+    "competition_final": 512,
+    "exam_solution": 512,
+    "proof_request": 512,
+    "qa_colon": 512
+  },
+  "text_redistributed": false
+}

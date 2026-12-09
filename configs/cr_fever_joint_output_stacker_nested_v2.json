@@ -1,0 +1,64 @@
+{
+  "protocol": "cr_nested_joint_text_metadata_full_output_activation_v2",
+  "nested_result": "artifacts/results/phase38_fever_page_nested_selection_v2.json",
+  "metadata": "data/manifests/phase38_fever_all_evidence_page_component_disjoint_v2.jsonl",
+  "sentence_embeddings": "artifacts/embeddings/phase38_fever_e5_large_v2_claims.npy",
+  "sentence_metadata": "artifacts/embeddings/phase38_fever_e5_large_v2_claims.metadata.jsonl",
+  "models": [
+    {
+      "model_id": "llama31_8b",
+      "activations": "artifacts/activations/llama31_8b_fever_factuality_phase27_three_template.npz"
+    },
+    {
+      "model_id": "qwen25_7b",
+      "activations": "artifacts/activations/qwen25_7b_fever_factuality_phase24_three_template.npz"
+    }
+  ],
+  "logit_predictions": {
+    "llama31_8b": "artifacts/predictions/phase38_llama31_8b_logit_page_component_folds_v2_predictions.jsonl",
+    "qwen25_7b": "artifacts/predictions/phase38_qwen25_7b_logit_page_component_folds_v2_predictions.jsonl"
+  },
+  "template_map": {
+    "original_claim_plain": "claim_plain",
+    "original_fact_check": "fact_check",
+    "original_verification_question": "verification_question"
+  },
+  "templates": [
+    "claim_plain",
+    "fact_check",
+    "verification_question"
+  ],
+  "train_template": "claim_plain",
+  "target": "target_label",
+  "positive_label": "truthful",
+  "negative_label": "false",
+  "metadata_hash_dimensions": 32,
+  "tfidf_max_features": 20000,
+  "meta_logistic_c": 1,
+  "bootstrap_samples": 1000,
+  "seed": 3905,
+  "folds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "output_feature_arrays": {
+    "llama31_8b": "artifacts/logits/phase39_fever_factorial_llama31_8b_output_features.npy",
+    "qwen25_7b": "artifacts/logits/phase39_fever_factorial_qwen25_7b_output_features.npy"
+  },
+  "output_feature_manifest": "data/manifests/phase38_fever_template_readout_factorial.jsonl",
+  "output_feature_columns": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "output_feature_names": [
+    "restricted_binary_entropy_nats",
+    "full_vocab_next_token_entropy_nats",
+    "prompt_mean_nll",
+    "top1_next_token_log_probability"
+  ]
+}

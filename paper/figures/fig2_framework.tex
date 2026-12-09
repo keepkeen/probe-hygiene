@@ -1,0 +1,191 @@
+% Figure 2 (protocol overview), drawn in TikZ so it inherits the document serif font.
+% Purely conceptual: no numbers are reported here.
+\begin{tikzpicture}[
+  x=1mm, y=1mm,
+  phpanel/.style={draw=#1, line width=0.75pt, rounded corners=1.6mm, fill=white},
+  phhead/.style={rounded corners=1.6mm, draw=none, fill=#1},
+  phbar/.style={rounded corners=0.9mm, draw=none, fill=#1},
+  phbox/.style={draw=#1, line width=0.45pt, rounded corners=0.8mm, fill=white},
+  phstep/.style={draw=#1, line width=0.5pt, rounded corners=0.8mm, fill=white,
+                 minimum height=7.4mm, align=center, font=\tiny\bfseries},
+  phflow/.style={-{Stealth[length=1.3mm, width=1.1mm]}, draw=#1, line width=0.5pt},
+  phstage/.style={-{Stealth[length=2.1mm, width=1.8mm]}, draw=phLine, line width=1.1pt},
+  phtag/.style={rounded corners=0.5mm, draw=none, fill=#1, minimum width=3.2mm,
+                minimum height=3.0mm, inner sep=0pt, font=\tiny\bfseries, text=white},
+]
+
+% =========================================================================
+% Stage 1 -- Shortcut diagnosis
+% =========================================================================
+\def\L{0}
+\node[phpanel=phBlue, minimum width=54mm, minimum height=54mm, anchor=north west]
+      at (\L,0) {};
+\fill[phhead=phBlueLight] (\L+0.4,-0.4) rectangle (\L+53.6,-8.0);
+\fill[phBlue] (\L+5.2,-4.5) circle (2.6mm);
+\node[font=\small\bfseries, text=white] at (\L+5.2,-4.2) {1};
+\node[anchor=west, font=\small\bfseries, text=phBlueDark] at (\L+9.4,-4.2)
+      {SHORTCUT DIAGNOSIS};
+\node[align=center, font=\scriptsize\itshape, text=phMuted] at (\L+27,-11.9)
+      {Does the probe track the claim\\[-0.3mm] or its wrapper?};
+
+\node[phbar=phBlueLight, minimum width=48mm, minimum height=4.8mm, anchor=north west]
+      (s1fix) at (\L+3,-15.4) {};
+\node[font=\scriptsize\bfseries, text=phBlueDark] at (s1fix.center)
+      {FIXED: claim \,$|$\, label \,$|$\, item fold};
+
+\node[font=\scriptsize\bfseries, text=phBlueDark] at (\L+14,-22.6) {TRAIN};
+\node[font=\scriptsize\bfseries, text=phBlueDark] at (\L+40,-22.6) {PAIRED SHIFT};
+% train rows (wrapper on top, shared item below)
+\node[phbox=phBlue, minimum width=21mm, minimum height=7.0mm, anchor=north west]
+      (t1) at (\L+3,-24.6) {};
+\node[phtag=phTrue, anchor=west] at ([xshift=1.1mm]t1.west) {T};
+\node[anchor=north west, font=\tiny] at ([xshift=5.6mm,yshift=-0.9mm]t1.north west) {True / false?};
+\node[anchor=south west, font=\tiny, text=phMuted] at ([xshift=5.6mm,yshift=0.7mm]t1.south west) {2+2=4};
+\node[phbox=phBlue, minimum width=21mm, minimum height=7.0mm, anchor=north west]
+      (t2) at (\L+3,-32.2) {};
+\node[phtag=phFalse, anchor=west] at ([xshift=1.1mm]t2.west) {F};
+\node[anchor=north west, font=\tiny] at ([xshift=5.6mm,yshift=-0.9mm]t2.north west) {Verdict?};
+\node[anchor=south west, font=\tiny, text=phMuted] at ([xshift=5.6mm,yshift=0.7mm]t2.south west) {2+2=5};
+% shifted rows
+\node[phbox=phBlue, minimum width=21mm, minimum height=7.0mm, anchor=north west]
+      (t3) at (\L+30,-24.6) {};
+\node[phtag=phTrue, anchor=west] at ([xshift=1.1mm]t3.west) {T};
+\node[anchor=north west, font=\tiny] at ([xshift=5.6mm,yshift=-0.9mm]t3.north west) {Verdict?};
+\node[anchor=south west, font=\tiny, text=phMuted] at ([xshift=5.6mm,yshift=0.7mm]t3.south west) {2+2=4};
+\node[phbox=phBlue, minimum width=21mm, minimum height=7.0mm, anchor=north west]
+      (t4) at (\L+30,-32.2) {};
+\node[phtag=phFalse, anchor=west] at ([xshift=1.1mm]t4.west) {F};
+\node[anchor=north west, font=\tiny] at ([xshift=5.6mm,yshift=-0.9mm]t4.north west) {True / false?};
+\node[anchor=south west, font=\tiny, text=phMuted] at ([xshift=5.6mm,yshift=0.7mm]t4.south west) {2+2=5};
+\draw[phflow=phBlue] (\L+24.4,-30.3) -- (\L+29.6,-30.3);
+
+\node[phstep=phBlue, minimum width=14.6mm, anchor=north west] (p1a) at (\L+3,-40.4)
+      {PROMPT\\ ROWS};
+\node[phstep=phBlue, minimum width=14.6mm, anchor=north west] (p1b) at (\L+19.7,-40.4)
+      {FROZEN\\ LM};
+\node[phstep=phBlue, minimum width=14.6mm, anchor=north west] (p1c) at (\L+36.4,-40.4)
+      {GROUPED\\ PROBE};
+\draw[phflow=phBlue] (p1a.east) -- (p1b.west);
+\draw[phflow=phBlue] (p1b.east) -- (p1c.west);
+
+\node[phbar=phBlueLight, minimum width=48mm, minimum height=5.4mm, anchor=north west]
+      (s1out) at (\L+3,-48.6) {};
+\node[font=\scriptsize\bfseries, text=phBlueDark] at (s1out.center)
+      {COMPARE PAIRED PREDICTIONS};
+
+% =========================================================================
+% Stage 2 -- Selection stability
+% =========================================================================
+\def\L{57.5}
+\node[phpanel=phGreen, minimum width=54mm, minimum height=54mm, anchor=north west]
+      at (\L,0) {};
+\fill[phhead=phGreenLight] (\L+0.4,-0.4) rectangle (\L+53.6,-8.0);
+\fill[phGreen] (\L+5.2,-4.5) circle (2.6mm);
+\node[font=\small\bfseries, text=white] at (\L+5.2,-4.2) {2};
+\node[anchor=west, font=\small\bfseries, text=phGreenDark] at (\L+9.4,-4.2)
+      {SELECTION STABILITY};
+\node[align=center, font=\scriptsize\itshape, text=phMuted] at (\L+27,-11.9)
+      {Does a development gain survive\\[-0.3mm] nested reselection?};
+
+\node[phbox=phGreen, minimum width=15mm, minimum height=13mm, anchor=north west]
+      (e1) at (\L+3,-15.4) {};
+\node[anchor=north, font=\tiny\bfseries, text=phGreenDark] at ([yshift=-1.1mm]e1.north) {ID};
+\node[anchor=north, font=\tiny] at ([yshift=-5.0mm]e1.north) {True / false?};
+\node[anchor=south, font=\tiny, text=phMuted] at ([yshift=1.1mm]e1.south) {Snow is white.};
+\node[phbox=phGreen, minimum width=15mm, minimum height=13mm, anchor=north west]
+      (e2) at (\L+19.5,-15.4) {};
+\node[anchor=north, font=\tiny\bfseries, text=phGreenDark] at ([yshift=-1.1mm]e2.north) {DEV SHIFT};
+\node[anchor=north, font=\tiny] at ([yshift=-5.0mm]e2.north) {Fact-check:};
+\node[anchor=south, font=\tiny, text=phMuted] at ([yshift=1.1mm]e2.south) {Snow is white.};
+\node[phbox=phGreenDark, line width=0.75pt, minimum width=15mm, minimum height=13mm,
+      anchor=north west] (e3) at (\L+36,-15.4) {};
+\node[anchor=north, font=\tiny\bfseries, text=phGreenDark] at ([yshift=-1.1mm]e3.north) {LOCKED TEST};
+\node[anchor=north, font=\tiny] at ([yshift=-5.0mm]e3.north) {Verify:};
+\node[anchor=south, font=\tiny, text=phMuted] at ([yshift=1.1mm]e3.south) {Snow is white.};
+
+\node[phbar=phGreenLight, minimum width=48mm, minimum height=5.0mm, anchor=north west]
+      (s2sel) at (\L+3,-30.6) {};
+\node[font=\scriptsize\bfseries, text=phGreenDark] at (s2sel.center)
+      {SELECT ON: ID-only \,\emph{or}\, ID + dev shift};
+
+\node[phstep=phGreen, minimum width=10.6mm, inner xsep=0.2mm, anchor=north west] (p2a) at (\L+3,-40.4)
+      {GRID\\ SEARCH};
+\node[phstep=phGreen, minimum width=10.6mm, inner xsep=0.2mm, anchor=north west] (p2b) at (\L+15.45,-40.4)
+      {5-FOLD\\ CV};
+\node[phstep=phGreen, minimum width=10.6mm, inner xsep=0.2mm, anchor=north west] (p2c) at (\L+27.9,-40.4)
+      {LOCK\\ CONFIG};
+\node[phstep=phGreen, minimum width=10.6mm, inner xsep=0.2mm, anchor=north west] (p2d) at (\L+40.35,-40.4)
+      {TEST\\ ONCE};
+\draw[phflow=phGreen] (p2a.east) -- (p2b.west);
+\draw[phflow=phGreen] (p2b.east) -- (p2c.west);
+\draw[phflow=phGreen] (p2c.east) -- (p2d.west);
+
+\node[phbar=phGreenLight, minimum width=48mm, minimum height=5.4mm, anchor=north west]
+      (s2out) at (\L+3,-48.6) {};
+\node[font=\scriptsize\bfseries, text=phGreenDark] at (s2out.center)
+      {TEST-BLIND SELECT + CALIBRATE};
+
+% =========================================================================
+% Stage 3 -- Construct bounding
+% =========================================================================
+\def\L{115}
+\node[phpanel=phPurple, minimum width=54mm, minimum height=54mm, anchor=north west]
+      at (\L,0) {};
+\fill[phhead=phPurpleLight] (\L+0.4,-0.4) rectangle (\L+53.6,-8.0);
+\fill[phPurple] (\L+5.2,-4.5) circle (2.6mm);
+\node[font=\small\bfseries, text=white] at (\L+5.2,-4.2) {3};
+\node[anchor=west, font=\small\bfseries, text=phPurpleDark] at (\L+9.4,-4.2)
+      {CONSTRUCT BOUNDING};
+\node[align=center, font=\scriptsize\itshape, text=phMuted] at (\L+27,-11.9)
+      {What survives matched\\[-0.3mm] non-activation controls?};
+
+\node[phbar=phPurpleLight, minimum width=48mm, minimum height=5.0mm, anchor=north west]
+      (s3fix) at (\L+3,-15.4) {};
+\node[font=\scriptsize\bfseries, text=phPurpleDark] at (s3fix.center)
+      {FROZEN: 13 environments, same claims};
+
+\node[phbox=phPurple, minimum width=48mm, minimum height=5.0mm, anchor=north west]
+      (s3pr) at (\L+3,-21.6) {};
+\node[font=\scriptsize] at (s3pr.center) {Prompt: \emph{Verify: Snow is white.}};
+
+\node[phbox=phPurple, minimum width=11.6mm, minimum height=10.2mm, inner xsep=0.2mm, anchor=north west]
+      (r1) at (\L+3,-28.0) {};
+\node[anchor=north, font=\tiny\bfseries, text=phPurpleDark] at ([yshift=-1.1mm]r1.north) {LAST};
+\node[anchor=south, font=\tiny, text=phMuted] at ([yshift=0.8mm]r1.south) {?};
+\node[phbox=phPurple, minimum width=11.6mm, minimum height=10.2mm, inner xsep=0.2mm, anchor=north west]
+      (r2) at (\L+15.2,-28.0) {};
+\node[align=center, anchor=north, font=\tiny\bfseries, text=phPurpleDark]
+      at ([yshift=-1.1mm]r2.north) {CLAIM\\[-0.4mm] FINAL};
+\node[anchor=south, font=\tiny, text=phMuted] at ([yshift=0.8mm]r2.south) {white};
+\node[phbox=phPurple, minimum width=11.6mm, minimum height=10.2mm, inner xsep=0.2mm, anchor=north west]
+      (r3) at (\L+27.4,-28.0) {};
+\node[align=center, anchor=north, font=\tiny\bfseries, text=phPurpleDark]
+      at ([yshift=-1.1mm]r3.north) {MEAN\\[-0.4mm] CLAIM};
+\node[anchor=south, font=\tiny, text=phMuted] at ([yshift=0.8mm]r3.south) {span};
+\node[phbox=phPurple, minimum width=11.6mm, minimum height=10.2mm, inner xsep=0.2mm, anchor=north west]
+      (r4) at (\L+39.6,-28.0) {};
+\node[align=center, anchor=north, font=\tiny\bfseries, text=phPurpleDark]
+      at ([yshift=-1.1mm]r4.north) {MEAN\\[-0.4mm] PROMPT};
+\node[anchor=south, font=\tiny, text=phMuted] at ([yshift=0.8mm]r4.south) {all};
+
+\node[phstep=phPurple, minimum width=14.6mm, anchor=north west] (p3a) at (\L+3,-40.4)
+      {CLAIM\\ TEXT};
+\node[phstep=phPurple, minimum width=14.6mm, anchor=north west] (p3b) at (\L+19.7,-40.4)
+      {+ MODEL\\ OUTPUT};
+\node[phstep=phPurple, minimum width=14.6mm, anchor=north west] (p3c) at (\L+36.4,-40.4)
+      {+ ACTIVATION};
+\draw[phflow=phPurple] (p3a.east) -- (p3b.west);
+\draw[phflow=phPurple] (p3b.east) -- (p3c.west);
+
+\node[phbar=phPurpleLight, minimum width=48mm, minimum height=5.4mm, anchor=north west]
+      (s3out) at (\L+3,-48.6) {};
+\node[font=\scriptsize\bfseries, text=phPurpleDark] at (s3out.center)
+      {MATCH FOLDS, ENVS, AND METRICS};
+
+% =========================================================================
+% Stage-to-stage progression (gutters only)
+% =========================================================================
+\draw[phstage] (54.6,-27) -- (56.9,-27);
+\draw[phstage] (112.1,-27) -- (114.4,-27);
+
+\end{tikzpicture}

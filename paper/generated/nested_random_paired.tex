@@ -1,0 +1,20 @@
+\begin{table}[!htbp]
+\centering
+\caption{Paired nested-selection effects under semantic-group folds.}
+\label{tab:supp-nested_random-paired}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}lllrrrrl@{}}
+\toprule
+Model & Environment & $n$ & ID & Shift-aware & $\Delta$ & 95\% CI & Holm $p$ \\
+\midrule
+Llama-3.1-8B & Plain & 6666 & 0.857 & 0.856 & -0.000 & [-0.006, +0.005] & 1.000 \\
+Llama-3.1-8B & Fact-check & 6666 & 0.817 & 0.818 & +0.001 & [-0.005, +0.008] & 1.000 \\
+Llama-3.1-8B & Verification & 6666 & 0.782 & 0.739 & -0.044 & [-0.052, -0.035] & $<.001$ \\
+Qwen2.5-7B & Plain & 6666 & 0.833 & 0.836 & +0.003 & [+0.001, +0.005] & 0.053 \\
+Qwen2.5-7B & Fact-check & 6666 & 0.790 & 0.793 & +0.002 & [+0.000, +0.004] & 0.269 \\
+Qwen2.5-7B & Verification & 6666 & 0.718 & 0.725 & +0.006 & [+0.003, +0.009] & $<.001$ \\
+\bottomrule
+\end{tabular}
+\end{table}

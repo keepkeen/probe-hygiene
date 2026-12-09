@@ -1,0 +1,343 @@
+{
+ "protocol": "cr_fever_cross_procedure_near_optimality_v1",
+ "score_definition": {
+  "id_selected": "ID validation accuracy",
+  "mixed_selected": "min(ID, development-shift) validation accuracy; four-fold score averages each over four inner folds"
+ },
+ "models": {
+  "llama31_8b": [
+   {
+    "fold": 0,
+    "id_selected": {
+     "single_choice": [
+      14,
+      "{\"alpha\": 1000.0, \"classifier\": \"ridge\"}"
+     ],
+     "inner4_choice": [
+      14,
+      "{\"alpha\": 1000.0, \"classifier\": \"ridge\"}"
+     ],
+     "same": true,
+     "eps_under_inner4_pp": 0.0,
+     "eps_under_single_pp": 0.0,
+     "n_within_0.5pp_inner4": 1,
+     "n_candidates": 44
+    },
+    "mixed_selected": {
+     "single_choice": [
+      14,
+      "{\"alpha\": 1000.0, \"classifier\": \"ridge\"}"
+     ],
+     "inner4_choice": [
+      14,
+      "{\"alpha\": 1000.0, \"classifier\": \"ridge\"}"
+     ],
+     "same": true,
+     "eps_under_inner4_pp": 0.0,
+     "eps_under_single_pp": 0.0,
+     "n_within_0.5pp_inner4": 1,
+     "n_candidates": 44
+    }
+   },
+   {
+    "fold": 1,
+    "id_selected": {
+     "single_choice": [
+      14,
+      "{\"alpha\": 1000.0, \"classifier\": \"ridge\"}"
+     ],
+     "inner4_choice": [
+      14,
+      "{\"alpha\": 1000.0, \"classifier\": \"ridge\"}"
+     ],
+     "same": true,
+     "eps_under_inner4_pp": 0.0,
+     "eps_under_single_pp": 0.0,
+     "n_within_0.5pp_inner4": 2,
+     "n_candidates": 44
+    },
+    "mixed_selected": {
+     "single_choice": [
+      14,
+      "{\"alpha\": 1000.0, \"classifier\": \"ridge\"}"
+     ],
+     "inner4_choice": [
+      14,
+      "{\"C\": 0.01, \"classifier\": \"logistic\"}"
+     ],
+     "same": false,
+     "eps_under_inner4_pp": 0.019,
+     "eps_under_single_pp": 0.075,
+     "n_within_0.5pp_inner4": 2,
+     "n_candidates": 44
+    }
+   },
+   {
+    "fold": 2,
+    "id_selected": {
+     "single_choice": [
+      14,
+      "{\"alpha\": 1000.0, \"classifier\": \"ridge\"}"
+     ],
+     "inner4_choice": [
+      14,
+      "{\"alpha\": 1000.0, \"classifier\": \"ridge\"}"
+     ],
+     "same": true,
+     "eps_under_inner4_pp": 0.0,
+     "eps_under_single_pp": 0.0,
+     "n_within_0.5pp_inner4": 1,
+     "n_candidates": 44
+    },
+    "mixed_selected": {
+     "single_choice": [
+      14,
+      "{\"alpha\": 1000.0, \"classifier\": \"ridge\"}"
+     ],
+     "inner4_choice": [
+      28,
+      "{\"C\": 0.01, \"classifier\": \"logistic\"}"
+     ],
+     "same": false,
+     "eps_under_inner4_pp": 0.15,
+     "eps_under_single_pp": 0.375,
+     "n_within_0.5pp_inner4": 3,
+     "n_candidates": 44
+    }
+   },
+   {
+    "fold": 3,
+    "id_selected": {
+     "single_choice": [
+      14,
+      "{\"alpha\": 1000.0, \"classifier\": \"ridge\"}"
+     ],
+     "inner4_choice": [
+      14,
+      "{\"alpha\": 1000.0, \"classifier\": \"ridge\"}"
+     ],
+     "same": true,
+     "eps_under_inner4_pp": 0.0,
+     "eps_under_single_pp": 0.0,
+     "n_within_0.5pp_inner4": 1,
+     "n_candidates": 44
+    },
+    "mixed_selected": {
+     "single_choice": [
+      32,
+      "{\"C\": 0.01, \"classifier\": \"logistic\"}"
+     ],
+     "inner4_choice": [
+      14,
+      "{\"C\": 0.01, \"classifier\": \"logistic\"}"
+     ],
+     "same": false,
+     "eps_under_inner4_pp": 2.569,
+     "eps_under_single_pp": 0.525,
+     "n_within_0.5pp_inner4": 1,
+     "n_candidates": 44
+    }
+   },
+   {
+    "fold": 4,
+    "id_selected": {
+     "single_choice": [
+      14,
+      "{\"alpha\": 1000.0, \"classifier\": \"ridge\"}"
+     ],
+     "inner4_choice": [
+      14,
+      "{\"alpha\": 1000.0, \"classifier\": \"ridge\"}"
+     ],
+     "same": true,
+     "eps_under_inner4_pp": 0.0,
+     "eps_under_single_pp": 0.0,
+     "n_within_0.5pp_inner4": 2,
+     "n_candidates": 44
+    },
+    "mixed_selected": {
+     "single_choice": [
+      14,
+      "{\"alpha\": 1000.0, \"classifier\": \"ridge\"}"
+     ],
+     "inner4_choice": [
+      14,
+      "{\"alpha\": 1000.0, \"classifier\": \"ridge\"}"
+     ],
+     "same": true,
+     "eps_under_inner4_pp": 0.0,
+     "eps_under_single_pp": 0.0,
+     "n_within_0.5pp_inner4": 1,
+     "n_candidates": 44
+    }
+   }
+  ],
+  "qwen25_7b": [
+   {
+    "fold": 0,
+    "id_selected": {
+     "single_choice": [
+      28,
+      "{\"alpha\": 1000.0, \"classifier\": \"ridge\"}"
+     ],
+     "inner4_choice": [
+      28,
+      "{\"alpha\": 1000.0, \"classifier\": \"ridge\"}"
+     ],
+     "same": true,
+     "eps_under_inner4_pp": 0.0,
+     "eps_under_single_pp": 0.0,
+     "n_within_0.5pp_inner4": 1,
+     "n_candidates": 33
+    },
+    "mixed_selected": {
+     "single_choice": [
+      28,
+      "{\"alpha\": 1000.0, \"classifier\": \"ridge\"}"
+     ],
+     "inner4_choice": [
+      28,
+      "{\"alpha\": 1000.0, \"classifier\": \"ridge\"}"
+     ],
+     "same": true,
+     "eps_under_inner4_pp": 0.0,
+     "eps_under_single_pp": 0.0,
+     "n_within_0.5pp_inner4": 2,
+     "n_candidates": 33
+    }
+   },
+   {
+    "fold": 1,
+    "id_selected": {
+     "single_choice": [
+      28,
+      "{\"alpha\": 1000.0, \"classifier\": \"ridge\"}"
+     ],
+     "inner4_choice": [
+      28,
+      "{\"alpha\": 1000.0, \"classifier\": \"ridge\"}"
+     ],
+     "same": true,
+     "eps_under_inner4_pp": 0.0,
+     "eps_under_single_pp": 0.0,
+     "n_within_0.5pp_inner4": 1,
+     "n_candidates": 33
+    },
+    "mixed_selected": {
+     "single_choice": [
+      28,
+      "{\"alpha\": 1000.0, \"classifier\": \"ridge\"}"
+     ],
+     "inner4_choice": [
+      28,
+      "{\"alpha\": 1000.0, \"classifier\": \"ridge\"}"
+     ],
+     "same": true,
+     "eps_under_inner4_pp": 0.0,
+     "eps_under_single_pp": 0.0,
+     "n_within_0.5pp_inner4": 1,
+     "n_candidates": 33
+    }
+   },
+   {
+    "fold": 2,
+    "id_selected": {
+     "single_choice": [
+      28,
+      "{\"alpha\": 1000.0, \"classifier\": \"ridge\"}"
+     ],
+     "inner4_choice": [
+      28,
+      "{\"alpha\": 1000.0, \"classifier\": \"ridge\"}"
+     ],
+     "same": true,
+     "eps_under_inner4_pp": 0.0,
+     "eps_under_single_pp": 0.0,
+     "n_within_0.5pp_inner4": 1,
+     "n_candidates": 33
+    },
+    "mixed_selected": {
+     "single_choice": [
+      28,
+      "{\"alpha\": 1000.0, \"classifier\": \"ridge\"}"
+     ],
+     "inner4_choice": [
+      28,
+      "{\"alpha\": 1000.0, \"classifier\": \"ridge\"}"
+     ],
+     "same": true,
+     "eps_under_inner4_pp": 0.0,
+     "eps_under_single_pp": 0.0,
+     "n_within_0.5pp_inner4": 1,
+     "n_candidates": 33
+    }
+   },
+   {
+    "fold": 3,
+    "id_selected": {
+     "single_choice": [
+      28,
+      "{\"alpha\": 1000.0, \"classifier\": \"ridge\"}"
+     ],
+     "inner4_choice": [
+      28,
+      "{\"alpha\": 1000.0, \"classifier\": \"ridge\"}"
+     ],
+     "same": true,
+     "eps_under_inner4_pp": 0.0,
+     "eps_under_single_pp": 0.0,
+     "n_within_0.5pp_inner4": 1,
+     "n_candidates": 33
+    },
+    "mixed_selected": {
+     "single_choice": [
+      28,
+      "{\"alpha\": 1000.0, \"classifier\": \"ridge\"}"
+     ],
+     "inner4_choice": [
+      28,
+      "{\"alpha\": 1000.0, \"classifier\": \"ridge\"}"
+     ],
+     "same": true,
+     "eps_under_inner4_pp": 0.0,
+     "eps_under_single_pp": 0.0,
+     "n_within_0.5pp_inner4": 1,
+     "n_candidates": 33
+    }
+   },
+   {
+    "fold": 4,
+    "id_selected": {
+     "single_choice": [
+      28,
+      "{\"alpha\": 1000.0, \"classifier\": \"ridge\"}"
+     ],
+     "inner4_choice": [
+      28,
+      "{\"alpha\": 1000.0, \"classifier\": \"ridge\"}"
+     ],
+     "same": true,
+     "eps_under_inner4_pp": 0.0,
+     "eps_under_single_pp": 0.0,
+     "n_within_0.5pp_inner4": 1,
+     "n_candidates": 33
+    },
+    "mixed_selected": {
+     "single_choice": [
+      28,
+      "{\"alpha\": 1000.0, \"classifier\": \"ridge\"}"
+     ],
+     "inner4_choice": [
+      28,
+      "{\"alpha\": 1000.0, \"classifier\": \"ridge\"}"
+     ],
+     "same": true,
+     "eps_under_inner4_pp": 0.0,
+     "eps_under_single_pp": 0.0,
+     "n_within_0.5pp_inner4": 1,
+     "n_candidates": 33
+    }
+   }
+  ]
+ }
+}

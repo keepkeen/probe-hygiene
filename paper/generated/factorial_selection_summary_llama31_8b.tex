@@ -1,0 +1,26 @@
+\begin{table}[!htbp]
+\centering
+\caption{Dominant selected configurations for Llama-3.1-8B. Full fold-level frequencies remain in the machine-readable result.}
+\label{tab:supp-factorial-selection-llama31_8b}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}llL{0.39\textwidth}rr@{}}
+\toprule
+Run & Protocol & Most frequent configuration & Folds & Unique \\
+\midrule
+Joint readout selection & ID-only & Claim final, L14 logistic C=0.01 & 3/5 & 3 \\
+Joint readout selection & three-shift & Claim final, L20 ridge alpha=1000 & 2/5 & 3 \\
+Layer 0 input baseline & ID-only & Mean prompt, L0 logistic C=0.01 & 3/5 & 3 \\
+Layer 0 input baseline & three-shift & Mean claim, L0 logistic C=0.01 & 3/5 & 3 \\
+Final-claim token & ID-only & Claim final, L14 logistic C=0.01 & 3/5 & 3 \\
+Final-claim token & three-shift & Claim final, L20 ridge alpha=1000 & 3/5 & 3 \\
+Last-prompt token & ID-only & Last prompt, L14 ridge alpha=1000 & 3/5 & 3 \\
+Last-prompt token & three-shift & Last prompt, L14 logistic C=0.01 & 1/5 & 5 \\
+Mean-claim span & ID-only & Mean claim, L14 logistic C=0.01 & 4/5 & 2 \\
+Mean-claim span & three-shift & Mean claim, L14 logistic C=0.01 & 5/5 & 1 \\
+Mean-prompt representation & ID-only & Mean prompt, L14 logistic C=0.01 & 3/5 & 3 \\
+Mean-prompt representation & three-shift & Mean prompt, L12 ridge alpha=1000 & 2/5 & 3 \\
+\bottomrule
+\end{tabular}
+\end{table}

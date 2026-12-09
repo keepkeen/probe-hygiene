@@ -1,0 +1,125 @@
+[project]
+name = "probe-hygiene"
+version = "0.1.0"
+description = "Confound-aware audits for LLM hidden-state probes."
+readme = "README.md"
+authors = [{ name = "Liming Liu" }]
+license = { text = "MIT" }
+requires-python = ">=3.8"
+dependencies = [
+  "numpy>=1.24,<2.0",
+  "scikit-learn>=1.3,<1.4",
+  "tqdm>=4.66,<5",
+]
+
+[project.optional-dependencies]
+llm = [
+  "accelerate>=0.30,<1",
+  "safetensors>=0.4,<1",
+  "torch>=2.5,<2.6",
+  "transformers>=4.40,<5",
+]
+dev = [
+  "pytest>=7.4,<8",
+  "ruff>=0.4,<1",
+]
+paper = [
+  "matplotlib>=3.7,<4",
+]
+
+[project.scripts]
+probe-hygiene-build-manifest = "probe_hygiene.manifest:main"
+probe-hygiene-build-fever = "probe_hygiene.fever:main"
+probe-hygiene-build-high-stakes = "probe_hygiene.high_stakes:main"
+probe-hygiene-build-truthfulness = "probe_hygiene.truthfulness:main"
+probe-hygiene-calibration-baselines = "probe_hygiene.calibration_baselines:main"
+probe-hygiene-causal-specificity = "probe_hygiene.causal:main"
+probe-hygiene-extract-activations = "probe_hygiene.activations:main"
+probe-hygiene-generation-steering = "probe_hygiene.generation_steering:main"
+probe-hygiene-fold-rotation-audit = "probe_hygiene.fold_rotation_audit:main"
+probe-hygiene-fever-nested-selection = "probe_hygiene.fever_nested_selection:main"
+probe-hygiene-truthfulqa-nested-selection = "probe_hygiene.truthfulqa_nested_selection:main"
+probe-hygiene-fever-factorial = "probe_hygiene.fever_factorial:main"
+probe-hygiene-fever-factorial-audit = "probe_hygiene.fever_factorial_audit:main"
+probe-hygiene-fever-page-folds = "probe_hygiene.fever_page_folds:main"
+probe-hygiene-fever-permutation-aggregate = "probe_hygiene.fever_permutation_aggregate:main"
+probe-hygiene-fever-sentence-encoder = "probe_hygiene.fever_sentence_encoder:main"
+probe-hygiene-fever-logit-baseline = "probe_hygiene.fever_logit_baseline:main"
+probe-hygiene-fever-joint-output-stacker = "probe_hygiene.fever_joint_output_stacker:main"
+probe-hygiene-fever-score-stacker = "probe_hygiene.fever_score_stacker:main"
+probe-hygiene-fever-joint-output-stacker-nested = "probe_hygiene.fever_joint_output_stacker_nested:main"
+probe-hygiene-fever-template-validity-audit = "probe_hygiene.fever_template_validity_audit:main"
+probe-hygiene-fever-mechanism-audit = "probe_hygiene.fever_mechanism_audit:main"
+probe-hygiene-fever-tokenization-audit = "probe_hygiene.fever_tokenization_audit:main"
+probe-hygiene-fever-convergence-audit = "probe_hygiene.fever_convergence_audit:main"
+probe-hygiene-fever-evidence-grounded = "probe_hygiene.fever_evidence_grounded:main"
+probe-hygiene-fever-evidence-correctness = "probe_hygiene.fever_evidence_correctness:main"
+probe-hygiene-fever-evidence-correctness-extract = "probe_hygiene.fever_evidence_correctness_extract:main"
+probe-hygiene-fever-evidence-correctness-audit = "probe_hygiene.fever_evidence_correctness_audit:main"
+probe-hygiene-fever-repeated-nested-selection = "probe_hygiene.fever_repeated_nested_selection:main"
+probe-hygiene-fever-reviewer-posthoc-audit = "probe_hygiene.fever_reviewer_posthoc_audit:main"
+probe-hygiene-fever-regularization-path-audit = "probe_hygiene.fever_regularization_path_audit:main"
+probe-hygiene-fever-nested-calibration-audit = "probe_hygiene.fever_nested_calibration_audit:main"
+probe-hygiene-fever-nested-provenance-refresh = "probe_hygiene.fever_nested_provenance_refresh:main"
+probe-hygiene-fever-selection-transport = "probe_hygiene.fever_selection_transport:main"
+probe-hygiene-fever-all-candidate-outer-refit = "probe_hygiene.fever_all_candidate_outer_refit:main"
+probe-hygiene-fever-targeted-outer-refit = "probe_hygiene.fever_targeted_outer_refit:main"
+probe-hygiene-fever-probe-multiplicity = "probe_hygiene.fever_probe_multiplicity:main"
+probe-hygiene-fever-probe-stability = "probe_hygiene.fever_probe_stability:main"
+probe-hygiene-fever-probe-confidence-superset = "probe_hygiene.fever_probe_confidence_superset:main"
+probe-hygiene-fever-disagreement-identification = "probe_hygiene.fever_disagreement_identification:main"
+probe-hygiene-fever-disagreement-confidence-audit = "probe_hygiene.fever_disagreement_confidence_audit:main"
+probe-hygiene-fever-disagreement-identification-v3 = "probe_hygiene.fever_disagreement_identification_v3:main"
+probe-hygiene-fever-prospective-templates = "probe_hygiene.fever_prospective_templates:main"
+probe-hygiene-high-stakes-baselines = "probe_hygiene.high_stakes_baselines:main"
+probe-hygiene-high-stakes-group-audit = "probe_hygiene.high_stakes_group_audit:main"
+probe-hygiene-high-stakes-paired-stats = "probe_hygiene.high_stakes_paired_stats:main"
+probe-hygiene-high-stakes-selected-predictions = "probe_hygiene.high_stakes_selected_predictions:main"
+probe-hygiene-high-stakes-threshold-audit = "probe_hygiene.high_stakes_threshold_audit:main"
+probe-hygiene-high-stakes-restricted-validated = "probe_hygiene.high_stakes_restricted_validated:main"
+probe-hygiene-high-stakes-style-counterfactuals = "probe_hygiene.high_stakes_style_counterfactuals:main"
+probe-hygiene-high-stakes-style-eval = "probe_hygiene.high_stakes_style_eval:main"
+probe-hygiene-high-stakes-style-generation = "probe_hygiene.high_stakes_style_generation:main"
+probe-hygiene-high-stakes-style-quality = "probe_hygiene.high_stakes_style_quality:main"
+probe-hygiene-high-stakes-style-repair = "probe_hygiene.high_stakes_style_repair:main"
+probe-hygiene-high-stakes-style-v4 = "probe_hygiene.high_stakes_style_v4:main"
+probe-hygiene-high-stakes-style-v4-filter = "probe_hygiene.high_stakes_style_v4_filter:main"
+probe-hygiene-high-stakes-validated-selection = "probe_hygiene.high_stakes_validated_selection:main"
+probe-hygiene-layer-selection = "probe_hygiene.layer_selection:main"
+probe-hygiene-mdl-confounds = "probe_hygiene.mdl_confounds:main"
+probe-hygiene-prediction-stats = "probe_hygiene.prediction_stats:main"
+probe-hygiene-prediction-significance = "probe_hygiene.prediction_significance:main"
+probe-hygiene-prior-collapse = "probe_hygiene.prior_collapse:main"
+probe-hygiene-rank-confounds = "probe_hygiene.confound_ranking:main"
+probe-hygiene-report-card = "probe_hygiene.report_card:main"
+probe-hygiene-robustness-controls = "probe_hygiene.robustness_controls:main"
+probe-hygiene-run-probes = "probe_hygiene.probe:main"
+probe-hygiene-threshold-margin-audit = "probe_hygiene.threshold_margin_audit:main"
+probe-hygiene-template-augmentation-repair = "probe_hygiene.template_augmentation_repair:main"
+probe-hygiene-text-baselines = "probe_hygiene.text_baselines:main"
+probe-hygiene-uncertainty = "probe_hygiene.uncertainty:main"
+probe-hygiene-validated-config-audit = "probe_hygiene.validated_config_audit:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 100
+target-version = "py38"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["UP006", "UP007", "UP045"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+norecursedirs = ["external", ".git", "__pycache__"]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu121" }
+
+[[tool.uv.index]]
+name = "pytorch-cu121"
+url = "https://download.pytorch.org/whl/cu121"
+explicit = true

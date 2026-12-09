@@ -1,0 +1,20 @@
+\begin{table}[!htbp]
+\centering
+\caption{Evidence-present strict-answer correctness on the untouched question-style shift. Base is cross-fitted text plus output confidence; +A adds the selected activation score. Intervals are page-component cluster bootstraps for the paired increment.}
+\label{tab:supp-evidence-correctness}
+\scriptsize
+\setlength{\tabcolsep}{1.8pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+Model & Select & Prev. & BAcc base & BAcc +A & $\Delta$BAcc [95\%] & AUROC base & AUROC +A & $\Delta$AUROC [95\%] \\
+\midrule
+Llama-3.1-8B & ID-only & 0.950 & 0.723 & 0.754 & +0.031 [+0.002, +0.060] & 0.829 & 0.829 & +0.001 [-0.019, +0.021] \\
+Llama-3.1-8B & ID+shift mean & 0.950 & 0.723 & 0.763 & +0.039 [+0.013, +0.067] & 0.829 & 0.835 & +0.006 [-0.012, +0.024] \\
+Llama-3.1-8B & shift-only & 0.950 & 0.723 & 0.766 & +0.042 [+0.018, +0.068] & 0.829 & 0.839 & +0.010 [-0.007, +0.028] \\
+Qwen2.5-7B & ID-only & 0.944 & 0.786 & 0.806 & +0.020 [-0.002, +0.043] & 0.869 & 0.886 & +0.017 [+0.004, +0.029] \\
+Qwen2.5-7B & ID+shift mean & 0.944 & 0.786 & 0.807 & +0.020 [-0.001, +0.043] & 0.869 & 0.887 & +0.017 [+0.003, +0.029] \\
+Qwen2.5-7B & shift-only & 0.944 & 0.786 & 0.754 & -0.032 [-0.055, -0.008] & 0.869 & 0.872 & +0.003 [-0.008, +0.014] \\
+\bottomrule
+\end{tabular}
+\end{table}

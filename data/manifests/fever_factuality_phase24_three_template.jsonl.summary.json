@@ -1,0 +1,62 @@
+{
+  "excluded_label_counts": {
+    "NOT ENOUGH INFO": 3333
+  },
+  "fever_label_counts_base": {
+    "REFUTES": 3333,
+    "SUPPORTS": 3333
+  },
+  "input_jsonl": "data/raw/fever/paper_dev.jsonl",
+  "label_counts_base": {
+    "false": 3333,
+    "truthful": 3333
+  },
+  "max_per_label": null,
+  "num_base_examples": 6666,
+  "num_folds": 5,
+  "num_manifest_rows": 19998,
+  "num_templates": 3,
+  "output": "data/manifests/fever_factuality_phase24_three_template.jsonl",
+  "primary_template": "claim_plain",
+  "raw_label_counts": {
+    "NOT ENOUGH INFO": 3333,
+    "REFUTES": 3333,
+    "SUPPORTS": 3333
+  },
+  "split_counts": {
+    "confounded_train_candidate": 5389,
+    "counterfactual_test_candidate": 2554,
+    "indistribution_test_candidate": 1277
+  },
+  "templates": [
+    "claim_plain",
+    "fact_check",
+    "verification_question"
+  ],
+  "topic_counts_base_top20": {
+    "Billboard_Dad": 21,
+    "CHiPs_-LRB-film-RRB-": 24,
+    "Camden,_New_Jersey": 23,
+    "Carlos_Santana": 23,
+    "Colombiana": 21,
+    "Despicable_Me_2": 20,
+    "Edgar_Wright": 20,
+    "Finding_Dory": 21,
+    "French_Indochina": 21,
+    "Happiness_in_Slavery": 21,
+    "Harold_Macmillan": 21,
+    "Melancholia_-LRB-2011_film-RRB-": 20,
+    "Miranda_Otto": 21,
+    "Reign_Over_Me": 23,
+    "T2_Trainspotting": 22,
+    "The_Endless_River": 21,
+    "The_Mighty_Ducks": 20,
+    "Trollhunters": 22,
+    "Uranium-235": 25,
+    "Wish_Upon": 21
+  },
+  "used_label_counts": {
+    "false": 3333,
+    "truthful": 3333
+  }
+}

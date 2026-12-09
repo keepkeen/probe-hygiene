@@ -1,0 +1,57 @@
+% Figure 1 (problem teaser), drawn in TikZ so it inherits the document serif font.
+% All reported values come from generated/canonical_headline_metrics.tex, so this
+% figure cannot drift from the canonical pipeline.
+\begin{tikzpicture}[
+  x=1mm, y=1mm,
+  phcard/.style={draw=phLine, line width=0.5pt, rounded corners=1.1mm, fill=white},
+  phtint/.style={rounded corners=0.9mm, draw=none},
+  phflow/.style={-{Stealth[length=1.6mm, width=1.4mm]}, draw=phLine, line width=0.5pt},
+]
+
+% ---- shared input -------------------------------------------------------
+\node[phcard, line width=0.7pt, draw=phInk,
+      minimum width=54mm, minimum height=9.8mm] (src) at (0,0) {};
+\node[align=center, font=\small\bfseries, anchor=north] at ([yshift=-1.5mm]src.north)
+  {SAME HIDDEN STATES};
+\node[align=center, font=\scriptsize, text=phMuted, anchor=south] at ([yshift=1.4mm]src.south)
+  {same FEVER claims \,$\cdot$\, same outer folds};
+
+% ---- the single differing choice ----------------------------------------
+\draw[phflow] (-12,-5.1) -- (-19.5,-13.4);
+\draw[phflow] ( 12,-5.1) -- ( 19.5,-13.4);
+\node[align=center, font=\scriptsize\itshape, text=phMuted] at (0,-9.6)
+  {only the inner\\[-0.3mm] selection rule differs};
+
+% ---- left pipeline: single-inner validation ------------------------------
+\node[phcard, minimum width=27mm, minimum height=25mm, anchor=north] (cL) at (-14.6,-14) {};
+\node[align=center, font=\scriptsize\bfseries, anchor=north] at ([yshift=-1.6mm]cL.north)
+  {single-inner\\[-0.2mm] validation};
+\node[phtint, fill=phNegLight, minimum width=24mm, minimum height=14mm,
+      anchor=south] (vL) at ([yshift=1.4mm]cL.south) {};
+\node[anchor=north, font=\tiny\bfseries, text=phNeg] at ([yshift=-1.0mm]vL.north)
+  {SHIFT-AWARE GAIN};
+\node[anchor=center, font=\normalsize\bfseries, text=phNeg] at ([yshift=0.4mm]vL.center)
+  {$\PageTestDeltaPPTwo$ pp};
+\node[anchor=south, font=\scriptsize, text=phNeg] at ([yshift=1.0mm]vL.south)
+  {$[\CRPageTestCILow,\,\CRPageTestCIHigh]$};
+
+% ---- right pipeline: inner four-fold averaging ---------------------------
+\node[phcard, minimum width=27mm, minimum height=25mm, anchor=north] (cR) at (14.6,-14) {};
+\node[align=center, font=\scriptsize\bfseries, anchor=north] at ([yshift=-1.6mm]cR.north)
+  {inner four-fold\\[-0.2mm] averaging};
+\node[phtint, fill=phPosLight, minimum width=24mm, minimum height=14mm,
+      anchor=south] (vR) at ([yshift=1.4mm]cR.south) {};
+\node[anchor=north, font=\tiny\bfseries, text=phPos] at ([yshift=-1.0mm]vR.north)
+  {SHIFT-AWARE GAIN};
+\node[anchor=center, font=\normalsize\bfseries, text=phPos] at ([yshift=0.4mm]vR.center)
+  {$+\InnerFourTestDeltaPPTwo$ pp};
+\node[anchor=south, font=\scriptsize, text=phPos] at ([yshift=1.0mm]vR.south)
+  {$[+\CRInnerFourTestCILow,\,+\CRInnerFourTestCIHigh]$};
+
+% ---- takeaway -----------------------------------------------------------
+\node[phtint, fill=phBanner, minimum width=59mm, minimum height=5.8mm,
+      anchor=north] (band) at (0,-41.4) {};
+\node[font=\scriptsize\bfseries] at (band.center)
+  {same data \,$\cdot$\, defensible pipelines \,$\cdot$\, opposite signs of a small effect};
+
+\end{tikzpicture}

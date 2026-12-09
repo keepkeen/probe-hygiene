@@ -1,0 +1,20 @@
+\begin{table}[!htbp]
+\centering
+\caption{Paired nested-selection effects under evidence-page-component folds.}
+\label{tab:supp-nested_page-paired}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}lllrrrrl@{}}
+\toprule
+Model & Environment & $n$ & ID & Shift-aware & $\Delta$ & 95\% CI & Holm $p$ \\
+\midrule
+Llama-3.1-8B & Plain & 6666 & 0.863 & 0.852 & -0.011 & [-0.015, -0.007] & $<.001$ \\
+Llama-3.1-8B & Fact-check & 6666 & 0.823 & 0.817 & -0.006 & [-0.009, -0.002] & 0.023 \\
+Llama-3.1-8B & Verification & 6666 & 0.767 & 0.749 & -0.017 & [-0.022, -0.013] & $<.001$ \\
+Qwen2.5-7B & Plain & 6666 & 0.832 & 0.832 & +0.000 & [+0.000, +0.000] & 1.000 \\
+Qwen2.5-7B & Fact-check & 6666 & 0.793 & 0.793 & +0.000 & [+0.000, +0.000] & 1.000 \\
+Qwen2.5-7B & Verification & 6666 & 0.721 & 0.721 & +0.000 & [+0.000, +0.000] & 1.000 \\
+\bottomrule
+\end{tabular}
+\end{table}

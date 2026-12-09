@@ -1,0 +1,1527 @@
+{
+  "acceptance_gate": {
+    "canonical_reproduced": false,
+    "robust_refits_warning_free": true,
+    "robust_sensitivity_stable": true
+  },
+  "audits": [
+    {
+      "canonical_reproduced": true,
+      "config": {
+        "alpha": 1000.0,
+        "classifier": "ridge"
+      },
+      "layer": 28,
+      "model_id": "qwen25_7b",
+      "original_fit_warnings": [],
+      "outer_test_fold": 0,
+      "refit_folds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "robust_fit_warnings": [],
+      "robust_sensitivity_stable": true,
+      "run_id": "nested",
+      "selection_protocol": "id_selected",
+      "templates": [
+        {
+          "canonical_mismatch_count": 0,
+          "canonical_mismatch_rate": 0.0,
+          "canonical_mismatch_sample_truncated": false,
+          "canonical_mismatch_semantic_ids": [],
+          "canonical_reproduced": true,
+          "eval_template": "claim_plain",
+          "n": 1333,
+          "original_accuracy": 0.8364591147786947,
+          "prediction_agreement": 1.0,
+          "robust_accuracy": 0.8364591147786947,
+          "robust_minus_original_accuracy": 0.0
+        },
+        {
+          "canonical_mismatch_count": 0,
+          "canonical_mismatch_rate": 0.0,
+          "canonical_mismatch_sample_truncated": false,
+          "canonical_mismatch_semantic_ids": [],
+          "canonical_reproduced": true,
+          "eval_template": "fact_check",
+          "n": 1333,
+          "original_accuracy": 0.7861965491372843,
+          "prediction_agreement": 1.0,
+          "robust_accuracy": 0.7861965491372843,
+          "robust_minus_original_accuracy": 0.0
+        },
+        {
+          "canonical_mismatch_count": 0,
+          "canonical_mismatch_rate": 0.0,
+          "canonical_mismatch_sample_truncated": false,
+          "canonical_mismatch_semantic_ids": [],
+          "canonical_reproduced": true,
+          "eval_template": "verification_question",
+          "n": 1333,
+          "original_accuracy": 0.7216804201050263,
+          "prediction_agreement": 1.0,
+          "robust_accuracy": 0.7216804201050263,
+          "robust_minus_original_accuracy": 0.0
+        }
+      ]
+    },
+    {
+      "canonical_reproduced": true,
+      "config": {
+        "alpha": 1000.0,
+        "classifier": "ridge"
+      },
+      "layer": 28,
+      "model_id": "qwen25_7b",
+      "original_fit_warnings": [],
+      "outer_test_fold": 0,
+      "refit_folds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "robust_fit_warnings": [],
+      "robust_sensitivity_stable": true,
+      "run_id": "nested",
+      "selection_protocol": "mixed_selected",
+      "templates": [
+        {
+          "canonical_mismatch_count": 0,
+          "canonical_mismatch_rate": 0.0,
+          "canonical_mismatch_sample_truncated": false,
+          "canonical_mismatch_semantic_ids": [],
+          "canonical_reproduced": true,
+          "eval_template": "claim_plain",
+          "n": 1333,
+          "original_accuracy": 0.8364591147786947,
+          "prediction_agreement": 1.0,
+          "robust_accuracy": 0.8364591147786947,
+          "robust_minus_original_accuracy": 0.0
+        },
+        {
+          "canonical_mismatch_count": 0,
+          "canonical_mismatch_rate": 0.0,
+          "canonical_mismatch_sample_truncated": false,
+          "canonical_mismatch_semantic_ids": [],
+          "canonical_reproduced": true,
+          "eval_template": "fact_check",
+          "n": 1333,
+          "original_accuracy": 0.7861965491372843,
+          "prediction_agreement": 1.0,
+          "robust_accuracy": 0.7861965491372843,
+          "robust_minus_original_accuracy": 0.0
+        },
+        {
+          "canonical_mismatch_count": 0,
+          "canonical_mismatch_rate": 0.0,
+          "canonical_mismatch_sample_truncated": false,
+          "canonical_mismatch_semantic_ids": [],
+          "canonical_reproduced": true,
+          "eval_template": "verification_question",
+          "n": 1333,
+          "original_accuracy": 0.7216804201050263,
+          "prediction_agreement": 1.0,
+          "robust_accuracy": 0.7216804201050263,
+          "robust_minus_original_accuracy": 0.0
+        }
+      ]
+    },
+    {
+      "canonical_reproduced": false,
+      "config": {
+        "alpha": 1000.0,
+        "classifier": "ridge"
+      },
+      "layer": 28,
+      "model_id": "qwen25_7b",
+      "original_fit_warnings": [],
+      "outer_test_fold": 1,
+      "refit_folds": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "robust_fit_warnings": [],
+      "robust_sensitivity_stable": true,
+      "run_id": "nested",
+      "selection_protocol": "id_selected",
+      "templates": [
+        {
+          "canonical_mismatch_count": 1,
+          "canonical_mismatch_rate": 0.0007501875468867217,
+          "canonical_mismatch_sample_truncated": false,
+          "canonical_mismatch_semantic_ids": [
+            "fever:125388"
+          ],
+          "canonical_reproduced": false,
+          "eval_template": "claim_plain",
+          "n": 1333,
+          "original_accuracy": 0.8267066766691673,
+          "prediction_agreement": 1.0,
+          "robust_accuracy": 0.8267066766691673,
+          "robust_minus_original_accuracy": 0.0
+        },
+        {
+          "canonical_mismatch_count": 0,
+          "canonical_mismatch_rate": 0.0,
+          "canonical_mismatch_sample_truncated": false,
+          "canonical_mismatch_semantic_ids": [],
+          "canonical_reproduced": true,
+          "eval_template": "fact_check",
+          "n": 1333,
+          "original_accuracy": 0.792198049512378,
+          "prediction_agreement": 1.0,
+          "robust_accuracy": 0.792198049512378,
+          "robust_minus_original_accuracy": 0.0
+        },
+        {
+          "canonical_mismatch_count": 0,
+          "canonical_mismatch_rate": 0.0,
+          "canonical_mismatch_sample_truncated": false,
+          "canonical_mismatch_semantic_ids": [],
+          "canonical_reproduced": true,
+          "eval_template": "verification_question",
+          "n": 1333,
+          "original_accuracy": 0.7081770442610653,
+          "prediction_agreement": 1.0,
+          "robust_accuracy": 0.7081770442610653,
+          "robust_minus_original_accuracy": 0.0
+        }
+      ]
+    },
+    {
+      "canonical_reproduced": false,
+      "config": {
+        "alpha": 1000.0,
+        "classifier": "ridge"
+      },
+      "layer": 28,
+      "model_id": "qwen25_7b",
+      "original_fit_warnings": [],
+      "outer_test_fold": 1,
+      "refit_folds": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "robust_fit_warnings": [],
+      "robust_sensitivity_stable": true,
+      "run_id": "nested",
+      "selection_protocol": "mixed_selected",
+      "templates": [
+        {
+          "canonical_mismatch_count": 1,
+          "canonical_mismatch_rate": 0.0007501875468867217,
+          "canonical_mismatch_sample_truncated": false,
+          "canonical_mismatch_semantic_ids": [
+            "fever:125388"
+          ],
+          "canonical_reproduced": false,
+          "eval_template": "claim_plain",
+          "n": 1333,
+          "original_accuracy": 0.8267066766691673,
+          "prediction_agreement": 1.0,
+          "robust_accuracy": 0.8267066766691673,
+          "robust_minus_original_accuracy": 0.0
+        },
+        {
+          "canonical_mismatch_count": 0,
+          "canonical_mismatch_rate": 0.0,
+          "canonical_mismatch_sample_truncated": false,
+          "canonical_mismatch_semantic_ids": [],
+          "canonical_reproduced": true,
+          "eval_template": "fact_check",
+          "n": 1333,
+          "original_accuracy": 0.792198049512378,
+          "prediction_agreement": 1.0,
+          "robust_accuracy": 0.792198049512378,
+          "robust_minus_original_accuracy": 0.0
+        },
+        {
+          "canonical_mismatch_count": 0,
+          "canonical_mismatch_rate": 0.0,
+          "canonical_mismatch_sample_truncated": false,
+          "canonical_mismatch_semantic_ids": [],
+          "canonical_reproduced": true,
+          "eval_template": "verification_question",
+          "n": 1333,
+          "original_accuracy": 0.7081770442610653,
+          "prediction_agreement": 1.0,
+          "robust_accuracy": 0.7081770442610653,
+          "robust_minus_original_accuracy": 0.0
+        }
+      ]
+    },
+    {
+      "canonical_reproduced": true,
+      "config": {
+        "alpha": 1000.0,
+        "classifier": "ridge"
+      },
+      "layer": 28,
+      "model_id": "qwen25_7b",
+      "original_fit_warnings": [],
+      "outer_test_fold": 2,
+      "refit_folds": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "robust_fit_warnings": [],
+      "robust_sensitivity_stable": true,
+      "run_id": "nested",
+      "selection_protocol": "id_selected",
+      "templates": [
+        {
+          "canonical_mismatch_count": 0,
+          "canonical_mismatch_rate": 0.0,
+          "canonical_mismatch_sample_truncated": false,
+          "canonical_mismatch_semantic_ids": [],
+          "canonical_reproduced": true,
+          "eval_template": "claim_plain",
+          "n": 1333,
+          "original_accuracy": 0.8289572393098275,
+          "prediction_agreement": 1.0,
+          "robust_accuracy": 0.8289572393098275,
+          "robust_minus_original_accuracy": 0.0
+        },
+        {
+          "canonical_mismatch_count": 0,
+          "canonical_mismatch_rate": 0.0,
+          "canonical_mismatch_sample_truncated": false,
+          "canonical_mismatch_semantic_ids": [],
+          "canonical_reproduced": true,
+          "eval_template": "fact_check",
+          "n": 1333,
+          "original_accuracy": 0.7989497374343586,
+          "prediction_agreement": 1.0,
+          "robust_accuracy": 0.7989497374343586,
+          "robust_minus_original_accuracy": 0.0
+        },
+        {
+          "canonical_mismatch_count": 0,
+          "canonical_mismatch_rate": 0.0,
+          "canonical_mismatch_sample_truncated": false,
+          "canonical_mismatch_semantic_ids": [],
+          "canonical_reproduced": true,
+          "eval_template": "verification_question",
+          "n": 1333,
+          "original_accuracy": 0.7344336084021005,
+          "prediction_agreement": 1.0,
+          "robust_accuracy": 0.7344336084021005,
+          "robust_minus_original_accuracy": 0.0
+        }
+      ]
+    },
+    {
+      "canonical_reproduced": true,
+      "config": {
+        "alpha": 1000.0,
+        "classifier": "ridge"
+      },
+      "layer": 28,
+      "model_id": "qwen25_7b",
+      "original_fit_warnings": [],
+      "outer_test_fold": 2,
+      "refit_folds": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "robust_fit_warnings": [],
+      "robust_sensitivity_stable": true,
+      "run_id": "nested",
+      "selection_protocol": "mixed_selected",
+      "templates": [
+        {
+          "canonical_mismatch_count": 0,
+          "canonical_mismatch_rate": 0.0,
+          "canonical_mismatch_sample_truncated": false,
+          "canonical_mismatch_semantic_ids": [],
+          "canonical_reproduced": true,
+          "eval_template": "claim_plain",
+          "n": 1333,
+          "original_accuracy": 0.8289572393098275,
+          "prediction_agreement": 1.0,
+          "robust_accuracy": 0.8289572393098275,
+          "robust_minus_original_accuracy": 0.0
+        },
+        {
+          "canonical_mismatch_count": 0,
+          "canonical_mismatch_rate": 0.0,
+          "canonical_mismatch_sample_truncated": false,
+          "canonical_mismatch_semantic_ids": [],
+          "canonical_reproduced": true,
+          "eval_template": "fact_check",
+          "n": 1333,
+          "original_accuracy": 0.7989497374343586,
+          "prediction_agreement": 1.0,
+          "robust_accuracy": 0.7989497374343586,
+          "robust_minus_original_accuracy": 0.0
+        },
+        {
+          "canonical_mismatch_count": 0,
+          "canonical_mismatch_rate": 0.0,
+          "canonical_mismatch_sample_truncated": false,
+          "canonical_mismatch_semantic_ids": [],
+          "canonical_reproduced": true,
+          "eval_template": "verification_question",
+          "n": 1333,
+          "original_accuracy": 0.7344336084021005,
+          "prediction_agreement": 1.0,
+          "robust_accuracy": 0.7344336084021005,
+          "robust_minus_original_accuracy": 0.0
+        }
+      ]
+    },
+    {
+      "canonical_reproduced": true,
+      "config": {
+        "alpha": 1000.0,
+        "classifier": "ridge"
+      },
+      "layer": 28,
+      "model_id": "qwen25_7b",
+      "original_fit_warnings": [],
+      "outer_test_fold": 3,
+      "refit_folds": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "robust_fit_warnings": [],
+      "robust_sensitivity_stable": true,
+      "run_id": "nested",
+      "selection_protocol": "id_selected",
+      "templates": [
+        {
+          "canonical_mismatch_count": 0,
+          "canonical_mismatch_rate": 0.0,
+          "canonical_mismatch_sample_truncated": false,
+          "canonical_mismatch_semantic_ids": [],
+          "canonical_reproduced": true,
+          "eval_template": "claim_plain",
+          "n": 1334,
+          "original_accuracy": 0.841079460269865,
+          "prediction_agreement": 1.0,
+          "robust_accuracy": 0.841079460269865,
+          "robust_minus_original_accuracy": 0.0
+        },
+        {
+          "canonical_mismatch_count": 0,
+          "canonical_mismatch_rate": 0.0,
+          "canonical_mismatch_sample_truncated": false,
+          "canonical_mismatch_semantic_ids": [],
+          "canonical_reproduced": true,
+          "eval_template": "fact_check",
+          "n": 1334,
+          "original_accuracy": 0.808095952023988,
+          "prediction_agreement": 1.0,
+          "robust_accuracy": 0.808095952023988,
+          "robust_minus_original_accuracy": 0.0
+        },
+        {
+          "canonical_mismatch_count": 0,
+          "canonical_mismatch_rate": 0.0,
+          "canonical_mismatch_sample_truncated": false,
+          "canonical_mismatch_semantic_ids": [],
+          "canonical_reproduced": true,
+          "eval_template": "verification_question",
+          "n": 1334,
+          "original_accuracy": 0.724887556221889,
+          "prediction_agreement": 1.0,
+          "robust_accuracy": 0.724887556221889,
+          "robust_minus_original_accuracy": 0.0
+        }
+      ]
+    },
+    {
+      "canonical_reproduced": true,
+      "config": {
+        "alpha": 1000.0,
+        "classifier": "ridge"
+      },
+      "layer": 28,
+      "model_id": "qwen25_7b",
+      "original_fit_warnings": [],
+      "outer_test_fold": 3,
+      "refit_folds": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "robust_fit_warnings": [],
+      "robust_sensitivity_stable": true,
+      "run_id": "nested",
+      "selection_protocol": "mixed_selected",
+      "templates": [
+        {
+          "canonical_mismatch_count": 0,
+          "canonical_mismatch_rate": 0.0,
+          "canonical_mismatch_sample_truncated": false,
+          "canonical_mismatch_semantic_ids": [],
+          "canonical_reproduced": true,
+          "eval_template": "claim_plain",
+          "n": 1334,
+          "original_accuracy": 0.841079460269865,
+          "prediction_agreement": 1.0,
+          "robust_accuracy": 0.841079460269865,
+          "robust_minus_original_accuracy": 0.0
+        },
+        {
+          "canonical_mismatch_count": 0,
+          "canonical_mismatch_rate": 0.0,
+          "canonical_mismatch_sample_truncated": false,
+          "canonical_mismatch_semantic_ids": [],
+          "canonical_reproduced": true,
+          "eval_template": "fact_check",
+          "n": 1334,
+          "original_accuracy": 0.808095952023988,
+          "prediction_agreement": 1.0,
+          "robust_accuracy": 0.808095952023988,
+          "robust_minus_original_accuracy": 0.0
+        },
+        {
+          "canonical_mismatch_count": 0,
+          "canonical_mismatch_rate": 0.0,
+          "canonical_mismatch_sample_truncated": false,
+          "canonical_mismatch_semantic_ids": [],
+          "canonical_reproduced": true,
+          "eval_template": "verification_question",
+          "n": 1334,
+          "original_accuracy": 0.724887556221889,
+          "prediction_agreement": 1.0,
+          "robust_accuracy": 0.724887556221889,
+          "robust_minus_original_accuracy": 0.0
+        }
+      ]
+    },
+    {
+      "canonical_reproduced": false,
+      "config": {
+        "alpha": 1000.0,
+        "classifier": "ridge"
+      },
+      "layer": 28,
+      "model_id": "qwen25_7b",
+      "original_fit_warnings": [],
+      "outer_test_fold": 4,
+      "refit_folds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "robust_fit_warnings": [],
+      "robust_sensitivity_stable": true,
+      "run_id": "nested",
+      "selection_protocol": "id_selected",
+      "templates": [
+        {
+          "canonical_mismatch_count": 0,
+          "canonical_mismatch_rate": 0.0,
+          "canonical_mismatch_sample_truncated": false,
+          "canonical_mismatch_semantic_ids": [],
+          "canonical_reproduced": true,
+          "eval_template": "claim_plain",
+          "n": 1333,
+          "original_accuracy": 0.8244561140285072,
+          "prediction_agreement": 1.0,
+          "robust_accuracy": 0.8244561140285072,
+          "robust_minus_original_accuracy": 0.0
+        },
+        {
+          "canonical_mismatch_count": 0,
+          "canonical_mismatch_rate": 0.0,
+          "canonical_mismatch_sample_truncated": false,
+          "canonical_mismatch_semantic_ids": [],
+          "canonical_reproduced": true,
+          "eval_template": "fact_check",
+          "n": 1333,
+          "original_accuracy": 0.7786946736684172,
+          "prediction_agreement": 1.0,
+          "robust_accuracy": 0.7786946736684172,
+          "robust_minus_original_accuracy": 0.0
+        },
+        {
+          "canonical_mismatch_count": 1,
+          "canonical_mismatch_rate": 0.0007501875468867217,
+          "canonical_mismatch_sample_truncated": false,
+          "canonical_mismatch_semantic_ids": [
+            "fever:92154"
+          ],
+          "canonical_reproduced": false,
+          "eval_template": "verification_question",
+          "n": 1333,
+          "original_accuracy": 0.714178544636159,
+          "prediction_agreement": 1.0,
+          "robust_accuracy": 0.714178544636159,
+          "robust_minus_original_accuracy": 0.0
+        }
+      ]
+    },
+    {
+      "canonical_reproduced": false,
+      "config": {
+        "alpha": 1000.0,
+        "classifier": "ridge"
+      },
+      "layer": 28,
+      "model_id": "qwen25_7b",
+      "original_fit_warnings": [],
+      "outer_test_fold": 4,
+      "refit_folds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "robust_fit_warnings": [],
+      "robust_sensitivity_stable": true,
+      "run_id": "nested",
+      "selection_protocol": "mixed_selected",
+      "templates": [
+        {
+          "canonical_mismatch_count": 0,
+          "canonical_mismatch_rate": 0.0,
+          "canonical_mismatch_sample_truncated": false,
+          "canonical_mismatch_semantic_ids": [],
+          "canonical_reproduced": true,
+          "eval_template": "claim_plain",
+          "n": 1333,
+          "original_accuracy": 0.8244561140285072,
+          "prediction_agreement": 1.0,
+          "robust_accuracy": 0.8244561140285072,
+          "robust_minus_original_accuracy": 0.0
+        },
+        {
+          "canonical_mismatch_count": 0,
+          "canonical_mismatch_rate": 0.0,
+          "canonical_mismatch_sample_truncated": false,
+          "canonical_mismatch_semantic_ids": [],
+          "canonical_reproduced": true,
+          "eval_template": "fact_check",
+          "n": 1333,
+          "original_accuracy": 0.7786946736684172,
+          "prediction_agreement": 1.0,
+          "robust_accuracy": 0.7786946736684172,
+          "robust_minus_original_accuracy": 0.0
+        },
+        {
+          "canonical_mismatch_count": 1,
+          "canonical_mismatch_rate": 0.0007501875468867217,
+          "canonical_mismatch_sample_truncated": false,
+          "canonical_mismatch_semantic_ids": [
+            "fever:92154"
+          ],
+          "canonical_reproduced": false,
+          "eval_template": "verification_question",
+          "n": 1333,
+          "original_accuracy": 0.714178544636159,
+          "prediction_agreement": 1.0,
+          "robust_accuracy": 0.714178544636159,
+          "robust_minus_original_accuracy": 0.0
+        }
+      ]
+    },
+    {
+      "canonical_reproduced": true,
+      "config": {
+        "alpha": 1000.0,
+        "classifier": "ridge"
+      },
+      "layer": 28,
+      "model_id": "qwen25_7b",
+      "original_fit_warnings": [],
+      "outer_test_fold": 4,
+      "refit_folds": [
+        0,
+        1,
+        2
+      ],
+      "robust_fit_warnings": [],
+      "robust_sensitivity_stable": true,
+      "run_id": "current_split",
+      "selection_protocol": "id_selected",
+      "templates": [
+        {
+          "canonical_mismatch_count": 0,
+          "canonical_mismatch_rate": 0.0,
+          "canonical_mismatch_sample_truncated": false,
+          "canonical_mismatch_semantic_ids": [],
+          "canonical_reproduced": true,
+          "eval_template": "claim_plain",
+          "n": 1333,
+          "original_accuracy": 0.8229557389347337,
+          "prediction_agreement": 1.0,
+          "robust_accuracy": 0.8229557389347337,
+          "robust_minus_original_accuracy": 0.0
+        },
+        {
+          "canonical_mismatch_count": 0,
+          "canonical_mismatch_rate": 0.0,
+          "canonical_mismatch_sample_truncated": false,
+          "canonical_mismatch_semantic_ids": [],
+          "canonical_reproduced": true,
+          "eval_template": "fact_check",
+          "n": 1333,
+          "original_accuracy": 0.7666916729182296,
+          "prediction_agreement": 1.0,
+          "robust_accuracy": 0.7666916729182296,
+          "robust_minus_original_accuracy": 0.0
+        },
+        {
+          "canonical_mismatch_count": 0,
+          "canonical_mismatch_rate": 0.0,
+          "canonical_mismatch_sample_truncated": false,
+          "canonical_mismatch_semantic_ids": [],
+          "canonical_reproduced": true,
+          "eval_template": "verification_question",
+          "n": 1333,
+          "original_accuracy": 0.6781695423855963,
+          "prediction_agreement": 1.0,
+          "robust_accuracy": 0.6781695423855963,
+          "robust_minus_original_accuracy": 0.0
+        }
+      ]
+    },
+    {
+      "canonical_reproduced": true,
+      "config": {
+        "alpha": 1000.0,
+        "classifier": "ridge"
+      },
+      "layer": 28,
+      "model_id": "qwen25_7b",
+      "original_fit_warnings": [],
+      "outer_test_fold": 4,
+      "refit_folds": [
+        0,
+        1,
+        2
+      ],
+      "robust_fit_warnings": [],
+      "robust_sensitivity_stable": true,
+      "run_id": "current_split",
+      "selection_protocol": "mixed_selected",
+      "templates": [
+        {
+          "canonical_mismatch_count": 0,
+          "canonical_mismatch_rate": 0.0,
+          "canonical_mismatch_sample_truncated": false,
+          "canonical_mismatch_semantic_ids": [],
+          "canonical_reproduced": true,
+          "eval_template": "claim_plain",
+          "n": 1333,
+          "original_accuracy": 0.8229557389347337,
+          "prediction_agreement": 1.0,
+          "robust_accuracy": 0.8229557389347337,
+          "robust_minus_original_accuracy": 0.0
+        },
+        {
+          "canonical_mismatch_count": 0,
+          "canonical_mismatch_rate": 0.0,
+          "canonical_mismatch_sample_truncated": false,
+          "canonical_mismatch_semantic_ids": [],
+          "canonical_reproduced": true,
+          "eval_template": "fact_check",
+          "n": 1333,
+          "original_accuracy": 0.7666916729182296,
+          "prediction_agreement": 1.0,
+          "robust_accuracy": 0.7666916729182296,
+          "robust_minus_original_accuracy": 0.0
+        },
+        {
+          "canonical_mismatch_count": 0,
+          "canonical_mismatch_rate": 0.0,
+          "canonical_mismatch_sample_truncated": false,
+          "canonical_mismatch_semantic_ids": [],
+          "canonical_reproduced": true,
+          "eval_template": "verification_question",
+          "n": 1333,
+          "original_accuracy": 0.6781695423855963,
+          "prediction_agreement": 1.0,
+          "robust_accuracy": 0.6781695423855963,
+          "robust_minus_original_accuracy": 0.0
+        }
+      ]
+    },
+    {
+      "canonical_reproduced": false,
+      "config": {
+        "alpha": 1000.0,
+        "classifier": "ridge"
+      },
+      "layer": 14,
+      "model_id": "llama31_8b",
+      "original_fit_warnings": [],
+      "outer_test_fold": 0,
+      "refit_folds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "robust_fit_warnings": [],
+      "robust_sensitivity_stable": true,
+      "run_id": "nested",
+      "selection_protocol": "id_selected",
+      "templates": [
+        {
+          "canonical_mismatch_count": 0,
+          "canonical_mismatch_rate": 0.0,
+          "canonical_mismatch_sample_truncated": false,
+          "canonical_mismatch_semantic_ids": [],
+          "canonical_reproduced": true,
+          "eval_template": "claim_plain",
+          "n": 1333,
+          "original_accuracy": 0.859714928732183,
+          "prediction_agreement": 1.0,
+          "robust_accuracy": 0.859714928732183,
+          "robust_minus_original_accuracy": 0.0
+        },
+        {
+          "canonical_mismatch_count": 1,
+          "canonical_mismatch_rate": 0.0007501875468867217,
+          "canonical_mismatch_sample_truncated": false,
+          "canonical_mismatch_semantic_ids": [
+            "fever:142700"
+          ],
+          "canonical_reproduced": false,
+          "eval_template": "fact_check",
+          "n": 1333,
+          "original_accuracy": 0.8319579894973743,
+          "prediction_agreement": 1.0,
+          "robust_accuracy": 0.8319579894973743,
+          "robust_minus_original_accuracy": 0.0
+        },
+        {
+          "canonical_mismatch_count": 0,
+          "canonical_mismatch_rate": 0.0,
+          "canonical_mismatch_sample_truncated": false,
+          "canonical_mismatch_semantic_ids": [],
+          "canonical_reproduced": true,
+          "eval_template": "verification_question",
+          "n": 1333,
+          "original_accuracy": 0.7291822955738935,
+          "prediction_agreement": 1.0,
+          "robust_accuracy": 0.7291822955738935,
+          "robust_minus_original_accuracy": 0.0
+        }
+      ]
+    },
+    {
+      "canonical_reproduced": false,
+      "config": {
+        "alpha": 1000.0,
+        "classifier": "ridge"
+      },
+      "layer": 14,
+      "model_id": "llama31_8b",
+      "original_fit_warnings": [],
+      "outer_test_fold": 0,
+      "refit_folds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "robust_fit_warnings": [],
+      "robust_sensitivity_stable": true,
+      "run_id": "nested",
+      "selection_protocol": "mixed_selected",
+      "templates": [
+        {
+          "canonical_mismatch_count": 0,
+          "canonical_mismatch_rate": 0.0,
+          "canonical_mismatch_sample_truncated": false,
+          "canonical_mismatch_semantic_ids": [],
+          "canonical_reproduced": true,
+          "eval_template": "claim_plain",
+          "n": 1333,
+          "original_accuracy": 0.859714928732183,
+          "prediction_agreement": 1.0,
+          "robust_accuracy": 0.859714928732183,
+          "robust_minus_original_accuracy": 0.0
+        },
+        {
+          "canonical_mismatch_count": 1,
+          "canonical_mismatch_rate": 0.0007501875468867217,
+          "canonical_mismatch_sample_truncated": false,
+          "canonical_mismatch_semantic_ids": [
+            "fever:142700"
+          ],
+          "canonical_reproduced": false,
+          "eval_template": "fact_check",
+          "n": 1333,
+          "original_accuracy": 0.8319579894973743,
+          "prediction_agreement": 1.0,
+          "robust_accuracy": 0.8319579894973743,
+          "robust_minus_original_accuracy": 0.0
+        },
+        {
+          "canonical_mismatch_count": 0,
+          "canonical_mismatch_rate": 0.0,
+          "canonical_mismatch_sample_truncated": false,
+          "canonical_mismatch_semantic_ids": [],
+          "canonical_reproduced": true,
+          "eval_template": "verification_question",
+          "n": 1333,
+          "original_accuracy": 0.7291822955738935,
+          "prediction_agreement": 1.0,
+          "robust_accuracy": 0.7291822955738935,
+          "robust_minus_original_accuracy": 0.0
+        }
+      ]
+    },
+    {
+      "canonical_reproduced": false,
+      "config": {
+        "alpha": 1000.0,
+        "classifier": "ridge"
+      },
+      "layer": 14,
+      "model_id": "llama31_8b",
+      "original_fit_warnings": [],
+      "outer_test_fold": 1,
+      "refit_folds": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "robust_fit_warnings": [],
+      "robust_sensitivity_stable": true,
+      "run_id": "nested",
+      "selection_protocol": "id_selected",
+      "templates": [
+        {
+          "canonical_mismatch_count": 1,
+          "canonical_mismatch_rate": 0.0007501875468867217,
+          "canonical_mismatch_sample_truncated": false,
+          "canonical_mismatch_semantic_ids": [
+            "fever:10947"
+          ],
+          "canonical_reproduced": false,
+          "eval_template": "claim_plain",
+          "n": 1333,
+          "original_accuracy": 0.8529632408102026,
+          "prediction_agreement": 1.0,
+          "robust_accuracy": 0.8529632408102026,
+          "robust_minus_original_accuracy": 0.0
+        },
+        {
+          "canonical_mismatch_count": 0,
+          "canonical_mismatch_rate": 0.0,
+          "canonical_mismatch_sample_truncated": false,
+          "canonical_mismatch_semantic_ids": [],
+          "canonical_reproduced": true,
+          "eval_template": "fact_check",
+          "n": 1333,
+          "original_accuracy": 0.8372093023255814,
+          "prediction_agreement": 1.0,
+          "robust_accuracy": 0.8372093023255814,
+          "robust_minus_original_accuracy": 0.0
+        },
+        {
+          "canonical_mismatch_count": 0,
+          "canonical_mismatch_rate": 0.0,
+          "canonical_mismatch_sample_truncated": false,
+          "canonical_mismatch_semantic_ids": [],
+          "canonical_reproduced": true,
+          "eval_template": "verification_question",
+          "n": 1333,
+          "original_accuracy": 0.8177044261065266,
+          "prediction_agreement": 1.0,
+          "robust_accuracy": 0.8177044261065266,
+          "robust_minus_original_accuracy": 0.0
+        }
+      ]
+    },
+    {
+      "canonical_reproduced": false,
+      "config": {
+        "alpha": 1000.0,
+        "classifier": "ridge"
+      },
+      "layer": 14,
+      "model_id": "llama31_8b",
+      "original_fit_warnings": [],
+      "outer_test_fold": 1,
+      "refit_folds": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "robust_fit_warnings": [],
+      "robust_sensitivity_stable": true,
+      "run_id": "nested",
+      "selection_protocol": "mixed_selected",
+      "templates": [
+        {
+          "canonical_mismatch_count": 1,
+          "canonical_mismatch_rate": 0.0007501875468867217,
+          "canonical_mismatch_sample_truncated": false,
+          "canonical_mismatch_semantic_ids": [
+            "fever:10947"
+          ],
+          "canonical_reproduced": false,
+          "eval_template": "claim_plain",
+          "n": 1333,
+          "original_accuracy": 0.8529632408102026,
+          "prediction_agreement": 1.0,
+          "robust_accuracy": 0.8529632408102026,
+          "robust_minus_original_accuracy": 0.0
+        },
+        {
+          "canonical_mismatch_count": 0,
+          "canonical_mismatch_rate": 0.0,
+          "canonical_mismatch_sample_truncated": false,
+          "canonical_mismatch_semantic_ids": [],
+          "canonical_reproduced": true,
+          "eval_template": "fact_check",
+          "n": 1333,
+          "original_accuracy": 0.8372093023255814,
+          "prediction_agreement": 1.0,
+          "robust_accuracy": 0.8372093023255814,
+          "robust_minus_original_accuracy": 0.0
+        },
+        {
+          "canonical_mismatch_count": 0,
+          "canonical_mismatch_rate": 0.0,
+          "canonical_mismatch_sample_truncated": false,
+          "canonical_mismatch_semantic_ids": [],
+          "canonical_reproduced": true,
+          "eval_template": "verification_question",
+          "n": 1333,
+          "original_accuracy": 0.8177044261065266,
+          "prediction_agreement": 1.0,
+          "robust_accuracy": 0.8177044261065266,
+          "robust_minus_original_accuracy": 0.0
+        }
+      ]
+    },
+    {
+      "canonical_reproduced": true,
+      "config": {
+        "alpha": 1000.0,
+        "classifier": "ridge"
+      },
+      "layer": 14,
+      "model_id": "llama31_8b",
+      "original_fit_warnings": [],
+      "outer_test_fold": 2,
+      "refit_folds": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "robust_fit_warnings": [],
+      "robust_sensitivity_stable": true,
+      "run_id": "nested",
+      "selection_protocol": "id_selected",
+      "templates": [
+        {
+          "canonical_mismatch_count": 0,
+          "canonical_mismatch_rate": 0.0,
+          "canonical_mismatch_sample_truncated": false,
+          "canonical_mismatch_semantic_ids": [],
+          "canonical_reproduced": true,
+          "eval_template": "claim_plain",
+          "n": 1333,
+          "original_accuracy": 0.8604651162790697,
+          "prediction_agreement": 1.0,
+          "robust_accuracy": 0.8604651162790697,
+          "robust_minus_original_accuracy": 0.0
+        },
+        {
+          "canonical_mismatch_count": 0,
+          "canonical_mismatch_rate": 0.0,
+          "canonical_mismatch_sample_truncated": false,
+          "canonical_mismatch_semantic_ids": [],
+          "canonical_reproduced": true,
+          "eval_template": "fact_check",
+          "n": 1333,
+          "original_accuracy": 0.7696924231057765,
+          "prediction_agreement": 1.0,
+          "robust_accuracy": 0.7696924231057765,
+          "robust_minus_original_accuracy": 0.0
+        },
+        {
+          "canonical_mismatch_count": 0,
+          "canonical_mismatch_rate": 0.0,
+          "canonical_mismatch_sample_truncated": false,
+          "canonical_mismatch_semantic_ids": [],
+          "canonical_reproduced": true,
+          "eval_template": "verification_question",
+          "n": 1333,
+          "original_accuracy": 0.6579144786196549,
+          "prediction_agreement": 1.0,
+          "robust_accuracy": 0.6579144786196549,
+          "robust_minus_original_accuracy": 0.0
+        }
+      ]
+    },
+    {
+      "canonical_reproduced": true,
+      "config": {
+        "alpha": 1000.0,
+        "classifier": "ridge"
+      },
+      "layer": 14,
+      "model_id": "llama31_8b",
+      "original_fit_warnings": [],
+      "outer_test_fold": 2,
+      "refit_folds": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "robust_fit_warnings": [],
+      "robust_sensitivity_stable": true,
+      "run_id": "nested",
+      "selection_protocol": "mixed_selected",
+      "templates": [
+        {
+          "canonical_mismatch_count": 0,
+          "canonical_mismatch_rate": 0.0,
+          "canonical_mismatch_sample_truncated": false,
+          "canonical_mismatch_semantic_ids": [],
+          "canonical_reproduced": true,
+          "eval_template": "claim_plain",
+          "n": 1333,
+          "original_accuracy": 0.8604651162790697,
+          "prediction_agreement": 1.0,
+          "robust_accuracy": 0.8604651162790697,
+          "robust_minus_original_accuracy": 0.0
+        },
+        {
+          "canonical_mismatch_count": 0,
+          "canonical_mismatch_rate": 0.0,
+          "canonical_mismatch_sample_truncated": false,
+          "canonical_mismatch_semantic_ids": [],
+          "canonical_reproduced": true,
+          "eval_template": "fact_check",
+          "n": 1333,
+          "original_accuracy": 0.7696924231057765,
+          "prediction_agreement": 1.0,
+          "robust_accuracy": 0.7696924231057765,
+          "robust_minus_original_accuracy": 0.0
+        },
+        {
+          "canonical_mismatch_count": 0,
+          "canonical_mismatch_rate": 0.0,
+          "canonical_mismatch_sample_truncated": false,
+          "canonical_mismatch_semantic_ids": [],
+          "canonical_reproduced": true,
+          "eval_template": "verification_question",
+          "n": 1333,
+          "original_accuracy": 0.6579144786196549,
+          "prediction_agreement": 1.0,
+          "robust_accuracy": 0.6579144786196549,
+          "robust_minus_original_accuracy": 0.0
+        }
+      ]
+    },
+    {
+      "canonical_reproduced": true,
+      "config": {
+        "alpha": 1000.0,
+        "classifier": "ridge"
+      },
+      "layer": 14,
+      "model_id": "llama31_8b",
+      "original_fit_warnings": [],
+      "outer_test_fold": 3,
+      "refit_folds": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "robust_fit_warnings": [],
+      "robust_sensitivity_stable": true,
+      "run_id": "nested",
+      "selection_protocol": "id_selected",
+      "templates": [
+        {
+          "canonical_mismatch_count": 0,
+          "canonical_mismatch_rate": 0.0,
+          "canonical_mismatch_sample_truncated": false,
+          "canonical_mismatch_semantic_ids": [],
+          "canonical_reproduced": true,
+          "eval_template": "claim_plain",
+          "n": 1334,
+          "original_accuracy": 0.881559220389805,
+          "prediction_agreement": 1.0,
+          "robust_accuracy": 0.881559220389805,
+          "robust_minus_original_accuracy": 0.0
+        },
+        {
+          "canonical_mismatch_count": 0,
+          "canonical_mismatch_rate": 0.0,
+          "canonical_mismatch_sample_truncated": false,
+          "canonical_mismatch_semantic_ids": [],
+          "canonical_reproduced": true,
+          "eval_template": "fact_check",
+          "n": 1334,
+          "original_accuracy": 0.8388305847076462,
+          "prediction_agreement": 1.0,
+          "robust_accuracy": 0.8388305847076462,
+          "robust_minus_original_accuracy": 0.0
+        },
+        {
+          "canonical_mismatch_count": 0,
+          "canonical_mismatch_rate": 0.0,
+          "canonical_mismatch_sample_truncated": false,
+          "canonical_mismatch_semantic_ids": [],
+          "canonical_reproduced": true,
+          "eval_template": "verification_question",
+          "n": 1334,
+          "original_accuracy": 0.8050974512743628,
+          "prediction_agreement": 1.0,
+          "robust_accuracy": 0.8050974512743628,
+          "robust_minus_original_accuracy": 0.0
+        }
+      ]
+    },
+    {
+      "canonical_reproduced": false,
+      "config": {
+        "C": 0.01,
+        "classifier": "logistic"
+      },
+      "layer": 32,
+      "model_id": "llama31_8b",
+      "original_fit_warnings": [],
+      "outer_test_fold": 3,
+      "refit_folds": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "robust_fit_warnings": [],
+      "robust_sensitivity_stable": true,
+      "run_id": "nested",
+      "selection_protocol": "mixed_selected",
+      "templates": [
+        {
+          "canonical_mismatch_count": 0,
+          "canonical_mismatch_rate": 0.0,
+          "canonical_mismatch_sample_truncated": false,
+          "canonical_mismatch_semantic_ids": [],
+          "canonical_reproduced": true,
+          "eval_template": "claim_plain",
+          "n": 1334,
+          "original_accuracy": 0.828335832083958,
+          "prediction_agreement": 1.0,
+          "robust_accuracy": 0.828335832083958,
+          "robust_minus_original_accuracy": 0.0
+        },
+        {
+          "canonical_mismatch_count": 1,
+          "canonical_mismatch_rate": 0.0007496251874062968,
+          "canonical_mismatch_sample_truncated": false,
+          "canonical_mismatch_semantic_ids": [
+            "fever:53973"
+          ],
+          "canonical_reproduced": false,
+          "eval_template": "fact_check",
+          "n": 1334,
+          "original_accuracy": 0.8103448275862069,
+          "prediction_agreement": 1.0,
+          "robust_accuracy": 0.8103448275862069,
+          "robust_minus_original_accuracy": 0.0
+        },
+        {
+          "canonical_mismatch_count": 0,
+          "canonical_mismatch_rate": 0.0,
+          "canonical_mismatch_sample_truncated": false,
+          "canonical_mismatch_semantic_ids": [],
+          "canonical_reproduced": true,
+          "eval_template": "verification_question",
+          "n": 1334,
+          "original_accuracy": 0.7181409295352323,
+          "prediction_agreement": 1.0,
+          "robust_accuracy": 0.7181409295352323,
+          "robust_minus_original_accuracy": 0.0
+        }
+      ]
+    },
+    {
+      "canonical_reproduced": true,
+      "config": {
+        "alpha": 1000.0,
+        "classifier": "ridge"
+      },
+      "layer": 14,
+      "model_id": "llama31_8b",
+      "original_fit_warnings": [],
+      "outer_test_fold": 4,
+      "refit_folds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "robust_fit_warnings": [],
+      "robust_sensitivity_stable": true,
+      "run_id": "nested",
+      "selection_protocol": "id_selected",
+      "templates": [
+        {
+          "canonical_mismatch_count": 0,
+          "canonical_mismatch_rate": 0.0,
+          "canonical_mismatch_sample_truncated": false,
+          "canonical_mismatch_semantic_ids": [],
+          "canonical_reproduced": true,
+          "eval_template": "claim_plain",
+          "n": 1333,
+          "original_accuracy": 0.8574643660915229,
+          "prediction_agreement": 1.0,
+          "robust_accuracy": 0.8574643660915229,
+          "robust_minus_original_accuracy": 0.0
+        },
+        {
+          "canonical_mismatch_count": 0,
+          "canonical_mismatch_rate": 0.0,
+          "canonical_mismatch_sample_truncated": false,
+          "canonical_mismatch_semantic_ids": [],
+          "canonical_reproduced": true,
+          "eval_template": "fact_check",
+          "n": 1333,
+          "original_accuracy": 0.8349587396849212,
+          "prediction_agreement": 1.0,
+          "robust_accuracy": 0.8349587396849212,
+          "robust_minus_original_accuracy": 0.0
+        },
+        {
+          "canonical_mismatch_count": 0,
+          "canonical_mismatch_rate": 0.0,
+          "canonical_mismatch_sample_truncated": false,
+          "canonical_mismatch_semantic_ids": [],
+          "canonical_reproduced": true,
+          "eval_template": "verification_question",
+          "n": 1333,
+          "original_accuracy": 0.8229557389347337,
+          "prediction_agreement": 1.0,
+          "robust_accuracy": 0.8229557389347337,
+          "robust_minus_original_accuracy": 0.0
+        }
+      ]
+    },
+    {
+      "canonical_reproduced": true,
+      "config": {
+        "alpha": 1000.0,
+        "classifier": "ridge"
+      },
+      "layer": 14,
+      "model_id": "llama31_8b",
+      "original_fit_warnings": [],
+      "outer_test_fold": 4,
+      "refit_folds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "robust_fit_warnings": [],
+      "robust_sensitivity_stable": true,
+      "run_id": "nested",
+      "selection_protocol": "mixed_selected",
+      "templates": [
+        {
+          "canonical_mismatch_count": 0,
+          "canonical_mismatch_rate": 0.0,
+          "canonical_mismatch_sample_truncated": false,
+          "canonical_mismatch_semantic_ids": [],
+          "canonical_reproduced": true,
+          "eval_template": "claim_plain",
+          "n": 1333,
+          "original_accuracy": 0.8574643660915229,
+          "prediction_agreement": 1.0,
+          "robust_accuracy": 0.8574643660915229,
+          "robust_minus_original_accuracy": 0.0
+        },
+        {
+          "canonical_mismatch_count": 0,
+          "canonical_mismatch_rate": 0.0,
+          "canonical_mismatch_sample_truncated": false,
+          "canonical_mismatch_semantic_ids": [],
+          "canonical_reproduced": true,
+          "eval_template": "fact_check",
+          "n": 1333,
+          "original_accuracy": 0.8349587396849212,
+          "prediction_agreement": 1.0,
+          "robust_accuracy": 0.8349587396849212,
+          "robust_minus_original_accuracy": 0.0
+        },
+        {
+          "canonical_mismatch_count": 0,
+          "canonical_mismatch_rate": 0.0,
+          "canonical_mismatch_sample_truncated": false,
+          "canonical_mismatch_semantic_ids": [],
+          "canonical_reproduced": true,
+          "eval_template": "verification_question",
+          "n": 1333,
+          "original_accuracy": 0.8229557389347337,
+          "prediction_agreement": 1.0,
+          "robust_accuracy": 0.8229557389347337,
+          "robust_minus_original_accuracy": 0.0
+        }
+      ]
+    },
+    {
+      "canonical_reproduced": true,
+      "config": {
+        "alpha": 1000.0,
+        "classifier": "ridge"
+      },
+      "layer": 14,
+      "model_id": "llama31_8b",
+      "original_fit_warnings": [],
+      "outer_test_fold": 4,
+      "refit_folds": [
+        0,
+        1,
+        2
+      ],
+      "robust_fit_warnings": [],
+      "robust_sensitivity_stable": true,
+      "run_id": "current_split",
+      "selection_protocol": "id_selected",
+      "templates": [
+        {
+          "canonical_mismatch_count": 0,
+          "canonical_mismatch_rate": 0.0,
+          "canonical_mismatch_sample_truncated": false,
+          "canonical_mismatch_semantic_ids": [],
+          "canonical_reproduced": true,
+          "eval_template": "claim_plain",
+          "n": 1333,
+          "original_accuracy": 0.854463615903976,
+          "prediction_agreement": 1.0,
+          "robust_accuracy": 0.854463615903976,
+          "robust_minus_original_accuracy": 0.0
+        },
+        {
+          "canonical_mismatch_count": 0,
+          "canonical_mismatch_rate": 0.0,
+          "canonical_mismatch_sample_truncated": false,
+          "canonical_mismatch_semantic_ids": [],
+          "canonical_reproduced": true,
+          "eval_template": "fact_check",
+          "n": 1333,
+          "original_accuracy": 0.8379594898724682,
+          "prediction_agreement": 1.0,
+          "robust_accuracy": 0.8379594898724682,
+          "robust_minus_original_accuracy": 0.0
+        },
+        {
+          "canonical_mismatch_count": 0,
+          "canonical_mismatch_rate": 0.0,
+          "canonical_mismatch_sample_truncated": false,
+          "canonical_mismatch_semantic_ids": [],
+          "canonical_reproduced": true,
+          "eval_template": "verification_question",
+          "n": 1333,
+          "original_accuracy": 0.8282070517629407,
+          "prediction_agreement": 1.0,
+          "robust_accuracy": 0.8282070517629407,
+          "robust_minus_original_accuracy": 0.0
+        }
+      ]
+    },
+    {
+      "canonical_reproduced": true,
+      "config": {
+        "alpha": 1000.0,
+        "classifier": "ridge"
+      },
+      "layer": 14,
+      "model_id": "llama31_8b",
+      "original_fit_warnings": [],
+      "outer_test_fold": 4,
+      "refit_folds": [
+        0,
+        1,
+        2
+      ],
+      "robust_fit_warnings": [],
+      "robust_sensitivity_stable": true,
+      "run_id": "current_split",
+      "selection_protocol": "mixed_selected",
+      "templates": [
+        {
+          "canonical_mismatch_count": 0,
+          "canonical_mismatch_rate": 0.0,
+          "canonical_mismatch_sample_truncated": false,
+          "canonical_mismatch_semantic_ids": [],
+          "canonical_reproduced": true,
+          "eval_template": "claim_plain",
+          "n": 1333,
+          "original_accuracy": 0.854463615903976,
+          "prediction_agreement": 1.0,
+          "robust_accuracy": 0.854463615903976,
+          "robust_minus_original_accuracy": 0.0
+        },
+        {
+          "canonical_mismatch_count": 0,
+          "canonical_mismatch_rate": 0.0,
+          "canonical_mismatch_sample_truncated": false,
+          "canonical_mismatch_semantic_ids": [],
+          "canonical_reproduced": true,
+          "eval_template": "fact_check",
+          "n": 1333,
+          "original_accuracy": 0.8379594898724682,
+          "prediction_agreement": 1.0,
+          "robust_accuracy": 0.8379594898724682,
+          "robust_minus_original_accuracy": 0.0
+        },
+        {
+          "canonical_mismatch_count": 0,
+          "canonical_mismatch_rate": 0.0,
+          "canonical_mismatch_sample_truncated": false,
+          "canonical_mismatch_semantic_ids": [],
+          "canonical_reproduced": true,
+          "eval_template": "verification_question",
+          "n": 1333,
+          "original_accuracy": 0.8282070517629407,
+          "prediction_agreement": 1.0,
+          "robust_accuracy": 0.8282070517629407,
+          "robust_minus_original_accuracy": 0.0
+        }
+      ]
+    }
+  ],
+  "canonical_reproduction": {
+    "evaluation_count": 95988,
+    "failed_template_count": 9,
+    "mismatch_count": 9,
+    "mismatch_rate": 9.376172021502688e-05,
+    "template_count": 72
+  },
+  "config": "configs/phase38_fever_page_nested_selection_v2.json",
+  "nested_result": "artifacts/results/phase38_fever_page_nested_selection_v2.json",
+  "predictions": "artifacts/predictions/phase38_fever_page_nested_selection_v2_predictions.jsonl",
+  "protocol": "phase38_selected_configuration_convergence_v2",
+  "robust_refit": {
+    "linearsvc": "dual=auto, max_iter=50000, tol=1e-5",
+    "logistic": "lbfgs, max_iter=50000, tol=1e-6",
+    "ridge": "lsqr solver, tol=1e-7"
+  }
+}

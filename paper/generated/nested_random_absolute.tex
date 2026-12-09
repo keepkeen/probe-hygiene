@@ -1,0 +1,26 @@
+\begin{table}[!htbp]
+\centering
+\caption{Absolute nested out-of-fold metrics under semantic-group folds.}
+\label{tab:supp-nested_random-absolute}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}lllrrrrrr@{}}
+\toprule
+Model & Select & Environment & BAcc & AUROC & AUPRC & FPR & FNR & Prior-TV \\
+\midrule
+Llama-3.1-8B & ID-only & Plain & 0.857 & 0.933 & 0.927 & 0.163 & 0.124 & 0.020 \\
+Llama-3.1-8B & ID-only & Fact-check & 0.817 & 0.910 & 0.895 & 0.299 & 0.067 & 0.116 \\
+Llama-3.1-8B & ID-only & Verification & 0.782 & 0.898 & 0.890 & 0.353 & 0.082 & 0.136 \\
+Llama-3.1-8B & shift-aware & Plain & 0.856 & 0.934 & 0.928 & 0.159 & 0.128 & 0.015 \\
+Llama-3.1-8B & shift-aware & Fact-check & 0.818 & 0.916 & 0.906 & 0.292 & 0.071 & 0.111 \\
+Llama-3.1-8B & shift-aware & Verification & 0.739 & 0.899 & 0.892 & 0.485 & 0.037 & 0.224 \\
+Qwen2.5-7B & ID-only & Plain & 0.833 & 0.915 & 0.904 & 0.180 & 0.155 & 0.013 \\
+Qwen2.5-7B & ID-only & Fact-check & 0.790 & 0.865 & 0.844 & 0.248 & 0.171 & 0.038 \\
+Qwen2.5-7B & ID-only & Verification & 0.718 & 0.851 & 0.829 & 0.502 & 0.062 & 0.220 \\
+Qwen2.5-7B & shift-aware & Plain & 0.836 & 0.916 & 0.906 & 0.176 & 0.153 & 0.012 \\
+Qwen2.5-7B & shift-aware & Fact-check & 0.793 & 0.864 & 0.842 & 0.241 & 0.174 & 0.034 \\
+Qwen2.5-7B & shift-aware & Verification & 0.725 & 0.859 & 0.836 & 0.495 & 0.056 & 0.219 \\
+\bottomrule
+\end{tabular}
+\end{table}

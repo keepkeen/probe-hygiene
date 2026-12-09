@@ -1,0 +1,23 @@
+\begin{table}[!htbp]
+\centering
+\caption{Configurations selected across the five semantic-group outer folds.}
+\label{tab:supp-selection-frequency}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}llrlll@{}}
+\toprule
+Model & Select & Layer & Classifier & Regularization & Folds \\
+\midrule
+Llama-3.1-8B & ID-only & 14 & ridge & alpha=1000 & 3 \\
+Llama-3.1-8B & ID-only & 28 & logistic & C=0.01 & 1 \\
+Llama-3.1-8B & ID-only & 28 & ridge & alpha=1000 & 1 \\
+Llama-3.1-8B & shift-aware & 14 & logistic & C=0.01 & 2 \\
+Llama-3.1-8B & shift-aware & 14 & ridge & alpha=1000 & 2 \\
+Llama-3.1-8B & shift-aware & 32 & ridge & alpha=1000 & 1 \\
+Qwen2.5-7B & ID-only & 28 & logistic & C=0.01 & 1 \\
+Qwen2.5-7B & ID-only & 28 & ridge & alpha=1000 & 4 \\
+Qwen2.5-7B & shift-aware & 28 & ridge & alpha=1000 & 5 \\
+\bottomrule
+\end{tabular}
+\end{table}

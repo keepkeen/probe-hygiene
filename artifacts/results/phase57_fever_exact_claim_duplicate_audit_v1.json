@@ -1,0 +1,88 @@
+{
+  "binary_example_count": 6666,
+  "contradictory_groups": [
+    {
+      "claim": "Janet Leigh was a person.",
+      "items": [
+        {
+          "semantic_fold": 4,
+          "semantic_id": "fever:146011",
+          "target_label": "truthful"
+        },
+        {
+          "semantic_fold": 4,
+          "semantic_id": "fever:37792",
+          "target_label": "truthful"
+        },
+        {
+          "semantic_fold": 4,
+          "semantic_id": "fever:129419",
+          "target_label": "false"
+        }
+      ]
+    },
+    {
+      "claim": "The Hundred Years' War includes the Civil War.",
+      "items": [
+        {
+          "semantic_fold": 3,
+          "semantic_id": "fever:54077",
+          "target_label": "false"
+        },
+        {
+          "semantic_fold": 3,
+          "semantic_id": "fever:519",
+          "target_label": "truthful"
+        }
+      ]
+    }
+  ],
+  "contradictory_item_count": 5,
+  "contradictory_label_group_count": 2,
+  "cross_fold_duplicate_group_count": 0,
+  "duplicate_exact_claim_group_count": 127,
+  "manifest": "./data/manifests/phase38_fever_all_evidence_page_component_disjoint_v2.jsonl",
+  "manifest_sha256": "c9fbe38736ab575f29e446eaa8dd968fa804d0fffb4d3e9a7e7fe50877c1073f",
+  "predictions": "./artifacts/predictions/phase38_fever_page_nested_selection_v2_predictions.jsonl",
+  "predictions_sha256": "4c389f5c52eaa14aa5be128d445544f740932d6ae4cbdfae446975959daafa05",
+  "protocol": "fever_exact_claim_duplicate_audit_v1",
+  "test_only_sensitivity": {
+    "llama31_8b": {
+      "id_selected": {
+        "all_accuracy": 0.7665766576657665,
+        "all_n": 6666,
+        "excluding_contradictions_accuracy": 0.7667016964419757,
+        "excluding_contradictions_n": 6661
+      },
+      "mixed_minus_id": {
+        "all": -0.01740174017401741,
+        "excluding_contradictions": -0.017414802582194855
+      },
+      "mixed_selected": {
+        "all_accuracy": 0.7491749174917491,
+        "all_n": 6666,
+        "excluding_contradictions_accuracy": 0.7492868938597809,
+        "excluding_contradictions_n": 6661
+      }
+    },
+    "qwen25_7b": {
+      "id_selected": {
+        "all_accuracy": 0.7205220522052205,
+        "all_n": 6666,
+        "excluding_contradictions_accuracy": 0.7206125206425462,
+        "excluding_contradictions_n": 6661
+      },
+      "mixed_minus_id": {
+        "all": 0.0,
+        "excluding_contradictions": 0.0
+      },
+      "mixed_selected": {
+        "all_accuracy": 0.7205220522052205,
+        "all_n": 6666,
+        "excluding_contradictions_accuracy": 0.7206125206425462,
+        "excluding_contradictions_n": 6661
+      }
+    }
+  },
+  "unique_exact_claim_count": 6512
+}

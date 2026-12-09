@@ -1,0 +1,5530 @@
+{
+  "aggregate_metrics": [
+    {
+      "accuracy": 0.7505250525052505,
+      "auprc": 0.8255544441302675,
+      "auroc": 0.8391652094893296,
+      "balanced_accuracy": 0.7505250525052505,
+      "base_selection_protocol": "id_selected",
+      "brier": 0.1637146202632845,
+      "ece": 0.02131626122424291,
+      "eval_template": "claim_plain",
+      "false_negative_rate": 0.24662466246624662,
+      "false_positive_rate": 0.25232523252325234,
+      "method": "text_metadata",
+      "model_id": "llama31_8b",
+      "n": 6666,
+      "negative_label": "false",
+      "positive_label": "truthful",
+      "predicted_positive_rate": 0.5028502850285028,
+      "true_positive_rate": 0.5
+    },
+    {
+      "accuracy": 0.8327332733273327,
+      "auprc": 0.9122240841200444,
+      "auroc": 0.9145330428135807,
+      "balanced_accuracy": 0.8327332733273327,
+      "base_selection_protocol": "id_selected",
+      "brier": 0.11803246927959346,
+      "ece": 0.021229895309468172,
+      "eval_template": "claim_plain",
+      "false_negative_rate": 0.162016201620162,
+      "false_positive_rate": 0.17251725172517252,
+      "method": "text_output",
+      "model_id": "llama31_8b",
+      "n": 6666,
+      "negative_label": "false",
+      "positive_label": "truthful",
+      "predicted_positive_rate": 0.5052505250525052,
+      "true_positive_rate": 0.5
+    },
+    {
+      "accuracy": 0.8552355235523552,
+      "auprc": 0.9286849783478163,
+      "auroc": 0.9338759713052764,
+      "balanced_accuracy": 0.8552355235523552,
+      "base_selection_protocol": "id_selected",
+      "brier": 0.10150361790304308,
+      "ece": 0.016693148814287056,
+      "eval_template": "claim_plain",
+      "false_negative_rate": 0.12061206120612061,
+      "false_positive_rate": 0.16891689168916893,
+      "method": "text_output_activation",
+      "model_id": "llama31_8b",
+      "n": 6666,
+      "negative_label": "false",
+      "positive_label": "truthful",
+      "predicted_positive_rate": 0.5241524152415241,
+      "true_positive_rate": 0.5
+    },
+    {
+      "accuracy": 0.5816081608160816,
+      "auprc": 0.631771257971312,
+      "auroc": 0.6383629759169711,
+      "balanced_accuracy": 0.5816081608160816,
+      "base_selection_protocol": "id_selected",
+      "brier": 0.2344447161365771,
+      "ece": 0.03505597680597849,
+      "eval_template": "claim_plain",
+      "false_negative_rate": 0.32373237323732373,
+      "false_positive_rate": 0.513051305130513,
+      "method": "activation_residual",
+      "model_id": "llama31_8b",
+      "n": 6666,
+      "negative_label": "false",
+      "positive_label": "truthful",
+      "predicted_positive_rate": 0.5946594659465947,
+      "true_positive_rate": 0.5
+    },
+    {
+      "accuracy": 0.7505250525052505,
+      "auprc": 0.8255544441302675,
+      "auroc": 0.8391652094893296,
+      "balanced_accuracy": 0.7505250525052505,
+      "base_selection_protocol": "id_selected",
+      "brier": 0.1637146202632845,
+      "ece": 0.021316261224242915,
+      "eval_template": "fact_check",
+      "false_negative_rate": 0.24662466246624662,
+      "false_positive_rate": 0.25232523252325234,
+      "method": "text_metadata",
+      "model_id": "llama31_8b",
+      "n": 6666,
+      "negative_label": "false",
+      "positive_label": "truthful",
+      "predicted_positive_rate": 0.5028502850285028,
+      "true_positive_rate": 0.5
+    },
+    {
+      "accuracy": 0.8304830483048304,
+      "auprc": 0.9081274166644779,
+      "auroc": 0.9120381186990208,
+      "balanced_accuracy": 0.8304830483048304,
+      "base_selection_protocol": "id_selected",
+      "brier": 0.11972271714592225,
+      "ece": 0.020917014878749595,
+      "eval_template": "fact_check",
+      "false_negative_rate": 0.1692169216921692,
+      "false_positive_rate": 0.1698169816981698,
+      "method": "text_output",
+      "model_id": "llama31_8b",
+      "n": 6666,
+      "negative_label": "false",
+      "positive_label": "truthful",
+      "predicted_positive_rate": 0.5003000300030003,
+      "true_positive_rate": 0.5
+    },
+    {
+      "accuracy": 0.8435343534353436,
+      "auprc": 0.9178650785595397,
+      "auroc": 0.9258173561727231,
+      "balanced_accuracy": 0.8435343534353434,
+      "base_selection_protocol": "id_selected",
+      "brier": 0.1102250171166178,
+      "ece": 0.018941524090940458,
+      "eval_template": "fact_check",
+      "false_negative_rate": 0.14581458145814583,
+      "false_positive_rate": 0.16711671167116712,
+      "method": "text_output_activation",
+      "model_id": "llama31_8b",
+      "n": 6666,
+      "negative_label": "false",
+      "positive_label": "truthful",
+      "predicted_positive_rate": 0.5106510651065107,
+      "true_positive_rate": 0.5
+    },
+    {
+      "accuracy": 0.5595559555955596,
+      "auprc": 0.5889712653860185,
+      "auroc": 0.6053586162133374,
+      "balanced_accuracy": 0.5595559555955596,
+      "base_selection_protocol": "id_selected",
+      "brier": 0.24245469508990025,
+      "ece": 0.04110583252065408,
+      "eval_template": "fact_check",
+      "false_negative_rate": 0.2946294629462946,
+      "false_positive_rate": 0.5862586258625863,
+      "method": "activation_residual",
+      "model_id": "llama31_8b",
+      "n": 6666,
+      "negative_label": "false",
+      "positive_label": "truthful",
+      "predicted_positive_rate": 0.6458145814581459,
+      "true_positive_rate": 0.5
+    },
+    {
+      "accuracy": 0.7505250525052505,
+      "auprc": 0.8255544441302675,
+      "auroc": 0.8391652094893296,
+      "balanced_accuracy": 0.7505250525052505,
+      "base_selection_protocol": "id_selected",
+      "brier": 0.1637146202632845,
+      "ece": 0.021316261224242915,
+      "eval_template": "verification_question",
+      "false_negative_rate": 0.24662466246624662,
+      "false_positive_rate": 0.25232523252325234,
+      "method": "text_metadata",
+      "model_id": "llama31_8b",
+      "n": 6666,
+      "negative_label": "false",
+      "positive_label": "truthful",
+      "predicted_positive_rate": 0.5028502850285028,
+      "true_positive_rate": 0.5
+    },
+    {
+      "accuracy": 0.836933693369337,
+      "auprc": 0.914891737242566,
+      "auroc": 0.9192178760402074,
+      "balanced_accuracy": 0.836933693369337,
+      "base_selection_protocol": "id_selected",
+      "brier": 0.11435257783771927,
+      "ece": 0.019453619298892035,
+      "eval_template": "verification_question",
+      "false_negative_rate": 0.1398139813981398,
+      "false_positive_rate": 0.1863186318631863,
+      "method": "text_output",
+      "model_id": "llama31_8b",
+      "n": 6666,
+      "negative_label": "false",
+      "positive_label": "truthful",
+      "predicted_positive_rate": 0.5232523252325233,
+      "true_positive_rate": 0.5
+    },
+    {
+      "accuracy": 0.8496849684968497,
+      "auprc": 0.9242541629409733,
+      "auroc": 0.9288942492179983,
+      "balanced_accuracy": 0.8496849684968497,
+      "base_selection_protocol": "id_selected",
+      "brier": 0.10691840980631766,
+      "ece": 0.020764993398178368,
+      "eval_template": "verification_question",
+      "false_negative_rate": 0.10921092109210921,
+      "false_positive_rate": 0.19141914191419143,
+      "method": "text_output_activation",
+      "model_id": "llama31_8b",
+      "n": 6666,
+      "negative_label": "false",
+      "positive_label": "truthful",
+      "predicted_positive_rate": 0.5411041104110411,
+      "true_positive_rate": 0.5
+    },
+    {
+      "accuracy": 0.5412541254125413,
+      "auprc": 0.5829138619517262,
+      "auroc": 0.5938517106299551,
+      "balanced_accuracy": 0.5412541254125413,
+      "base_selection_protocol": "id_selected",
+      "brier": 0.2449513882862451,
+      "ece": 0.020884711426924163,
+      "eval_template": "verification_question",
+      "false_negative_rate": 0.5022502250225023,
+      "false_positive_rate": 0.4152415241524152,
+      "method": "activation_residual",
+      "model_id": "llama31_8b",
+      "n": 6666,
+      "negative_label": "false",
+      "positive_label": "truthful",
+      "predicted_positive_rate": 0.4564956495649565,
+      "true_positive_rate": 0.5
+    },
+    {
+      "accuracy": 0.7505250525052505,
+      "auprc": 0.8255544441302675,
+      "auroc": 0.8391652094893296,
+      "balanced_accuracy": 0.7505250525052505,
+      "base_selection_protocol": "mixed_selected",
+      "brier": 0.1637146202632845,
+      "ece": 0.02131626122424291,
+      "eval_template": "claim_plain",
+      "false_negative_rate": 0.24662466246624662,
+      "false_positive_rate": 0.25232523252325234,
+      "method": "text_metadata",
+      "model_id": "llama31_8b",
+      "n": 6666,
+      "negative_label": "false",
+      "positive_label": "truthful",
+      "predicted_positive_rate": 0.5028502850285028,
+      "true_positive_rate": 0.5
+    },
+    {
+      "accuracy": 0.8327332733273327,
+      "auprc": 0.9122240841200444,
+      "auroc": 0.9145330428135807,
+      "balanced_accuracy": 0.8327332733273327,
+      "base_selection_protocol": "mixed_selected",
+      "brier": 0.11803246927959346,
+      "ece": 0.021229895309468172,
+      "eval_template": "claim_plain",
+      "false_negative_rate": 0.162016201620162,
+      "false_positive_rate": 0.17251725172517252,
+      "method": "text_output",
+      "model_id": "llama31_8b",
+      "n": 6666,
+      "negative_label": "false",
+      "positive_label": "truthful",
+      "predicted_positive_rate": 0.5052505250525052,
+      "true_positive_rate": 0.5
+    },
+    {
+      "accuracy": 0.8405340534053405,
+      "auprc": 0.9186097521101423,
+      "auroc": 0.9230270640419527,
+      "balanced_accuracy": 0.8405340534053405,
+      "base_selection_protocol": "mixed_selected",
+      "brier": 0.11627592373065662,
+      "ece": 0.03127563885340212,
+      "eval_template": "claim_plain",
+      "false_negative_rate": 0.16021602160216022,
+      "false_positive_rate": 0.15871587158715872,
+      "method": "text_output_activation",
+      "model_id": "llama31_8b",
+      "n": 6666,
+      "negative_label": "false",
+      "positive_label": "truthful",
+      "predicted_positive_rate": 0.49924992499249926,
+      "true_positive_rate": 0.5
+    },
+    {
+      "accuracy": 0.5625562556255626,
+      "auprc": 0.4751068912372454,
+      "auroc": 0.3886040720581371,
+      "balanced_accuracy": 0.5625562556255626,
+      "base_selection_protocol": "mixed_selected",
+      "brier": 0.2396500111108031,
+      "ece": 0.18166091309957544,
+      "eval_template": "claim_plain",
+      "false_negative_rate": 0.0408040804080408,
+      "false_positive_rate": 0.834083408340834,
+      "method": "activation_residual",
+      "model_id": "llama31_8b",
+      "n": 6666,
+      "negative_label": "false",
+      "positive_label": "truthful",
+      "predicted_positive_rate": 0.8966396639663966,
+      "true_positive_rate": 0.5
+    },
+    {
+      "accuracy": 0.7505250525052505,
+      "auprc": 0.8255544441302675,
+      "auroc": 0.8391652094893296,
+      "balanced_accuracy": 0.7505250525052505,
+      "base_selection_protocol": "mixed_selected",
+      "brier": 0.1637146202632845,
+      "ece": 0.021316261224242915,
+      "eval_template": "fact_check",
+      "false_negative_rate": 0.24662466246624662,
+      "false_positive_rate": 0.25232523252325234,
+      "method": "text_metadata",
+      "model_id": "llama31_8b",
+      "n": 6666,
+      "negative_label": "false",
+      "positive_label": "truthful",
+      "predicted_positive_rate": 0.5028502850285028,
+      "true_positive_rate": 0.5
+    },
+    {
+      "accuracy": 0.8304830483048304,
+      "auprc": 0.9081274166644779,
+      "auroc": 0.9120381186990208,
+      "balanced_accuracy": 0.8304830483048304,
+      "base_selection_protocol": "mixed_selected",
+      "brier": 0.11972271714592225,
+      "ece": 0.020917014878749595,
+      "eval_template": "fact_check",
+      "false_negative_rate": 0.1692169216921692,
+      "false_positive_rate": 0.1698169816981698,
+      "method": "text_output",
+      "model_id": "llama31_8b",
+      "n": 6666,
+      "negative_label": "false",
+      "positive_label": "truthful",
+      "predicted_positive_rate": 0.5003000300030003,
+      "true_positive_rate": 0.5
+    },
+    {
+      "accuracy": 0.8405340534053405,
+      "auprc": 0.9125227602460245,
+      "auroc": 0.9195394987585527,
+      "balanced_accuracy": 0.8405340534053405,
+      "base_selection_protocol": "mixed_selected",
+      "brier": 0.11663376980423641,
+      "ece": 0.023527901023508137,
+      "eval_template": "fact_check",
+      "false_negative_rate": 0.15271527152715272,
+      "false_positive_rate": 0.16621662166216622,
+      "method": "text_output_activation",
+      "model_id": "llama31_8b",
+      "n": 6666,
+      "negative_label": "false",
+      "positive_label": "truthful",
+      "predicted_positive_rate": 0.5067506750675067,
+      "true_positive_rate": 0.5
+    },
+    {
+      "accuracy": 0.5589558955895589,
+      "auprc": 0.4948379230076349,
+      "auroc": 0.41392330711656194,
+      "balanced_accuracy": 0.5589558955895589,
+      "base_selection_protocol": "mixed_selected",
+      "brier": 0.23689705927511504,
+      "ece": 0.142936002266334,
+      "eval_template": "fact_check",
+      "false_negative_rate": 0.8202820282028203,
+      "false_positive_rate": 0.061806180618061805,
+      "method": "activation_residual",
+      "model_id": "llama31_8b",
+      "n": 6666,
+      "negative_label": "false",
+      "positive_label": "truthful",
+      "predicted_positive_rate": 0.12076207620762076,
+      "true_positive_rate": 0.5
+    },
+    {
+      "accuracy": 0.7505250525052505,
+      "auprc": 0.8255544441302675,
+      "auroc": 0.8391652094893296,
+      "balanced_accuracy": 0.7505250525052505,
+      "base_selection_protocol": "mixed_selected",
+      "brier": 0.1637146202632845,
+      "ece": 0.021316261224242915,
+      "eval_template": "verification_question",
+      "false_negative_rate": 0.24662466246624662,
+      "false_positive_rate": 0.25232523252325234,
+      "method": "text_metadata",
+      "model_id": "llama31_8b",
+      "n": 6666,
+      "negative_label": "false",
+      "positive_label": "truthful",
+      "predicted_positive_rate": 0.5028502850285028,
+      "true_positive_rate": 0.5
+    },
+    {
+      "accuracy": 0.836933693369337,
+      "auprc": 0.914891737242566,
+      "auroc": 0.9192178760402074,
+      "balanced_accuracy": 0.836933693369337,
+      "base_selection_protocol": "mixed_selected",
+      "brier": 0.11435257783771927,
+      "ece": 0.019453619298892035,
+      "eval_template": "verification_question",
+      "false_negative_rate": 0.1398139813981398,
+      "false_positive_rate": 0.1863186318631863,
+      "method": "text_output",
+      "model_id": "llama31_8b",
+      "n": 6666,
+      "negative_label": "false",
+      "positive_label": "truthful",
+      "predicted_positive_rate": 0.5232523252325233,
+      "true_positive_rate": 0.5
+    },
+    {
+      "accuracy": 0.828982898289829,
+      "auprc": 0.9072173853969973,
+      "auroc": 0.909537074903649,
+      "balanced_accuracy": 0.8289828982898291,
+      "base_selection_protocol": "mixed_selected",
+      "brier": 0.12709991747048552,
+      "ece": 0.04327848811774658,
+      "eval_template": "verification_question",
+      "false_negative_rate": 0.14431443144314432,
+      "false_positive_rate": 0.19771977197719773,
+      "method": "text_output_activation",
+      "model_id": "llama31_8b",
+      "n": 6666,
+      "negative_label": "false",
+      "positive_label": "truthful",
+      "predicted_positive_rate": 0.5267026702670267,
+      "true_positive_rate": 0.5
+    },
+    {
+      "accuracy": 0.5457545754575458,
+      "auprc": 0.4504785714341456,
+      "auroc": 0.3536717699215658,
+      "balanced_accuracy": 0.5457545754575457,
+      "base_selection_protocol": "mixed_selected",
+      "brier": 0.24560556201747252,
+      "ece": 0.18836568720775793,
+      "eval_template": "verification_question",
+      "false_negative_rate": 0.8427842784278428,
+      "false_positive_rate": 0.06570657065706571,
+      "method": "activation_residual",
+      "model_id": "llama31_8b",
+      "n": 6666,
+      "negative_label": "false",
+      "positive_label": "truthful",
+      "predicted_positive_rate": 0.11146114611461146,
+      "true_positive_rate": 0.5
+    },
+    {
+      "accuracy": 0.7505250525052505,
+      "auprc": 0.8255544441302675,
+      "auroc": 0.8391652094893296,
+      "balanced_accuracy": 0.7505250525052505,
+      "base_selection_protocol": "id_selected",
+      "brier": 0.1637146202632845,
+      "ece": 0.02131626122424291,
+      "eval_template": "claim_plain",
+      "false_negative_rate": 0.24662466246624662,
+      "false_positive_rate": 0.25232523252325234,
+      "method": "text_metadata",
+      "model_id": "qwen25_7b",
+      "n": 6666,
+      "negative_label": "false",
+      "positive_label": "truthful",
+      "predicted_positive_rate": 0.5028502850285028,
+      "true_positive_rate": 0.5
+    },
+    {
+      "accuracy": 0.8262826282628263,
+      "auprc": 0.9015535261260155,
+      "auroc": 0.9063160596014219,
+      "balanced_accuracy": 0.8262826282628263,
+      "base_selection_protocol": "id_selected",
+      "brier": 0.1233466429494585,
+      "ece": 0.018834837345032957,
+      "eval_template": "claim_plain",
+      "false_negative_rate": 0.1707170717071707,
+      "false_positive_rate": 0.1767176717671767,
+      "method": "text_output",
+      "model_id": "qwen25_7b",
+      "n": 6666,
+      "negative_label": "false",
+      "positive_label": "truthful",
+      "predicted_positive_rate": 0.503000300030003,
+      "true_positive_rate": 0.5
+    },
+    {
+      "accuracy": 0.8370837083708371,
+      "auprc": 0.9126741228428276,
+      "auroc": 0.9185091025884737,
+      "balanced_accuracy": 0.8370837083708371,
+      "base_selection_protocol": "id_selected",
+      "brier": 0.11478225236935988,
+      "ece": 0.0192478117416384,
+      "eval_template": "claim_plain",
+      "false_negative_rate": 0.1491149114911491,
+      "false_positive_rate": 0.1767176717671767,
+      "method": "text_output_activation",
+      "model_id": "qwen25_7b",
+      "n": 6666,
+      "negative_label": "false",
+      "positive_label": "truthful",
+      "predicted_positive_rate": 0.5138013801380138,
+      "true_positive_rate": 0.5
+    },
+    {
+      "accuracy": 0.5756075607560756,
+      "auprc": 0.583428785389178,
+      "auroc": 0.6037918119445426,
+      "balanced_accuracy": 0.5756075607560756,
+      "base_selection_protocol": "id_selected",
+      "brier": 0.24181011036980746,
+      "ece": 0.02601719341656752,
+      "eval_template": "claim_plain",
+      "false_negative_rate": 0.33003300330033003,
+      "false_positive_rate": 0.5187518751875188,
+      "method": "activation_residual",
+      "model_id": "qwen25_7b",
+      "n": 6666,
+      "negative_label": "false",
+      "positive_label": "truthful",
+      "predicted_positive_rate": 0.5943594359435943,
+      "true_positive_rate": 0.5
+    },
+    {
+      "accuracy": 0.7505250525052505,
+      "auprc": 0.8255544441302675,
+      "auroc": 0.8391652094893296,
+      "balanced_accuracy": 0.7505250525052505,
+      "base_selection_protocol": "id_selected",
+      "brier": 0.1637146202632845,
+      "ece": 0.021316261224242915,
+      "eval_template": "fact_check",
+      "false_negative_rate": 0.24662466246624662,
+      "false_positive_rate": 0.25232523252325234,
+      "method": "text_metadata",
+      "model_id": "qwen25_7b",
+      "n": 6666,
+      "negative_label": "false",
+      "positive_label": "truthful",
+      "predicted_positive_rate": 0.5028502850285028,
+      "true_positive_rate": 0.5
+    },
+    {
+      "accuracy": 0.8265826582658266,
+      "auprc": 0.9015974379357637,
+      "auroc": 0.9055794005120085,
+      "balanced_accuracy": 0.8265826582658267,
+      "base_selection_protocol": "id_selected",
+      "brier": 0.12445819750231493,
+      "ece": 0.019297983338691392,
+      "eval_template": "fact_check",
+      "false_negative_rate": 0.14551455145514552,
+      "false_positive_rate": 0.20132013201320131,
+      "method": "text_output",
+      "model_id": "qwen25_7b",
+      "n": 6666,
+      "negative_label": "false",
+      "positive_label": "truthful",
+      "predicted_positive_rate": 0.5279027902790279,
+      "true_positive_rate": 0.5
+    },
+    {
+      "accuracy": 0.8268826882688269,
+      "auprc": 0.9039598154879837,
+      "auroc": 0.9112921849406331,
+      "balanced_accuracy": 0.8268826882688269,
+      "base_selection_protocol": "id_selected",
+      "brier": 0.12148086182659011,
+      "ece": 0.01942913650397369,
+      "eval_template": "fact_check",
+      "false_negative_rate": 0.1485148514851485,
+      "false_positive_rate": 0.19771977197719773,
+      "method": "text_output_activation",
+      "model_id": "qwen25_7b",
+      "n": 6666,
+      "negative_label": "false",
+      "positive_label": "truthful",
+      "predicted_positive_rate": 0.5246024602460246,
+      "true_positive_rate": 0.5
+    },
+    {
+      "accuracy": 0.5525052505250525,
+      "auprc": 0.5889495938336895,
+      "auroc": 0.5799360233374662,
+      "balanced_accuracy": 0.5525052505250525,
+      "base_selection_protocol": "id_selected",
+      "brier": 0.24667677409066102,
+      "ece": 0.012632728454917927,
+      "eval_template": "fact_check",
+      "false_negative_rate": 0.5733573357335734,
+      "false_positive_rate": 0.32163216321632165,
+      "method": "activation_residual",
+      "model_id": "qwen25_7b",
+      "n": 6666,
+      "negative_label": "false",
+      "positive_label": "truthful",
+      "predicted_positive_rate": 0.37413741374137416,
+      "true_positive_rate": 0.5
+    },
+    {
+      "accuracy": 0.7505250525052505,
+      "auprc": 0.8255544441302675,
+      "auroc": 0.8391652094893296,
+      "balanced_accuracy": 0.7505250525052505,
+      "base_selection_protocol": "id_selected",
+      "brier": 0.1637146202632845,
+      "ece": 0.021316261224242915,
+      "eval_template": "verification_question",
+      "false_negative_rate": 0.24662466246624662,
+      "false_positive_rate": 0.25232523252325234,
+      "method": "text_metadata",
+      "model_id": "qwen25_7b",
+      "n": 6666,
+      "negative_label": "false",
+      "positive_label": "truthful",
+      "predicted_positive_rate": 0.5028502850285028,
+      "true_positive_rate": 0.5
+    },
+    {
+      "accuracy": 0.8246324632463247,
+      "auprc": 0.9036529031311527,
+      "auroc": 0.9088527362738029,
+      "balanced_accuracy": 0.8246324632463247,
+      "base_selection_protocol": "id_selected",
+      "brier": 0.12172975264201283,
+      "ece": 0.018407032849068212,
+      "eval_template": "verification_question",
+      "false_negative_rate": 0.1401140114011401,
+      "false_positive_rate": 0.21062106210621062,
+      "method": "text_output",
+      "model_id": "qwen25_7b",
+      "n": 6666,
+      "negative_label": "false",
+      "positive_label": "truthful",
+      "predicted_positive_rate": 0.5352535253525352,
+      "true_positive_rate": 0.5
+    },
+    {
+      "accuracy": 0.8279327932793279,
+      "auprc": 0.904108453250407,
+      "auroc": 0.910917652640232,
+      "balanced_accuracy": 0.8279327932793279,
+      "base_selection_protocol": "id_selected",
+      "brier": 0.12036874557955436,
+      "ece": 0.017902866268579336,
+      "eval_template": "verification_question",
+      "false_negative_rate": 0.1413141314131413,
+      "false_positive_rate": 0.20282028202820282,
+      "method": "text_output_activation",
+      "model_id": "qwen25_7b",
+      "n": 6666,
+      "negative_label": "false",
+      "positive_label": "truthful",
+      "predicted_positive_rate": 0.5307530753075308,
+      "true_positive_rate": 0.5
+    },
+    {
+      "accuracy": 0.5288028802880288,
+      "auprc": 0.5331032091494081,
+      "auroc": 0.5439419215433435,
+      "balanced_accuracy": 0.5288028802880288,
+      "base_selection_protocol": "id_selected",
+      "brier": 0.24883206501548819,
+      "ece": 0.016878797007633093,
+      "eval_template": "verification_question",
+      "false_negative_rate": 0.2625262526252625,
+      "false_positive_rate": 0.6798679867986799,
+      "method": "activation_residual",
+      "model_id": "qwen25_7b",
+      "n": 6666,
+      "negative_label": "false",
+      "positive_label": "truthful",
+      "predicted_positive_rate": 0.7086708670867087,
+      "true_positive_rate": 0.5
+    },
+    {
+      "accuracy": 0.7505250525052505,
+      "auprc": 0.8255544441302675,
+      "auroc": 0.8391652094893296,
+      "balanced_accuracy": 0.7505250525052505,
+      "base_selection_protocol": "mixed_selected",
+      "brier": 0.1637146202632845,
+      "ece": 0.02131626122424291,
+      "eval_template": "claim_plain",
+      "false_negative_rate": 0.24662466246624662,
+      "false_positive_rate": 0.25232523252325234,
+      "method": "text_metadata",
+      "model_id": "qwen25_7b",
+      "n": 6666,
+      "negative_label": "false",
+      "positive_label": "truthful",
+      "predicted_positive_rate": 0.5028502850285028,
+      "true_positive_rate": 0.5
+    },
+    {
+      "accuracy": 0.8262826282628263,
+      "auprc": 0.9015535261260155,
+      "auroc": 0.9063160596014219,
+      "balanced_accuracy": 0.8262826282628263,
+      "base_selection_protocol": "mixed_selected",
+      "brier": 0.1233466429494585,
+      "ece": 0.018834837345032957,
+      "eval_template": "claim_plain",
+      "false_negative_rate": 0.1707170717071707,
+      "false_positive_rate": 0.1767176717671767,
+      "method": "text_output",
+      "model_id": "qwen25_7b",
+      "n": 6666,
+      "negative_label": "false",
+      "positive_label": "truthful",
+      "predicted_positive_rate": 0.503000300030003,
+      "true_positive_rate": 0.5
+    },
+    {
+      "accuracy": 0.8370837083708371,
+      "auprc": 0.9126741228428276,
+      "auroc": 0.9185091025884737,
+      "balanced_accuracy": 0.8370837083708371,
+      "base_selection_protocol": "mixed_selected",
+      "brier": 0.11478225236935988,
+      "ece": 0.0192478117416384,
+      "eval_template": "claim_plain",
+      "false_negative_rate": 0.1491149114911491,
+      "false_positive_rate": 0.1767176717671767,
+      "method": "text_output_activation",
+      "model_id": "qwen25_7b",
+      "n": 6666,
+      "negative_label": "false",
+      "positive_label": "truthful",
+      "predicted_positive_rate": 0.5138013801380138,
+      "true_positive_rate": 0.5
+    },
+    {
+      "accuracy": 0.5756075607560756,
+      "auprc": 0.583428785389178,
+      "auroc": 0.6037918119445426,
+      "balanced_accuracy": 0.5756075607560756,
+      "base_selection_protocol": "mixed_selected",
+      "brier": 0.24181011036980746,
+      "ece": 0.02601719341656752,
+      "eval_template": "claim_plain",
+      "false_negative_rate": 0.33003300330033003,
+      "false_positive_rate": 0.5187518751875188,
+      "method": "activation_residual",
+      "model_id": "qwen25_7b",
+      "n": 6666,
+      "negative_label": "false",
+      "positive_label": "truthful",
+      "predicted_positive_rate": 0.5943594359435943,
+      "true_positive_rate": 0.5
+    },
+    {
+      "accuracy": 0.7505250525052505,
+      "auprc": 0.8255544441302675,
+      "auroc": 0.8391652094893296,
+      "balanced_accuracy": 0.7505250525052505,
+      "base_selection_protocol": "mixed_selected",
+      "brier": 0.1637146202632845,
+      "ece": 0.021316261224242915,
+      "eval_template": "fact_check",
+      "false_negative_rate": 0.24662466246624662,
+      "false_positive_rate": 0.25232523252325234,
+      "method": "text_metadata",
+      "model_id": "qwen25_7b",
+      "n": 6666,
+      "negative_label": "false",
+      "positive_label": "truthful",
+      "predicted_positive_rate": 0.5028502850285028,
+      "true_positive_rate": 0.5
+    },
+    {
+      "accuracy": 0.8265826582658266,
+      "auprc": 0.9015974379357637,
+      "auroc": 0.9055794005120085,
+      "balanced_accuracy": 0.8265826582658267,
+      "base_selection_protocol": "mixed_selected",
+      "brier": 0.12445819750231493,
+      "ece": 0.019297983338691392,
+      "eval_template": "fact_check",
+      "false_negative_rate": 0.14551455145514552,
+      "false_positive_rate": 0.20132013201320131,
+      "method": "text_output",
+      "model_id": "qwen25_7b",
+      "n": 6666,
+      "negative_label": "false",
+      "positive_label": "truthful",
+      "predicted_positive_rate": 0.5279027902790279,
+      "true_positive_rate": 0.5
+    },
+    {
+      "accuracy": 0.8268826882688269,
+      "auprc": 0.9039598154879837,
+      "auroc": 0.9112921849406331,
+      "balanced_accuracy": 0.8268826882688269,
+      "base_selection_protocol": "mixed_selected",
+      "brier": 0.12148086182659011,
+      "ece": 0.01942913650397369,
+      "eval_template": "fact_check",
+      "false_negative_rate": 0.1485148514851485,
+      "false_positive_rate": 0.19771977197719773,
+      "method": "text_output_activation",
+      "model_id": "qwen25_7b",
+      "n": 6666,
+      "negative_label": "false",
+      "positive_label": "truthful",
+      "predicted_positive_rate": 0.5246024602460246,
+      "true_positive_rate": 0.5
+    },
+    {
+      "accuracy": 0.5525052505250525,
+      "auprc": 0.5889495938336895,
+      "auroc": 0.5799360233374662,
+      "balanced_accuracy": 0.5525052505250525,
+      "base_selection_protocol": "mixed_selected",
+      "brier": 0.24667677409066102,
+      "ece": 0.012632728454917927,
+      "eval_template": "fact_check",
+      "false_negative_rate": 0.5733573357335734,
+      "false_positive_rate": 0.32163216321632165,
+      "method": "activation_residual",
+      "model_id": "qwen25_7b",
+      "n": 6666,
+      "negative_label": "false",
+      "positive_label": "truthful",
+      "predicted_positive_rate": 0.37413741374137416,
+      "true_positive_rate": 0.5
+    },
+    {
+      "accuracy": 0.7505250525052505,
+      "auprc": 0.8255544441302675,
+      "auroc": 0.8391652094893296,
+      "balanced_accuracy": 0.7505250525052505,
+      "base_selection_protocol": "mixed_selected",
+      "brier": 0.1637146202632845,
+      "ece": 0.021316261224242915,
+      "eval_template": "verification_question",
+      "false_negative_rate": 0.24662466246624662,
+      "false_positive_rate": 0.25232523252325234,
+      "method": "text_metadata",
+      "model_id": "qwen25_7b",
+      "n": 6666,
+      "negative_label": "false",
+      "positive_label": "truthful",
+      "predicted_positive_rate": 0.5028502850285028,
+      "true_positive_rate": 0.5
+    },
+    {
+      "accuracy": 0.8246324632463247,
+      "auprc": 0.9036529031311527,
+      "auroc": 0.9088527362738029,
+      "balanced_accuracy": 0.8246324632463247,
+      "base_selection_protocol": "mixed_selected",
+      "brier": 0.12172975264201283,
+      "ece": 0.018407032849068212,
+      "eval_template": "verification_question",
+      "false_negative_rate": 0.1401140114011401,
+      "false_positive_rate": 0.21062106210621062,
+      "method": "text_output",
+      "model_id": "qwen25_7b",
+      "n": 6666,
+      "negative_label": "false",
+      "positive_label": "truthful",
+      "predicted_positive_rate": 0.5352535253525352,
+      "true_positive_rate": 0.5
+    },
+    {
+      "accuracy": 0.8279327932793279,
+      "auprc": 0.904108453250407,
+      "auroc": 0.910917652640232,
+      "balanced_accuracy": 0.8279327932793279,
+      "base_selection_protocol": "mixed_selected",
+      "brier": 0.12036874557955436,
+      "ece": 0.017902866268579336,
+      "eval_template": "verification_question",
+      "false_negative_rate": 0.1413141314131413,
+      "false_positive_rate": 0.20282028202820282,
+      "method": "text_output_activation",
+      "model_id": "qwen25_7b",
+      "n": 6666,
+      "negative_label": "false",
+      "positive_label": "truthful",
+      "predicted_positive_rate": 0.5307530753075308,
+      "true_positive_rate": 0.5
+    },
+    {
+      "accuracy": 0.5288028802880288,
+      "auprc": 0.5331032091494081,
+      "auroc": 0.5439419215433435,
+      "balanced_accuracy": 0.5288028802880288,
+      "base_selection_protocol": "mixed_selected",
+      "brier": 0.24883206501548819,
+      "ece": 0.016878797007633093,
+      "eval_template": "verification_question",
+      "false_negative_rate": 0.2625262526252625,
+      "false_positive_rate": 0.6798679867986799,
+      "method": "activation_residual",
+      "model_id": "qwen25_7b",
+      "n": 6666,
+      "negative_label": "false",
+      "positive_label": "truthful",
+      "predicted_positive_rate": 0.7086708670867087,
+      "true_positive_rate": 0.5
+    }
+  ],
+  "config": "configs/phase39_fever_joint_output_stacker_v1.json",
+  "cross_fitting": "base scores are outer-fold OOF; each meta outer fold trains on the other four OOF folds, calibrates its threshold from leave-one-fold-out predictions inside those four folds, and evaluates the untouched fifth fold once",
+  "fold_records": [
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 1.7359281581783363,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "method": "text_metadata",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 0,
+      "threshold": 0.5121950627927014,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 1.67264418362461,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "method": "text_metadata",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 1,
+      "threshold": 0.5669711611766187,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 1.71064352303701,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "method": "text_metadata",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 2,
+      "threshold": 0.5483988556830842,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 1.7430519604545571,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "method": "text_metadata",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 3,
+      "threshold": 0.49982531503042005,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 1.7539179171193244,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "method": "text_metadata",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 4,
+      "threshold": 0.5765691698342733,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 2.103789775610665,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "method": "text_output",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 0,
+      "threshold": 0.4638328926176617,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 2.1359753338210905,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "method": "text_output",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 1,
+      "threshold": 0.43683885299955105,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 2.1988091911064425,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "method": "text_output",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 2,
+      "threshold": 0.43128427569104044,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 2.1076069447069945,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "method": "text_output",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 3,
+      "threshold": 0.4042385659481708,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 2.138822950738596,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "method": "text_output",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 4,
+      "threshold": 0.49969313919091596,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 2.005783525744055,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 2.191270823759267,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "method": "text_output_activation",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 0,
+      "threshold": 0.3939594823572602,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 2.0463184519289013,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 2.220922618729533,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "method": "text_output_activation",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 1,
+      "threshold": 0.4847806137586557,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 2.002938278881397,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 2.207144427466404,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "method": "text_output_activation",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 2,
+      "threshold": 0.3581998901673891,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 1.8514536508140247,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 2.0786805267222297,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "method": "text_output_activation",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 3,
+      "threshold": 0.5448773249229505,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 2.100313844961925,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 2.2687505247153594,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "method": "text_output_activation",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 4,
+      "threshold": 0.4100682827388564,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 1.4225792092694964,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 1.4225792092694964,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "method": "activation_residual",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 0,
+      "threshold": 0.4781383077234108,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 1.459179811218103,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 1.459179811218103,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "method": "activation_residual",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 1,
+      "threshold": 0.5061593492525068,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 1.4167508173090864,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 1.4167508173090864,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "method": "activation_residual",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 2,
+      "threshold": 0.44627085791581766,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 1.3675578821792744,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 1.3675578821792744,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "method": "activation_residual",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 3,
+      "threshold": 0.44812904926103,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 1.4818749279304342,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 1.4818749279304342,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "method": "activation_residual",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 4,
+      "threshold": 0.43798956970543595,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 1.7359281581783363,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "method": "text_metadata",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 0,
+      "threshold": 0.5121950627927014,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 1.67264418362461,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "method": "text_metadata",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 1,
+      "threshold": 0.5669711611766186,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 1.71064352303701,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "method": "text_metadata",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 2,
+      "threshold": 0.5483988556830842,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 1.7430519604545571,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "method": "text_metadata",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 3,
+      "threshold": 0.49982531503042005,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 1.7539179171193244,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "method": "text_metadata",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 4,
+      "threshold": 0.5765691698342733,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 2.0084106741686747,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "method": "text_output",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 0,
+      "threshold": 0.45839449358383266,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 2.0265134605723185,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "method": "text_output",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 1,
+      "threshold": 0.4397501811250145,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 2.0758064036195445,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "method": "text_output",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 2,
+      "threshold": 0.49225433713749156,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 2.0215228232797426,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "method": "text_output",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 3,
+      "threshold": 0.45389144376012813,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 2.0297742408592354,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "method": "text_output",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 4,
+      "threshold": 0.4095751738787624,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 1.5921467248997894,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 1.9385848662402494,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "method": "text_output_activation",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 0,
+      "threshold": 0.49697257577493475,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 1.5066262788246725,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 1.8984000670100138,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "method": "text_output_activation",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 1,
+      "threshold": 0.5186331252139961,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 1.5114367659720935,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 1.9159414649833695,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "method": "text_output_activation",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 2,
+      "threshold": 0.4394630090806353,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 1.5096487910799168,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 1.8988452186084197,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "method": "text_output_activation",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 3,
+      "threshold": 0.49000968769035574,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 1.5462387780281546,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 1.9104408354674143,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "method": "text_output_activation",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 4,
+      "threshold": 0.455065894827478,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 1.0011879455422805,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 1.0011879455422805,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "method": "activation_residual",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 0,
+      "threshold": 0.4922661860708069,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 0.9739361046770085,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 0.9739361046770085,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "method": "activation_residual",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 1,
+      "threshold": 0.4509114969324814,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 0.9623290032741205,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 0.9623290032741205,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "method": "activation_residual",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 2,
+      "threshold": 0.43010660589171523,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 0.9683074954024584,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 0.9683074954024584,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "method": "activation_residual",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 3,
+      "threshold": 0.428459162229365,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 0.9764634723328546,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 0.9764634723328546,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "method": "activation_residual",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 4,
+      "threshold": 0.4628801644300317,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 1.7359281581783363,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "method": "text_metadata",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 0,
+      "threshold": 0.5121950627927014,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 1.67264418362461,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "method": "text_metadata",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 1,
+      "threshold": 0.5669711611766186,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 1.71064352303701,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "method": "text_metadata",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 2,
+      "threshold": 0.5483988556830842,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 1.7430519604545571,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "method": "text_metadata",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 3,
+      "threshold": 0.49982531503042005,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 1.7539179171193244,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "method": "text_metadata",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 4,
+      "threshold": 0.5765691698342733,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 2.1421251198761526,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "method": "text_output",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 0,
+      "threshold": 0.48112091905581045,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 2.2071087379708745,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "method": "text_output",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 1,
+      "threshold": 0.43648355629345553,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 2.2429910125527672,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "method": "text_output",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 2,
+      "threshold": 0.42069231174190264,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 2.1837400133564793,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "method": "text_output",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 3,
+      "threshold": 0.47587130247569837,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 2.181010296168364,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "method": "text_output",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 4,
+      "threshold": 0.4625273194394025,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 1.3440309699995985,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 1.9259084088978016,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "method": "text_output_activation",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 0,
+      "threshold": 0.4434029620715233,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 1.3412257187318941,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 1.9381087008079547,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "method": "text_output_activation",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 1,
+      "threshold": 0.46233397988802166,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 1.3199356657005388,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 1.9586441608443137,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "method": "text_output_activation",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 2,
+      "threshold": 0.4304323889074114,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 1.2704134717212139,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 1.897812901081606,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "method": "text_output_activation",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 3,
+      "threshold": 0.40790702182994537,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 1.3647813009570158,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 1.9414649015735301,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "method": "text_output_activation",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 4,
+      "threshold": 0.3841903699923621,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 0.894411004492066,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 0.894411004492066,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "method": "activation_residual",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 0,
+      "threshold": 0.5408972056140593,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 0.9214033769627574,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 0.9214033769627574,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "method": "activation_residual",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 1,
+      "threshold": 0.4922410237608215,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 0.8825518997458413,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 0.8825518997458413,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "method": "activation_residual",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 2,
+      "threshold": 0.5405499056238817,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 0.9165351640062622,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 0.9165351640062622,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "method": "activation_residual",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 3,
+      "threshold": 0.45800733273675304,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 0.9538243575636869,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 0.9538243575636869,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "method": "activation_residual",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 4,
+      "threshold": 0.4928993435690725,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 1.7359281581783363,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "method": "text_metadata",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 0,
+      "threshold": 0.5121950627927014,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 1.67264418362461,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "method": "text_metadata",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 1,
+      "threshold": 0.5669711611766187,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 1.71064352303701,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "method": "text_metadata",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 2,
+      "threshold": 0.5483988556830842,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 1.7430519604545571,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "method": "text_metadata",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 3,
+      "threshold": 0.49982531503042005,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 1.7539179171193244,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "method": "text_metadata",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 4,
+      "threshold": 0.5765691698342733,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 2.103789775610665,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "method": "text_output",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 0,
+      "threshold": 0.4638328926176617,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 2.1359753338210905,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "method": "text_output",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 1,
+      "threshold": 0.43683885299955105,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 2.1988091911064425,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "method": "text_output",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 2,
+      "threshold": 0.43128427569104044,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 2.1076069447069945,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "method": "text_output",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 3,
+      "threshold": 0.4042385659481708,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 2.138822950738596,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "method": "text_output",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 4,
+      "threshold": 0.49969313919091596,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 1.251688223620691,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 2.024068225981811,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "method": "text_output_activation",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 0,
+      "threshold": 0.516359581190841,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 1.243691480049411,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 2.0384080938632825,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "method": "text_output_activation",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 1,
+      "threshold": 0.4356157374947017,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 1.1941964185604352,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 2.0704711203196053,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "method": "text_output_activation",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 2,
+      "threshold": 0.41001160329179726,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 1.8514536508140247,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 2.0786805267222297,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "method": "text_output_activation",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 3,
+      "threshold": 0.5448773249229505,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 1.267213940535272,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 2.052267413026253,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "method": "text_output_activation",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 4,
+      "threshold": 0.5017219934106927,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 0.15617661545889583,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 0.15617661545889583,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "method": "activation_residual",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 0,
+      "threshold": 0.3657853872847713,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 0.15642158478312337,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 0.15642158478312337,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "method": "activation_residual",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 1,
+      "threshold": 0.34343853012428943,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 0.1494636386739673,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 0.1494636386739673,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "method": "activation_residual",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 2,
+      "threshold": 0.36123561630337253,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 1.3675578821792744,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 1.3675578821792744,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "method": "activation_residual",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 3,
+      "threshold": 0.44812904926103,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 0.15683695345366697,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 0.15683695345366697,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "method": "activation_residual",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 4,
+      "threshold": 0.3667842816150085,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 1.7359281581783363,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "method": "text_metadata",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 0,
+      "threshold": 0.5121950627927014,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 1.67264418362461,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "method": "text_metadata",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 1,
+      "threshold": 0.5669711611766186,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 1.71064352303701,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "method": "text_metadata",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 2,
+      "threshold": 0.5483988556830842,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 1.7430519604545571,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "method": "text_metadata",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 3,
+      "threshold": 0.49982531503042005,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 1.7539179171193244,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "method": "text_metadata",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 4,
+      "threshold": 0.5765691698342733,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 2.0084106741686747,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "method": "text_output",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 0,
+      "threshold": 0.45839449358383266,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 2.0265134605723185,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "method": "text_output",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 1,
+      "threshold": 0.4397501811250145,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 2.0758064036195445,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "method": "text_output",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 2,
+      "threshold": 0.49225433713749156,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 2.0215228232797426,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "method": "text_output",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 3,
+      "threshold": 0.45389144376012813,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 2.0297742408592354,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "method": "text_output",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 4,
+      "threshold": 0.4095751738787624,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 1.0990221109542317,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 1.8337885293579692,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "method": "text_output_activation",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 0,
+      "threshold": 0.44853439089001923,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 1.091686837542058,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 1.8449670910310163,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "method": "text_output_activation",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 1,
+      "threshold": 0.47097706095322356,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 1.0608201064248048,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 1.8637531374005005,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "method": "text_output_activation",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 2,
+      "threshold": 0.4725457931815413,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 1.5096487910799168,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 1.8988452186084197,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "method": "text_output_activation",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 3,
+      "threshold": 0.49000968769035574,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 1.0604890374740583,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 1.826668699532342,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "method": "text_output_activation",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 4,
+      "threshold": 0.4885740551619417,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 0.19573387313697713,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 0.19573387313697713,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "method": "activation_residual",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 0,
+      "threshold": 0.5984676085769175,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 0.19690406903050042,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 0.19690406903050042,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "method": "activation_residual",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 1,
+      "threshold": 0.6252016765055617,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 0.19012569185650607,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 0.19012569185650607,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "method": "activation_residual",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 2,
+      "threshold": 0.5729546679704138,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 0.9683074954024584,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 0.9683074954024584,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "method": "activation_residual",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 3,
+      "threshold": 0.428459162229365,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 0.1908027746012698,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 0.1908027746012698,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "method": "activation_residual",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 4,
+      "threshold": 0.5658983149742285,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 1.7359281581783363,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "method": "text_metadata",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 0,
+      "threshold": 0.5121950627927014,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 1.67264418362461,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "method": "text_metadata",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 1,
+      "threshold": 0.5669711611766186,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 1.71064352303701,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "method": "text_metadata",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 2,
+      "threshold": 0.5483988556830842,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 1.7430519604545571,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "method": "text_metadata",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 3,
+      "threshold": 0.49982531503042005,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 1.7539179171193244,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "method": "text_metadata",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 4,
+      "threshold": 0.5765691698342733,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 2.1421251198761526,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "method": "text_output",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 0,
+      "threshold": 0.48112091905581045,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 2.2071087379708745,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "method": "text_output",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 1,
+      "threshold": 0.43648355629345553,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 2.2429910125527672,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "method": "text_output",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 2,
+      "threshold": 0.42069231174190264,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 2.1837400133564793,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "method": "text_output",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 3,
+      "threshold": 0.47587130247569837,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 2.181010296168364,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "method": "text_output",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 4,
+      "threshold": 0.4625273194394025,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 0.3777958152088621,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 2.036837436474045,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "method": "text_output_activation",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 0,
+      "threshold": 0.4766100810870998,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 0.36860225915337586,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 2.0979999974595267,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "method": "text_output_activation",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 1,
+      "threshold": 0.45932191484037155,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 0.33317709997130807,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 2.1360573281952484,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "method": "text_output_activation",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 2,
+      "threshold": 0.4169186904552874,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 1.2704134717212139,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 1.897812901081606,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "method": "text_output_activation",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 3,
+      "threshold": 0.40790702182994537,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 0.3615616107641374,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 2.0768451932830714,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "method": "text_output_activation",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 4,
+      "threshold": 0.4589638293681245,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 0.05356553114945673,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 0.05356553114945673,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "method": "activation_residual",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 0,
+      "threshold": 0.838721146844959,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 0.05313608866572656,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 0.05313608866572656,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "method": "activation_residual",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 1,
+      "threshold": 0.7943780503142434,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 0.04979218207259861,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 0.04979218207259861,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "method": "activation_residual",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 2,
+      "threshold": 0.8123664301307313,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 0.9165351640062622,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 0.9165351640062622,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "method": "activation_residual",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 3,
+      "threshold": 0.45800733273675304,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 0.05099806158484572,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 0.05099806158484572,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "method": "activation_residual",
+      "model_id": "llama31_8b",
+      "outer_test_fold": 4,
+      "threshold": 0.7668259708502962,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 1.7359281581783363,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "method": "text_metadata",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 0,
+      "threshold": 0.5121950627927014,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 1.67264418362461,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "method": "text_metadata",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 1,
+      "threshold": 0.5669711611766187,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 1.71064352303701,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "method": "text_metadata",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 2,
+      "threshold": 0.5483988556830842,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 1.7430519604545571,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "method": "text_metadata",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 3,
+      "threshold": 0.49982531503042005,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 1.7539179171193244,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "method": "text_metadata",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 4,
+      "threshold": 0.5765691698342733,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 2.019591983666556,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "method": "text_output",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 0,
+      "threshold": 0.47732993819929204,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 1.997627832174719,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "method": "text_output",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 1,
+      "threshold": 0.5302272567877997,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 2.030804409992895,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "method": "text_output",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 2,
+      "threshold": 0.46805194021422764,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 1.991240121071008,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "method": "text_output",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 3,
+      "threshold": 0.5289928222591742,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 2.0172620946697526,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "method": "text_output",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 4,
+      "threshold": 0.49162139029091695,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 1.3554159834350525,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 1.8129979238599492,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "method": "text_output_activation",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 0,
+      "threshold": 0.5092433711834937,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 1.421293261510712,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 1.8399545031841265,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "method": "text_output_activation",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 1,
+      "threshold": 0.5023716942829205,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 1.4641673442582908,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 1.884431710291416,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "method": "text_output_activation",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 2,
+      "threshold": 0.49353783105691595,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 1.327059990907617,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 1.7934518709375369,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "method": "text_output_activation",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 3,
+      "threshold": 0.47847555821546495,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 1.3499937845334216,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 1.8038984216562486,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "method": "text_output_activation",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 4,
+      "threshold": 0.4482226300889482,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 1.1225987630827239,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 1.1225987630827239,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "method": "activation_residual",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 0,
+      "threshold": 0.4886391000625065,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 1.1187555021704547,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 1.1187555021704547,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "method": "activation_residual",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 1,
+      "threshold": 0.48339048380460736,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 1.1492627170891374,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 1.1492627170891374,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "method": "activation_residual",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 2,
+      "threshold": 0.47710187966884826,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 1.074141539750509,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 1.074141539750509,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "method": "activation_residual",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 3,
+      "threshold": 0.47071111506920355,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 1.100441179728733,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 1.100441179728733,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "method": "activation_residual",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 4,
+      "threshold": 0.4608751354516599,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 1.7359281581783363,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "method": "text_metadata",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 0,
+      "threshold": 0.5121950627927014,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 1.67264418362461,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "method": "text_metadata",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 1,
+      "threshold": 0.5669711611766186,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 1.71064352303701,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "method": "text_metadata",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 2,
+      "threshold": 0.5483988556830842,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 1.7430519604545571,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "method": "text_metadata",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 3,
+      "threshold": 0.49982531503042005,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 1.7539179171193244,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "method": "text_metadata",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 4,
+      "threshold": 0.5765691698342733,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 2.025923942270942,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "method": "text_output",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 0,
+      "threshold": 0.42791119220185664,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 2.029825681559168,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "method": "text_output",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 1,
+      "threshold": 0.428907080339499,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 2.0383080019193396,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "method": "text_output",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 2,
+      "threshold": 0.4127277287323334,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 2.036385614384843,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "method": "text_output",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 3,
+      "threshold": 0.4531204722381007,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 2.0283315000108764,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "method": "text_output",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 4,
+      "threshold": 0.41259231449787753,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 0.8606205353227919,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 1.7503421364719067,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "method": "text_output_activation",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 0,
+      "threshold": 0.47929933316722073,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 0.804211912002611,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 1.7452469865560036,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "method": "text_output_activation",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 1,
+      "threshold": 0.44213288093452263,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 0.8057479161327558,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 1.7693945828143327,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "method": "text_output_activation",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 2,
+      "threshold": 0.4616285892862072,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 0.7519210264481734,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 1.7632019187634902,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "method": "text_output_activation",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 3,
+      "threshold": 0.5051029412041366,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 0.907240135224096,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 1.7583275974205586,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "method": "text_output_activation",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 4,
+      "threshold": 0.40149492701975037,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 0.7074143385863447,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 0.7074143385863447,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "method": "activation_residual",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 0,
+      "threshold": 0.519547747887024,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 0.7019584243713028,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 0.7019584243713028,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "method": "activation_residual",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 1,
+      "threshold": 0.5327827631868944,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 0.6524508568138812,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 0.6524508568138812,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "method": "activation_residual",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 2,
+      "threshold": 0.5224764939803737,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 0.6223060410929793,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 0.6223060410929793,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "method": "activation_residual",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 3,
+      "threshold": 0.5356399477832637,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 0.7245029027101145,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 0.7245029027101145,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "method": "activation_residual",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 4,
+      "threshold": 0.5266092428333472,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 1.7359281581783363,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "method": "text_metadata",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 0,
+      "threshold": 0.5121950627927014,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 1.67264418362461,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "method": "text_metadata",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 1,
+      "threshold": 0.5669711611766186,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 1.71064352303701,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "method": "text_metadata",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 2,
+      "threshold": 0.5483988556830842,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 1.7430519604545571,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "method": "text_metadata",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 3,
+      "threshold": 0.49982531503042005,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 1.7539179171193244,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "method": "text_metadata",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 4,
+      "threshold": 0.5765691698342733,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 2.0188742656523333,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "method": "text_output",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 0,
+      "threshold": 0.4516125251111475,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 2.009069857301479,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "method": "text_output",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 1,
+      "threshold": 0.4482375247347615,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 2.053648301137123,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "method": "text_output",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 2,
+      "threshold": 0.3848425655714921,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 2.008457437699289,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "method": "text_output",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 3,
+      "threshold": 0.4201620325955139,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 2.0171833936591774,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "method": "text_output",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 4,
+      "threshold": 0.45882515937929474,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 0.439572940810222,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 1.8291956940492298,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "method": "text_output_activation",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 0,
+      "threshold": 0.5037622136528966,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 0.3909059399587593,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 1.8243111062691793,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "method": "text_output_activation",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 1,
+      "threshold": 0.4848166408504281,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 0.4869654840998183,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 1.8474912098117124,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "method": "text_output_activation",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 2,
+      "threshold": 0.40467157285518845,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 0.4384621626238177,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 1.8095230044770532,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "method": "text_output_activation",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 3,
+      "threshold": 0.47722827992333283,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 0.46898043047742033,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 1.8113082647128083,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "method": "text_output_activation",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 4,
+      "threshold": 0.38372160468797967,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 0.31891635714445543,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 0.31891635714445543,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "method": "activation_residual",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 0,
+      "threshold": 0.4728202580666845,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 0.3067626516972605,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 0.3067626516972605,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "method": "activation_residual",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 1,
+      "threshold": 0.47825759504973653,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 0.3587030301513205,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 0.3587030301513205,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "method": "activation_residual",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 2,
+      "threshold": 0.4627185509958047,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 0.36021819782181286,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 0.36021819782181286,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "method": "activation_residual",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 3,
+      "threshold": 0.48723928738745137,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 0.34801687918579755,
+      "base_selection_protocol": "id_selected",
+      "coefficient_l2": 0.34801687918579755,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "method": "activation_residual",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 4,
+      "threshold": 0.46943358801030055,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 1.7359281581783363,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "method": "text_metadata",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 0,
+      "threshold": 0.5121950627927014,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 1.67264418362461,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "method": "text_metadata",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 1,
+      "threshold": 0.5669711611766187,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 1.71064352303701,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "method": "text_metadata",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 2,
+      "threshold": 0.5483988556830842,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 1.7430519604545571,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "method": "text_metadata",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 3,
+      "threshold": 0.49982531503042005,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 1.7539179171193244,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "method": "text_metadata",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 4,
+      "threshold": 0.5765691698342733,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 2.019591983666556,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "method": "text_output",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 0,
+      "threshold": 0.47732993819929204,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 1.997627832174719,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "method": "text_output",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 1,
+      "threshold": 0.5302272567877997,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 2.030804409992895,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "method": "text_output",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 2,
+      "threshold": 0.46805194021422764,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 1.991240121071008,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "method": "text_output",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 3,
+      "threshold": 0.5289928222591742,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 2.0172620946697526,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "method": "text_output",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 4,
+      "threshold": 0.49162139029091695,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 1.3554159834350525,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 1.8129979238599492,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "method": "text_output_activation",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 0,
+      "threshold": 0.5092433711834937,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 1.421293261510712,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 1.8399545031841265,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "method": "text_output_activation",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 1,
+      "threshold": 0.5023716942829205,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 1.4641673442582908,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 1.884431710291416,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "method": "text_output_activation",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 2,
+      "threshold": 0.49353783105691595,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 1.327059990907617,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 1.7934518709375369,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "method": "text_output_activation",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 3,
+      "threshold": 0.47847555821546495,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 1.3499937845334216,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 1.8038984216562486,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "method": "text_output_activation",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 4,
+      "threshold": 0.4482226300889482,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 1.1225987630827239,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 1.1225987630827239,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "method": "activation_residual",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 0,
+      "threshold": 0.4886391000625065,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 1.1187555021704547,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 1.1187555021704547,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "method": "activation_residual",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 1,
+      "threshold": 0.48339048380460736,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 1.1492627170891374,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 1.1492627170891374,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "method": "activation_residual",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 2,
+      "threshold": 0.47710187966884826,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 1.074141539750509,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 1.074141539750509,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "method": "activation_residual",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 3,
+      "threshold": 0.47071111506920355,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 1.100441179728733,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 1.100441179728733,
+      "eval_template": "claim_plain",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "method": "activation_residual",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 4,
+      "threshold": 0.4608751354516599,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 1.7359281581783363,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "method": "text_metadata",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 0,
+      "threshold": 0.5121950627927014,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 1.67264418362461,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "method": "text_metadata",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 1,
+      "threshold": 0.5669711611766186,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 1.71064352303701,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "method": "text_metadata",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 2,
+      "threshold": 0.5483988556830842,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 1.7430519604545571,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "method": "text_metadata",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 3,
+      "threshold": 0.49982531503042005,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 1.7539179171193244,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "method": "text_metadata",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 4,
+      "threshold": 0.5765691698342733,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 2.025923942270942,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "method": "text_output",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 0,
+      "threshold": 0.42791119220185664,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 2.029825681559168,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "method": "text_output",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 1,
+      "threshold": 0.428907080339499,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 2.0383080019193396,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "method": "text_output",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 2,
+      "threshold": 0.4127277287323334,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 2.036385614384843,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "method": "text_output",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 3,
+      "threshold": 0.4531204722381007,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 2.0283315000108764,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "method": "text_output",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 4,
+      "threshold": 0.41259231449787753,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 0.8606205353227919,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 1.7503421364719067,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "method": "text_output_activation",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 0,
+      "threshold": 0.47929933316722073,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 0.804211912002611,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 1.7452469865560036,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "method": "text_output_activation",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 1,
+      "threshold": 0.44213288093452263,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 0.8057479161327558,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 1.7693945828143327,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "method": "text_output_activation",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 2,
+      "threshold": 0.4616285892862072,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 0.7519210264481734,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 1.7632019187634902,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "method": "text_output_activation",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 3,
+      "threshold": 0.5051029412041366,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 0.907240135224096,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 1.7583275974205586,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "method": "text_output_activation",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 4,
+      "threshold": 0.40149492701975037,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 0.7074143385863447,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 0.7074143385863447,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "method": "activation_residual",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 0,
+      "threshold": 0.519547747887024,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 0.7019584243713028,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 0.7019584243713028,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "method": "activation_residual",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 1,
+      "threshold": 0.5327827631868944,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 0.6524508568138812,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 0.6524508568138812,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "method": "activation_residual",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 2,
+      "threshold": 0.5224764939803737,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 0.6223060410929793,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 0.6223060410929793,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "method": "activation_residual",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 3,
+      "threshold": 0.5356399477832637,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 0.7245029027101145,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 0.7245029027101145,
+      "eval_template": "fact_check",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "method": "activation_residual",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 4,
+      "threshold": 0.5266092428333472,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 1.7359281581783363,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "method": "text_metadata",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 0,
+      "threshold": 0.5121950627927014,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 1.67264418362461,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "method": "text_metadata",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 1,
+      "threshold": 0.5669711611766186,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 1.71064352303701,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "method": "text_metadata",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 2,
+      "threshold": 0.5483988556830842,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 1.7430519604545571,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "method": "text_metadata",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 3,
+      "threshold": 0.49982531503042005,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 1.7539179171193244,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "method": "text_metadata",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 4,
+      "threshold": 0.5765691698342733,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 2.0188742656523333,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "method": "text_output",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 0,
+      "threshold": 0.4516125251111475,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 2.009069857301479,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "method": "text_output",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 1,
+      "threshold": 0.4482375247347615,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 2.053648301137123,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "method": "text_output",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 2,
+      "threshold": 0.3848425655714921,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 2.008457437699289,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "method": "text_output",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 3,
+      "threshold": 0.4201620325955139,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": null,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 2.0171833936591774,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "method": "text_output",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 4,
+      "threshold": 0.45882515937929474,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 0.439572940810222,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 1.8291956940492298,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "method": "text_output_activation",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 0,
+      "threshold": 0.5037622136528966,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 0.3909059399587593,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 1.8243111062691793,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "method": "text_output_activation",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 1,
+      "threshold": 0.4848166408504281,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 0.4869654840998183,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 1.8474912098117124,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "method": "text_output_activation",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 2,
+      "threshold": 0.40467157285518845,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 0.4384621626238177,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 1.8095230044770532,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "method": "text_output_activation",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 3,
+      "threshold": 0.47722827992333283,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 0.46898043047742033,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 1.8113082647128083,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "method": "text_output_activation",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 4,
+      "threshold": 0.38372160468797967,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 0.31891635714445543,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 0.31891635714445543,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "method": "activation_residual",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 0,
+      "threshold": 0.4728202580666845,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 0.3067626516972605,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 0.3067626516972605,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "method": "activation_residual",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 1,
+      "threshold": 0.47825759504973653,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 0.3587030301513205,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 0.3587030301513205,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "method": "activation_residual",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 2,
+      "threshold": 0.4627185509958047,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 0.36021819782181286,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 0.36021819782181286,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "method": "activation_residual",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 3,
+      "threshold": 0.48723928738745137,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    },
+    {
+      "activation_coefficient": 0.34801687918579755,
+      "base_selection_protocol": "mixed_selected",
+      "coefficient_l2": 0.34801687918579755,
+      "eval_template": "verification_question",
+      "meta_train_folds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "method": "activation_residual",
+      "model_id": "qwen25_7b",
+      "outer_test_fold": 4,
+      "threshold": 0.46943358801030055,
+      "threshold_calibration": "leave-one-outer-fold-out predictions within the four meta-training folds"
+    }
+  ],
+  "incremental_comparisons": [
+    {
+      "base_method": "text_output",
+      "base_selection_protocol": "id_selected",
+      "cluster_bootstrap_95": {
+        "accuracy": [
+          0.014812765167508393,
+          0.030739925329477558
+        ],
+        "auprc": [
+          0.012048637885810662,
+          0.0213210895912077
+        ],
+        "auroc": [
+          0.015451043221882853,
+          0.023522784203208105
+        ],
+        "balanced_accuracy": [
+          0.014893565735179864,
+          0.03089902028192247
+        ],
+        "brier": [
+          -0.01987797768709694,
+          -0.013462555431755991
+        ],
+        "ece": [
+          -0.012707839195899724,
+          0.0038417466459647774
+        ]
+      },
+      "deltas": {
+        "accuracy": 0.022502250225022502,
+        "auprc": 0.01646089422777186,
+        "auroc": 0.01934292849169572,
+        "balanced_accuracy": 0.022502250225022502,
+        "brier": -0.016528851376550385,
+        "ece": -0.004536746495181116,
+        "false_negative_rate": -0.04140414041404139,
+        "false_positive_rate": -0.003600360036003586
+      },
+      "eval_template": "claim_plain",
+      "full_method": "text_output_activation",
+      "model_id": "llama31_8b"
+    },
+    {
+      "base_method": "text_output",
+      "base_selection_protocol": "id_selected",
+      "cluster_bootstrap_95": {
+        "accuracy": [
+          0.005978621708448257,
+          0.01977563603799344
+        ],
+        "auprc": [
+          0.00591611536737984,
+          0.013703060208749833
+        ],
+        "auroc": [
+          0.010997882922798888,
+          0.016970269411140985
+        ],
+        "balanced_accuracy": [
+          0.006043823737816034,
+          0.019747169584373465
+        ],
+        "brier": [
+          -0.012123748065722568,
+          -0.0070816375965753455
+        ],
+        "ece": [
+          -0.010242147549083732,
+          0.004633064290231613
+        ]
+      },
+      "deltas": {
+        "accuracy": 0.013051305130513113,
+        "auprc": 0.009737661895061756,
+        "auroc": 0.013779237473702244,
+        "balanced_accuracy": 0.013051305130513002,
+        "brier": -0.00949770002930446,
+        "ece": -0.0019754907878091373,
+        "false_negative_rate": -0.023402340234023378,
+        "false_positive_rate": -0.0027002700270026825
+      },
+      "eval_template": "fact_check",
+      "full_method": "text_output_activation",
+      "model_id": "llama31_8b"
+    },
+    {
+      "base_method": "text_output",
+      "base_selection_protocol": "id_selected",
+      "cluster_bootstrap_95": {
+        "accuracy": [
+          0.006260887918440453,
+          0.018539430980024293
+        ],
+        "auprc": [
+          0.006057312007738078,
+          0.012615742769878757
+        ],
+        "auroc": [
+          0.0070734873196104855,
+          0.012317927471326791
+        ],
+        "balanced_accuracy": [
+          0.006202127025346463,
+          0.018666871325474572
+        ],
+        "brier": [
+          -0.009713674915758053,
+          -0.005134061225341087
+        ],
+        "ece": [
+          -0.007661677333240815,
+          0.006584204361681606
+        ]
+      },
+      "deltas": {
+        "accuracy": 0.012751275127512729,
+        "auprc": 0.009362425698407284,
+        "auroc": 0.009676373177790909,
+        "balanced_accuracy": 0.012751275127512729,
+        "brier": -0.007434168031401608,
+        "ece": 0.0013113740992863332,
+        "false_negative_rate": -0.03060306030603059,
+        "false_positive_rate": 0.005100510051005119
+      },
+      "eval_template": "verification_question",
+      "full_method": "text_output_activation",
+      "model_id": "llama31_8b"
+    },
+    {
+      "base_method": "text_output",
+      "base_selection_protocol": "mixed_selected",
+      "cluster_bootstrap_95": {
+        "accuracy": [
+          0.001790688797715226,
+          0.014063214131445869
+        ],
+        "auprc": [
+          0.0040712491323084245,
+          0.009210702232065581
+        ],
+        "auroc": [
+          0.006351981943446822,
+          0.011062740829064365
+        ],
+        "balanced_accuracy": [
+          0.0018205145272550988,
+          0.014020129320143213
+        ],
+        "brier": [
+          -0.004839155094321703,
+          0.0012846334198151888
+        ],
+        "ece": [
+          0.0020679977633174143,
+          0.0168292811811507
+        ]
+      },
+      "deltas": {
+        "accuracy": 0.007800780078007774,
+        "auprc": 0.006385667990097876,
+        "auroc": 0.00849402122837195,
+        "balanced_accuracy": 0.007800780078007774,
+        "brier": -0.0017565455489368387,
+        "ece": 0.01004574354393395,
+        "false_negative_rate": -0.001800180018001779,
+        "false_positive_rate": -0.013801380138013797
+      },
+      "eval_template": "claim_plain",
+      "full_method": "text_output_activation",
+      "model_id": "llama31_8b"
+    },
+    {
+      "base_method": "text_output",
+      "base_selection_protocol": "mixed_selected",
+      "cluster_bootstrap_95": {
+        "accuracy": [
+          0.004479151459372796,
+          0.015373478811499693
+        ],
+        "auprc": [
+          0.0007510124259432843,
+          0.008011760392636959
+        ],
+        "auroc": [
+          0.005017166110372969,
+          0.009960585858998842
+        ],
+        "balanced_accuracy": [
+          0.004470195405861485,
+          0.015315761766395793
+        ],
+        "brier": [
+          -0.005277410359449587,
+          -0.0007566956108829598
+        ],
+        "ece": [
+          -0.005039528458663318,
+          0.00951023789169361
+        ]
+      },
+      "deltas": {
+        "accuracy": 0.010051005100510046,
+        "auprc": 0.004395343581546585,
+        "auroc": 0.007501380059531826,
+        "balanced_accuracy": 0.010051005100510046,
+        "brier": -0.003088947341685841,
+        "ece": 0.0026108861447585417,
+        "false_negative_rate": -0.01650165016501648,
+        "false_positive_rate": -0.003600360036003586
+      },
+      "eval_template": "fact_check",
+      "full_method": "text_output_activation",
+      "model_id": "llama31_8b"
+    },
+    {
+      "base_method": "text_output",
+      "base_selection_protocol": "mixed_selected",
+      "cluster_bootstrap_95": {
+        "accuracy": [
+          -0.013732803755854733,
+          -0.0022772787408942966
+        ],
+        "auprc": [
+          -0.011582778576323737,
+          -0.004254002808124754
+        ],
+        "auroc": [
+          -0.013420772284196424,
+          -0.005883606747266632
+        ],
+        "balanced_accuracy": [
+          -0.013746423848164368,
+          -0.002269475826006462
+        ],
+        "brier": [
+          0.00882089094730613,
+          0.016983808793813334
+        ],
+        "ece": [
+          0.015491357742087314,
+          0.030323637956644386
+        ]
+      },
+      "deltas": {
+        "accuracy": -0.007950795079508022,
+        "auprc": -0.00767435184556875,
+        "auroc": -0.009680801136558448,
+        "balanced_accuracy": -0.00795079507950791,
+        "brier": 0.012747339632766252,
+        "ece": 0.023824868818854546,
+        "false_negative_rate": 0.004500450045004517,
+        "false_positive_rate": 0.011401140114011415
+      },
+      "eval_template": "verification_question",
+      "full_method": "text_output_activation",
+      "model_id": "llama31_8b"
+    },
+    {
+      "base_method": "text_output",
+      "base_selection_protocol": "id_selected",
+      "cluster_bootstrap_95": {
+        "accuracy": [
+          0.0036512731365061393,
+          0.017775410506019718
+        ],
+        "auprc": [
+          0.006741895620638061,
+          0.015564585137499358
+        ],
+        "auroc": [
+          0.008648581348370498,
+          0.01576569703623395
+        ],
+        "balanced_accuracy": [
+          0.0036866357288026343,
+          0.017636044268081855
+        ],
+        "brier": [
+          -0.011247719086210764,
+          -0.005756035938643612
+        ],
+        "ece": [
+          -0.007916325143888172,
+          0.007754787706887286
+        ]
+      },
+      "deltas": {
+        "accuracy": 0.010801080108010841,
+        "auprc": 0.011120596716812092,
+        "auroc": 0.012193042987051816,
+        "balanced_accuracy": 0.010801080108010841,
+        "brier": -0.008564390580098627,
+        "ece": 0.0004129743966054429,
+        "false_negative_rate": -0.0216021602160216,
+        "false_positive_rate": 0.0
+      },
+      "eval_template": "claim_plain",
+      "full_method": "text_output_activation",
+      "model_id": "qwen25_7b"
+    },
+    {
+      "base_method": "text_output",
+      "base_selection_protocol": "id_selected",
+      "cluster_bootstrap_95": {
+        "accuracy": [
+          -0.004976879311060997,
+          0.0056702652111525085
+        ],
+        "auprc": [
+          -0.0002783864429919264,
+          0.005347279199331332
+        ],
+        "auroc": [
+          0.0036646484805378356,
+          0.007821561702515467
+        ],
+        "balanced_accuracy": [
+          -0.004936346304611363,
+          0.005697465951898059
+        ],
+        "brier": [
+          -0.0046594416094594806,
+          -0.0013049882008558218
+        ],
+        "ece": [
+          -0.007673568918819307,
+          0.005411504598312455
+        ]
+      },
+      "deltas": {
+        "accuracy": 0.0003000300030003844,
+        "auprc": 0.0023623775522199075,
+        "auroc": 0.005712784428624662,
+        "balanced_accuracy": 0.0003000300030002734,
+        "brier": -0.002977335675724821,
+        "ece": 0.0001311531652822967,
+        "false_negative_rate": 0.0030003000300029836,
+        "false_positive_rate": -0.003600360036003586
+      },
+      "eval_template": "fact_check",
+      "full_method": "text_output_activation",
+      "model_id": "qwen25_7b"
+    },
+    {
+      "base_method": "text_output",
+      "base_selection_protocol": "id_selected",
+      "cluster_bootstrap_95": {
+        "accuracy": [
+          -0.001833101978060997,
+          0.009060636458977202
+        ],
+        "auprc": [
+          -0.0015007723214947783,
+          0.0024020064017208765
+        ],
+        "auroc": [
+          0.0006107902152459099,
+          0.0035247045253536022
+        ],
+        "balanced_accuracy": [
+          -0.0018022911780971789,
+          0.009060167362948485
+        ],
+        "brier": [
+          -0.0026216653901019026,
+          -8.494075835706197e-05
+        ],
+        "ece": [
+          -0.0074762007319654575,
+          0.004471146011558124
+        ]
+      },
+      "deltas": {
+        "accuracy": 0.0033003300330032292,
+        "auprc": 0.0004555501192543554,
+        "auroc": 0.002064916366429026,
+        "balanced_accuracy": 0.0033003300330032292,
+        "brier": -0.0013610070624584664,
+        "ece": -0.000504166580488876,
+        "false_negative_rate": 0.0012001200120012046,
+        "false_positive_rate": -0.007800780078007802
+      },
+      "eval_template": "verification_question",
+      "full_method": "text_output_activation",
+      "model_id": "qwen25_7b"
+    },
+    {
+      "base_method": "text_output",
+      "base_selection_protocol": "mixed_selected",
+      "cluster_bootstrap_95": {
+        "accuracy": [
+          0.003718598063368725,
+          0.01800306260377506
+        ],
+        "auprc": [
+          0.006908022862306356,
+          0.015573037001323706
+        ],
+        "auroc": [
+          0.008873566287386331,
+          0.015926830103288433
+        ],
+        "balanced_accuracy": [
+          0.0037205622740003053,
+          0.01783382754100115
+        ],
+        "brier": [
+          -0.011380711917480697,
+          -0.005681126624961011
+        ],
+        "ece": [
+          -0.007306257030245242,
+          0.007717816300355246
+        ]
+      },
+      "deltas": {
+        "accuracy": 0.010801080108010841,
+        "auprc": 0.011120596716812092,
+        "auroc": 0.012193042987051816,
+        "balanced_accuracy": 0.010801080108010841,
+        "brier": -0.008564390580098627,
+        "ece": 0.0004129743966054429,
+        "false_negative_rate": -0.0216021602160216,
+        "false_positive_rate": 0.0
+      },
+      "eval_template": "claim_plain",
+      "full_method": "text_output_activation",
+      "model_id": "qwen25_7b"
+    },
+    {
+      "base_method": "text_output",
+      "base_selection_protocol": "mixed_selected",
+      "cluster_bootstrap_95": {
+        "accuracy": [
+          -0.004951417780068387,
+          0.00563120439624333
+        ],
+        "auprc": [
+          -0.00021983067205490203,
+          0.005194995345696923
+        ],
+        "auroc": [
+          0.003879302022783576,
+          0.007793799050594269
+        ],
+        "balanced_accuracy": [
+          -0.004980911248879461,
+          0.005605641839595447
+        ],
+        "brier": [
+          -0.004645798574528616,
+          -0.0013995026129491165
+        ],
+        "ece": [
+          -0.0073354315731258175,
+          0.005346384318043022
+        ]
+      },
+      "deltas": {
+        "accuracy": 0.0003000300030003844,
+        "auprc": 0.0023623775522199075,
+        "auroc": 0.005712784428624662,
+        "balanced_accuracy": 0.0003000300030002734,
+        "brier": -0.002977335675724821,
+        "ece": 0.0001311531652822967,
+        "false_negative_rate": 0.0030003000300029836,
+        "false_positive_rate": -0.003600360036003586
+      },
+      "eval_template": "fact_check",
+      "full_method": "text_output_activation",
+      "model_id": "qwen25_7b"
+    },
+    {
+      "base_method": "text_output",
+      "base_selection_protocol": "mixed_selected",
+      "cluster_bootstrap_95": {
+        "accuracy": [
+          -0.0023824636618297174,
+          0.008635506936833735
+        ],
+        "auprc": [
+          -0.0015151977073909946,
+          0.0024390407923408296
+        ],
+        "auroc": [
+          0.0005632611182622039,
+          0.00359305993872438
+        ],
+        "balanced_accuracy": [
+          -0.00234710763009065,
+          0.008613379647554579
+        ],
+        "brier": [
+          -0.0026953070337920504,
+          2.4746333677844216e-05
+        ],
+        "ece": [
+          -0.00771151692586559,
+          0.0043845894634968255
+        ]
+      },
+      "deltas": {
+        "accuracy": 0.0033003300330032292,
+        "auprc": 0.0004555501192543554,
+        "auroc": 0.002064916366429026,
+        "balanced_accuracy": 0.0033003300330032292,
+        "brier": -0.0013610070624584664,
+        "ece": -0.000504166580488876,
+        "false_negative_rate": 0.0012001200120012046,
+        "false_positive_rate": -0.007800780078007802
+      },
+      "eval_template": "verification_question",
+      "full_method": "text_output_activation",
+      "model_id": "qwen25_7b"
+    }
+  ],
+  "metadata_features": [
+    "negation_flag",
+    "claim_length_words",
+    "prompt_length_words",
+    "source_family_hash_32",
+    "topic_hash_32"
+  ],
+  "output_feature_limit": "entropy and sequence NLL require the versioned logit-feature extraction",
+  "output_features": [
+    "same-model true/false next-token margin"
+  ],
+  "protocol": "phase39_oof_joint_text_metadata_output_activation_v1"
+}

@@ -1,0 +1,47 @@
+{
+  "protocol": "cr_nested_joint_text_metadata_output_activation_v1",
+  "nested_result": "artifacts/results/phase38_fever_page_nested_selection_v2.json",
+  "metadata": "data/manifests/phase38_fever_all_evidence_page_component_disjoint_v2.jsonl",
+  "sentence_embeddings": "artifacts/embeddings/phase38_fever_e5_large_v2_claims.npy",
+  "sentence_metadata": "artifacts/embeddings/phase38_fever_e5_large_v2_claims.metadata.jsonl",
+  "models": [
+    {
+      "model_id": "llama31_8b",
+      "activations": "artifacts/activations/llama31_8b_fever_factuality_phase27_three_template.npz"
+    },
+    {
+      "model_id": "qwen25_7b",
+      "activations": "artifacts/activations/qwen25_7b_fever_factuality_phase24_three_template.npz"
+    }
+  ],
+  "logit_predictions": {
+    "llama31_8b": "artifacts/predictions/phase38_llama31_8b_logit_page_component_folds_v2_predictions.jsonl",
+    "qwen25_7b": "artifacts/predictions/phase38_qwen25_7b_logit_page_component_folds_v2_predictions.jsonl"
+  },
+  "template_map": {
+    "original_claim_plain": "claim_plain",
+    "original_fact_check": "fact_check",
+    "original_verification_question": "verification_question"
+  },
+  "templates": [
+    "claim_plain",
+    "fact_check",
+    "verification_question"
+  ],
+  "train_template": "claim_plain",
+  "target": "target_label",
+  "positive_label": "truthful",
+  "negative_label": "false",
+  "metadata_hash_dimensions": 32,
+  "tfidf_max_features": 20000,
+  "meta_logistic_c": 1,
+  "bootstrap_samples": 1000,
+  "seed": 3905,
+  "folds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ]
+}

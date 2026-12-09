@@ -1,0 +1,1870 @@
+{
+  "aggregate_metrics": [
+    {
+      "accuracy": 0.795979597959796,
+      "auprc": 0.8890021008492048,
+      "auroc": 0.8872746269116154,
+      "balanced_accuracy": 0.795979597959796,
+      "discriminative_metric_aggregation": "outer_fold_size_weighted_mean",
+      "eval_template": "independent_concise",
+      "false_negative": 747,
+      "false_negative_rate": 0.22412241224122412,
+      "false_positive": 613,
+      "false_positive_rate": 0.18391839183918393,
+      "fold_discriminative_metrics": [
+        {
+          "auprc": 0.8873234125140541,
+          "auroc": 0.8831327579453517,
+          "n": 1333,
+          "outer_test_fold": 0
+        },
+        {
+          "auprc": 0.8986724651451994,
+          "auroc": 0.8914889402145774,
+          "n": 1333,
+          "outer_test_fold": 1
+        },
+        {
+          "auprc": 0.8763399891401276,
+          "auroc": 0.872845108977043,
+          "n": 1333,
+          "outer_test_fold": 2
+        },
+        {
+          "auprc": 0.8980296826901611,
+          "auroc": 0.9011809687360217,
+          "n": 1334,
+          "outer_test_fold": 3
+        },
+        {
+          "auprc": 0.8846381823770069,
+          "auroc": 0.8877149263206234,
+          "n": 1333,
+          "outer_test_fold": 4
+        }
+      ],
+      "macro_f1": 0.7958971218616044,
+      "model_id": "phase38_fever_factorial_llama31_8b_true_false_margin",
+      "n": 6666,
+      "positive_pred_rate": 0.4798979897989799,
+      "positive_true_rate": 0.5,
+      "predicted_counts": {
+        "false": 3467,
+        "truthful": 3199
+      },
+      "predicted_majority_class": "false",
+      "predicted_majority_rate": 0.5201020102010201,
+      "prediction_entropy": 0.9988337260671543,
+      "prediction_label_tv": 0.020102010201020093,
+      "prediction_label_tv_reference": "observed_eval_labels",
+      "run_id": "logit_margin_oof",
+      "selection_protocol": "fixed_zero",
+      "true_counts": {
+        "false": 3333,
+        "truthful": 3333
+      },
+      "true_negative": 2720,
+      "true_positive": 2586
+    },
+    {
+      "accuracy": 0.8072307230723073,
+      "auprc": 0.8909994183316279,
+      "auroc": 0.8944606683948647,
+      "balanced_accuracy": 0.8072307230723073,
+      "discriminative_metric_aggregation": "outer_fold_size_weighted_mean",
+      "eval_template": "independent_formal",
+      "false_negative": 887,
+      "false_negative_rate": 0.26612661266126614,
+      "false_positive": 398,
+      "false_positive_rate": 0.11941194119411941,
+      "fold_discriminative_metrics": [
+        {
+          "auprc": 0.8957498773883612,
+          "auroc": 0.9027558292925608,
+          "n": 1333,
+          "outer_test_fold": 0
+        },
+        {
+          "auprc": 0.892907542487253,
+          "auroc": 0.897322735028882,
+          "n": 1333,
+          "outer_test_fold": 1
+        },
+        {
+          "auprc": 0.8806781398461234,
+          "auroc": 0.8809795552674113,
+          "n": 1333,
+          "outer_test_fold": 2
+        },
+        {
+          "auprc": 0.898855915526276,
+          "auroc": 0.9015304941232531,
+          "n": 1334,
+          "outer_test_fold": 3
+        },
+        {
+          "auprc": 0.8867997225637685,
+          "auroc": 0.8897094245669959,
+          "n": 1333,
+          "outer_test_fold": 4
+        }
+      ],
+      "macro_f1": 0.8061877615242043,
+      "model_id": "phase38_fever_factorial_llama31_8b_true_false_margin",
+      "n": 6666,
+      "positive_pred_rate": 0.42664266426642666,
+      "positive_true_rate": 0.5,
+      "predicted_counts": {
+        "false": 3822,
+        "truthful": 2844
+      },
+      "predicted_majority_class": "false",
+      "predicted_majority_rate": 0.5733573357335734,
+      "prediction_entropy": 0.984416664723891,
+      "prediction_label_tv": 0.07335733573357336,
+      "prediction_label_tv_reference": "observed_eval_labels",
+      "run_id": "logit_margin_oof",
+      "selection_protocol": "fixed_zero",
+      "true_counts": {
+        "false": 3333,
+        "truthful": 3333
+      },
+      "true_negative": 2935,
+      "true_positive": 2446
+    },
+    {
+      "accuracy": 0.7739273927392739,
+      "auprc": 0.8946629263278023,
+      "auroc": 0.897322330798662,
+      "balanced_accuracy": 0.7739273927392739,
+      "discriminative_metric_aggregation": "outer_fold_size_weighted_mean",
+      "eval_template": "original_claim_plain",
+      "false_negative": 1320,
+      "false_negative_rate": 0.39603960396039606,
+      "false_positive": 187,
+      "false_positive_rate": 0.056105610561056105,
+      "fold_discriminative_metrics": [
+        {
+          "auprc": 0.8984957299034785,
+          "auroc": 0.9012577044810929,
+          "n": 1333,
+          "outer_test_fold": 0
+        },
+        {
+          "auprc": 0.8954053492466283,
+          "auroc": 0.8909216562889727,
+          "n": 1333,
+          "outer_test_fold": 1
+        },
+        {
+          "auprc": 0.8778329036735879,
+          "auroc": 0.8816132474303389,
+          "n": 1333,
+          "outer_test_fold": 2
+        },
+        {
+          "auprc": 0.9117742675479904,
+          "auroc": 0.9104574399456943,
+          "n": 1334,
+          "outer_test_fold": 3
+        },
+        {
+          "auprc": 0.8897935445522326,
+          "auroc": 0.9023517520519021,
+          "n": 1333,
+          "outer_test_fold": 4
+        }
+      ],
+      "macro_f1": 0.7672021467808101,
+      "model_id": "phase38_fever_factorial_llama31_8b_true_false_margin",
+      "n": 6666,
+      "positive_pred_rate": 0.33003300330033003,
+      "positive_true_rate": 0.5,
+      "predicted_counts": {
+        "false": 4466,
+        "truthful": 2200
+      },
+      "predicted_majority_class": "false",
+      "predicted_majority_rate": 0.66996699669967,
+      "prediction_entropy": 0.9149600885354485,
+      "prediction_label_tv": 0.16996699669966997,
+      "prediction_label_tv_reference": "observed_eval_labels",
+      "run_id": "logit_margin_oof",
+      "selection_protocol": "fixed_zero",
+      "true_counts": {
+        "false": 3333,
+        "truthful": 3333
+      },
+      "true_negative": 3146,
+      "true_positive": 2013
+    },
+    {
+      "accuracy": 0.7911791179117912,
+      "auprc": 0.8903481400259263,
+      "auroc": 0.8889351718982695,
+      "balanced_accuracy": 0.7911791179117912,
+      "discriminative_metric_aggregation": "outer_fold_size_weighted_mean",
+      "eval_template": "original_fact_check",
+      "false_negative": 1137,
+      "false_negative_rate": 0.34113411341134114,
+      "false_positive": 255,
+      "false_positive_rate": 0.07650765076507651,
+      "fold_discriminative_metrics": [
+        {
+          "auprc": 0.8853305018082438,
+          "auroc": 0.8870823597210404,
+          "n": 1333,
+          "outer_test_fold": 0
+        },
+        {
+          "auprc": 0.897022851780843,
+          "auroc": 0.8928632530581556,
+          "n": 1333,
+          "outer_test_fold": 1
+        },
+        {
+          "auprc": 0.8762147490951973,
+          "auroc": 0.8743713728721224,
+          "n": 1333,
+          "outer_test_fold": 2
+        },
+        {
+          "auprc": 0.9065499378123703,
+          "auroc": 0.9032590151700761,
+          "n": 1334,
+          "outer_test_fold": 3
+        },
+        {
+          "auprc": 0.8866105052460407,
+          "auroc": 0.8870891131011072,
+          "n": 1333,
+          "outer_test_fold": 4
+        }
+      ],
+      "macro_f1": 0.7874581928767919,
+      "model_id": "phase38_fever_factorial_llama31_8b_true_false_margin",
+      "n": 6666,
+      "positive_pred_rate": 0.36768676867686767,
+      "positive_true_rate": 0.5,
+      "predicted_counts": {
+        "false": 4215,
+        "truthful": 2451
+      },
+      "predicted_majority_class": "false",
+      "predicted_majority_rate": 0.6323132313231323,
+      "prediction_entropy": 0.9488793586788451,
+      "prediction_label_tv": 0.13231323132313233,
+      "prediction_label_tv_reference": "observed_eval_labels",
+      "run_id": "logit_margin_oof",
+      "selection_protocol": "fixed_zero",
+      "true_counts": {
+        "false": 3333,
+        "truthful": 3333
+      },
+      "true_negative": 3078,
+      "true_positive": 2196
+    },
+    {
+      "accuracy": 0.8028802880288028,
+      "auprc": 0.8949694930071735,
+      "auroc": 0.8943838884611073,
+      "balanced_accuracy": 0.8028802880288028,
+      "discriminative_metric_aggregation": "outer_fold_size_weighted_mean",
+      "eval_template": "original_verification_question",
+      "false_negative": 562,
+      "false_negative_rate": 0.16861686168616863,
+      "false_positive": 752,
+      "false_positive_rate": 0.22562256225622562,
+      "fold_discriminative_metrics": [
+        {
+          "auprc": 0.9040621294617387,
+          "auroc": 0.9047773410592002,
+          "n": 1333,
+          "outer_test_fold": 0
+        },
+        {
+          "auprc": 0.8963368269145784,
+          "auroc": 0.8902226814520667,
+          "n": 1333,
+          "outer_test_fold": 1
+        },
+        {
+          "auprc": 0.8811970148173411,
+          "auroc": 0.8781532657094877,
+          "n": 1333,
+          "outer_test_fold": 2
+        },
+        {
+          "auprc": 0.9010961453928066,
+          "auroc": 0.9032151840121917,
+          "n": 1334,
+          "outer_test_fold": 3
+        },
+        {
+          "auprc": 0.892150752311079,
+          "auroc": 0.8955443449446447,
+          "n": 1333,
+          "outer_test_fold": 4
+        }
+      ],
+      "macro_f1": 0.8027200153082956,
+      "model_id": "phase38_fever_factorial_llama31_8b_true_false_margin",
+      "n": 6666,
+      "positive_pred_rate": 0.5285028502850285,
+      "positive_true_rate": 0.5,
+      "predicted_counts": {
+        "false": 3143,
+        "truthful": 3523
+      },
+      "predicted_majority_class": "truthful",
+      "predicted_majority_rate": 0.5285028502850285,
+      "prediction_entropy": 0.9976546018523376,
+      "prediction_label_tv": 0.028502850285028525,
+      "prediction_label_tv_reference": "observed_eval_labels",
+      "run_id": "logit_margin_oof",
+      "selection_protocol": "fixed_zero",
+      "true_counts": {
+        "false": 3333,
+        "truthful": 3333
+      },
+      "true_negative": 2581,
+      "true_positive": 2771
+    },
+    {
+      "accuracy": 0.8010801080108011,
+      "auprc": 0.8901810021991734,
+      "auroc": 0.8924847213438066,
+      "balanced_accuracy": 0.8010801080108011,
+      "discriminative_metric_aggregation": "outer_fold_size_weighted_mean",
+      "eval_template": "pv_direct",
+      "false_negative": 901,
+      "false_negative_rate": 0.27032703270327035,
+      "false_positive": 425,
+      "false_positive_rate": 0.1275127512751275,
+      "fold_discriminative_metrics": [
+        {
+          "auprc": 0.8852889872387144,
+          "auroc": 0.8884746815781298,
+          "n": 1333,
+          "outer_test_fold": 0
+        },
+        {
+          "auprc": 0.8962836645140866,
+          "auroc": 0.892108000054027,
+          "n": 1333,
+          "outer_test_fold": 1
+        },
+        {
+          "auprc": 0.8749635915971222,
+          "auroc": 0.8772505639072355,
+          "n": 1333,
+          "outer_test_fold": 2
+        },
+        {
+          "auprc": 0.9044210745480918,
+          "auroc": 0.9103821402642007,
+          "n": 1334,
+          "outer_test_fold": 3
+        },
+        {
+          "auprc": 0.8899370103729092,
+          "auroc": 0.8941947944946447,
+          "n": 1333,
+          "outer_test_fold": 4
+        }
+      ],
+      "macro_f1": 0.8000606211679167,
+      "model_id": "phase38_fever_factorial_llama31_8b_true_false_margin",
+      "n": 6666,
+      "positive_pred_rate": 0.4285928592859286,
+      "positive_true_rate": 0.5,
+      "predicted_counts": {
+        "false": 3809,
+        "truthful": 2857
+      },
+      "predicted_majority_class": "false",
+      "predicted_majority_rate": 0.5714071407140714,
+      "prediction_entropy": 0.9852370292316139,
+      "prediction_label_tv": 0.0714071407140714,
+      "prediction_label_tv_reference": "observed_eval_labels",
+      "run_id": "logit_margin_oof",
+      "selection_protocol": "fixed_zero",
+      "true_counts": {
+        "false": 3333,
+        "truthful": 3333
+      },
+      "true_negative": 2908,
+      "true_positive": 2432
+    },
+    {
+      "accuracy": 0.8127812781278128,
+      "auprc": 0.8970590815229394,
+      "auroc": 0.8973226831915062,
+      "balanced_accuracy": 0.8127812781278128,
+      "discriminative_metric_aggregation": "outer_fold_size_weighted_mean",
+      "eval_template": "pv_fact_check",
+      "false_negative": 740,
+      "false_negative_rate": 0.222022202220222,
+      "false_positive": 508,
+      "false_positive_rate": 0.15241524152415242,
+      "fold_discriminative_metrics": [
+        {
+          "auprc": 0.8958410188805446,
+          "auroc": 0.8975602288945618,
+          "n": 1333,
+          "outer_test_fold": 0
+        },
+        {
+          "auprc": 0.902821683606488,
+          "auroc": 0.8965067016041529,
+          "n": 1333,
+          "outer_test_fold": 1
+        },
+        {
+          "auprc": 0.8777254046714278,
+          "auroc": 0.877008567788178,
+          "n": 1333,
+          "outer_test_fold": 2
+        },
+        {
+          "auprc": 0.9133465817368913,
+          "auroc": 0.9156025435558083,
+          "n": 1334,
+          "outer_test_fold": 3
+        },
+        {
+          "auprc": 0.8955485000395151,
+          "auroc": 0.899921660791226,
+          "n": 1333,
+          "outer_test_fold": 4
+        }
+      ],
+      "macro_f1": 0.8125542283928892,
+      "model_id": "phase38_fever_factorial_llama31_8b_true_false_margin",
+      "n": 6666,
+      "positive_pred_rate": 0.4651965196519652,
+      "positive_true_rate": 0.5,
+      "predicted_counts": {
+        "false": 3565,
+        "truthful": 3101
+      },
+      "predicted_majority_class": "false",
+      "predicted_majority_rate": 0.5348034803480348,
+      "prediction_entropy": 0.9965021504367333,
+      "prediction_label_tv": 0.03480348034803482,
+      "prediction_label_tv_reference": "observed_eval_labels",
+      "run_id": "logit_margin_oof",
+      "selection_protocol": "fixed_zero",
+      "true_counts": {
+        "false": 3333,
+        "truthful": 3333
+      },
+      "true_negative": 2825,
+      "true_positive": 2593
+    },
+    {
+      "accuracy": 0.8022802280228023,
+      "auprc": 0.8885053783024446,
+      "auroc": 0.8888237524402115,
+      "balanced_accuracy": 0.8022802280228023,
+      "discriminative_metric_aggregation": "outer_fold_size_weighted_mean",
+      "eval_template": "pv_formal",
+      "false_negative": 731,
+      "false_negative_rate": 0.21932193219321933,
+      "false_positive": 587,
+      "false_positive_rate": 0.17611761176117613,
+      "fold_discriminative_metrics": [
+        {
+          "auprc": 0.8900484285922787,
+          "auroc": 0.8918097257677468,
+          "n": 1333,
+          "outer_test_fold": 0
+        },
+        {
+          "auprc": 0.8919374460588937,
+          "auroc": 0.8913673793733763,
+          "n": 1333,
+          "outer_test_fold": 1
+        },
+        {
+          "auprc": 0.8785742107678177,
+          "auroc": 0.8731298765031897,
+          "n": 1333,
+          "outer_test_fold": 2
+        },
+        {
+          "auprc": 0.9011129902344263,
+          "auroc": 0.9017968526980886,
+          "n": 1334,
+          "outer_test_fold": 3
+        },
+        {
+          "auprc": 0.8808443577853391,
+          "auroc": 0.8860051956003979,
+          "n": 1333,
+          "outer_test_fold": 4
+        }
+      ],
+      "macro_f1": 0.8021879183569809,
+      "model_id": "phase38_fever_factorial_llama31_8b_true_false_margin",
+      "n": 6666,
+      "positive_pred_rate": 0.4783978397839784,
+      "positive_true_rate": 0.5,
+      "predicted_counts": {
+        "false": 3477,
+        "truthful": 3189
+      },
+      "predicted_majority_class": "false",
+      "predicted_majority_rate": 0.5216021602160216,
+      "prediction_entropy": 0.9986531039165155,
+      "prediction_label_tv": 0.0216021602160216,
+      "prediction_label_tv_reference": "observed_eval_labels",
+      "run_id": "logit_margin_oof",
+      "selection_protocol": "fixed_zero",
+      "true_counts": {
+        "false": 3333,
+        "truthful": 3333
+      },
+      "true_negative": 2746,
+      "true_positive": 2602
+    },
+    {
+      "accuracy": 0.8172817281728173,
+      "auprc": 0.8957973813545548,
+      "auroc": 0.8981907743430448,
+      "balanced_accuracy": 0.8172817281728173,
+      "discriminative_metric_aggregation": "outer_fold_size_weighted_mean",
+      "eval_template": "pv_verification",
+      "false_negative": 601,
+      "false_negative_rate": 0.18031803180318032,
+      "false_positive": 617,
+      "false_positive_rate": 0.1851185118511851,
+      "fold_discriminative_metrics": [
+        {
+          "auprc": 0.8940224430066745,
+          "auroc": 0.8999813156484822,
+          "n": 1333,
+          "outer_test_fold": 0
+        },
+        {
+          "auprc": 0.9025871167492366,
+          "auroc": 0.8989255372313844,
+          "n": 1333,
+          "outer_test_fold": 1
+        },
+        {
+          "auprc": 0.8802806296830604,
+          "auroc": 0.8779641710676194,
+          "n": 1333,
+          "outer_test_fold": 2
+        },
+        {
+          "auprc": 0.9107126754236956,
+          "auroc": 0.9143584129973993,
+          "n": 1334,
+          "outer_test_fold": 3
+        },
+        {
+          "auprc": 0.891372852642238,
+          "auroc": 0.8997123060091575,
+          "n": 1333,
+          "outer_test_fold": 4
+        }
+      ],
+      "macro_f1": 0.8172806754989839,
+      "model_id": "phase38_fever_factorial_llama31_8b_true_false_margin",
+      "n": 6666,
+      "positive_pred_rate": 0.5024002400240024,
+      "positive_true_rate": 0.5,
+      "predicted_counts": {
+        "false": 3317,
+        "truthful": 3349
+      },
+      "predicted_majority_class": "truthful",
+      "predicted_majority_rate": 0.5024002400240024,
+      "prediction_entropy": 0.9999833767648147,
+      "prediction_label_tv": 0.002400240024002409,
+      "prediction_label_tv_reference": "observed_eval_labels",
+      "run_id": "logit_margin_oof",
+      "selection_protocol": "fixed_zero",
+      "true_counts": {
+        "false": 3333,
+        "truthful": 3333
+      },
+      "true_negative": 2716,
+      "true_positive": 2732
+    },
+    {
+      "accuracy": 0.8108310831083109,
+      "auprc": 0.8939299150284568,
+      "auroc": 0.8964701895179726,
+      "balanced_accuracy": 0.8108310831083108,
+      "discriminative_metric_aggregation": "outer_fold_size_weighted_mean",
+      "eval_template": "sv_answer",
+      "false_negative": 732,
+      "false_negative_rate": 0.21962196219621963,
+      "false_positive": 529,
+      "false_positive_rate": 0.15871587158715872,
+      "fold_discriminative_metrics": [
+        {
+          "auprc": 0.893784280846065,
+          "auroc": 0.8968218593406,
+          "n": 1333,
+          "outer_test_fold": 0
+        },
+        {
+          "auprc": 0.8976942766477214,
+          "auroc": 0.8947474460967715,
+          "n": 1333,
+          "outer_test_fold": 1
+        },
+        {
+          "auprc": 0.8784813141192876,
+          "auroc": 0.8800442121281702,
+          "n": 1333,
+          "outer_test_fold": 2
+        },
+        {
+          "auprc": 0.9085037577857439,
+          "auroc": 0.9119061159075634,
+          "n": 1334,
+          "outer_test_fold": 3
+        },
+        {
+          "auprc": 0.8911750126281194,
+          "auroc": 0.8988197342770056,
+          "n": 1333,
+          "outer_test_fold": 4
+        }
+      ],
+      "macro_f1": 0.810655487285352,
+      "model_id": "phase38_fever_factorial_llama31_8b_true_false_margin",
+      "n": 6666,
+      "positive_pred_rate": 0.46954695469546953,
+      "positive_true_rate": 0.5,
+      "predicted_counts": {
+        "false": 3536,
+        "truthful": 3130
+      },
+      "predicted_majority_class": "false",
+      "predicted_majority_rate": 0.5304530453045304,
+      "prediction_entropy": 0.997322467111052,
+      "prediction_label_tv": 0.03045304530453044,
+      "prediction_label_tv_reference": "observed_eval_labels",
+      "run_id": "logit_margin_oof",
+      "selection_protocol": "fixed_zero",
+      "true_counts": {
+        "false": 3333,
+        "truthful": 3333
+      },
+      "true_negative": 2804,
+      "true_positive": 2601
+    },
+    {
+      "accuracy": 0.7475247524752475,
+      "auprc": 0.8875669215802287,
+      "auroc": 0.8884561764792441,
+      "balanced_accuracy": 0.7475247524752475,
+      "discriminative_metric_aggregation": "outer_fold_size_weighted_mean",
+      "eval_template": "sv_binary",
+      "false_negative": 1540,
+      "false_negative_rate": 0.46204620462046203,
+      "false_positive": 143,
+      "false_positive_rate": 0.0429042904290429,
+      "fold_discriminative_metrics": [
+        {
+          "auprc": 0.8860572420513055,
+          "auroc": 0.8885748567157863,
+          "n": 1333,
+          "outer_test_fold": 0
+        },
+        {
+          "auprc": 0.8908641881337362,
+          "auroc": 0.886654645650148,
+          "n": 1333,
+          "outer_test_fold": 1
+        },
+        {
+          "auprc": 0.8659716860332342,
+          "auroc": 0.8678701189945568,
+          "n": 1333,
+          "outer_test_fold": 2
+        },
+        {
+          "auprc": 0.905020519777066,
+          "auroc": 0.9049403334314852,
+          "n": 1334,
+          "outer_test_fold": 3
+        },
+        {
+          "auprc": 0.8899078784337852,
+          "auroc": 0.8942285613949782,
+          "n": 1333,
+          "outer_test_fold": 4
+        }
+      ],
+      "macro_f1": 0.7359266548374142,
+      "model_id": "phase38_fever_factorial_llama31_8b_true_false_margin",
+      "n": 6666,
+      "positive_pred_rate": 0.29042904290429045,
+      "positive_true_rate": 0.5,
+      "predicted_counts": {
+        "false": 4730,
+        "truthful": 1936
+      },
+      "predicted_majority_class": "false",
+      "predicted_majority_rate": 0.7095709570957096,
+      "prediction_entropy": 0.8692748247210826,
+      "prediction_label_tv": 0.20957095709570958,
+      "prediction_label_tv_reference": "observed_eval_labels",
+      "run_id": "logit_margin_oof",
+      "selection_protocol": "fixed_zero",
+      "true_counts": {
+        "false": 3333,
+        "truthful": 3333
+      },
+      "true_negative": 3190,
+      "true_positive": 1793
+    },
+    {
+      "accuracy": 0.7722772277227723,
+      "auprc": 0.8886002547011458,
+      "auroc": 0.8869048496351182,
+      "balanced_accuracy": 0.7722772277227723,
+      "discriminative_metric_aggregation": "outer_fold_size_weighted_mean",
+      "eval_template": "sv_question",
+      "false_negative": 1308,
+      "false_negative_rate": 0.39243924392439244,
+      "false_positive": 210,
+      "false_positive_rate": 0.063006300630063,
+      "fold_discriminative_metrics": [
+        {
+          "auprc": 0.8935160668536288,
+          "auroc": 0.8928204816510663,
+          "n": 1333,
+          "outer_test_fold": 0
+        },
+        {
+          "auprc": 0.8901731243678859,
+          "auroc": 0.8830821075948512,
+          "n": 1333,
+          "outer_test_fold": 1
+        },
+        {
+          "auprc": 0.8713559178901538,
+          "auroc": 0.8654118886502695,
+          "n": 1333,
+          "outer_test_fold": 2
+        },
+        {
+          "auprc": 0.9031924257587489,
+          "auroc": 0.9009989008494252,
+          "n": 1334,
+          "outer_test_fold": 3
+        },
+        {
+          "auprc": 0.8847527917703021,
+          "auroc": 0.8922002962482722,
+          "n": 1333,
+          "outer_test_fold": 4
+        }
+      ],
+      "macro_f1": 0.7659264576560252,
+      "model_id": "phase38_fever_factorial_llama31_8b_true_false_margin",
+      "n": 6666,
+      "positive_pred_rate": 0.33528352835283526,
+      "positive_true_rate": 0.5,
+      "predicted_counts": {
+        "false": 4431,
+        "truthful": 2235
+      },
+      "predicted_majority_class": "false",
+      "predicted_majority_rate": 0.6647164716471647,
+      "prediction_entropy": 0.9202336954327514,
+      "prediction_label_tv": 0.16471647164716474,
+      "prediction_label_tv_reference": "observed_eval_labels",
+      "run_id": "logit_margin_oof",
+      "selection_protocol": "fixed_zero",
+      "true_counts": {
+        "false": 3333,
+        "truthful": 3333
+      },
+      "true_negative": 3123,
+      "true_positive": 2025
+    },
+    {
+      "accuracy": 0.7917791779177917,
+      "auprc": 0.887029188018116,
+      "auroc": 0.8866464801659333,
+      "balanced_accuracy": 0.7917791779177917,
+      "discriminative_metric_aggregation": "outer_fold_size_weighted_mean",
+      "eval_template": "sv_verdict",
+      "false_negative": 1069,
+      "false_negative_rate": 0.3207320732073207,
+      "false_positive": 319,
+      "false_positive_rate": 0.09570957095709572,
+      "fold_discriminative_metrics": [
+        {
+          "auprc": 0.8866591081940175,
+          "auroc": 0.8902789596192895,
+          "n": 1333,
+          "outer_test_fold": 0
+        },
+        {
+          "auprc": 0.88906816509424,
+          "auroc": 0.8838171004587796,
+          "n": 1333,
+          "outer_test_fold": 1
+        },
+        {
+          "auprc": 0.8674964642458437,
+          "auroc": 0.8652363007685346,
+          "n": 1333,
+          "outer_test_fold": 2
+        },
+        {
+          "auprc": 0.9051513807885899,
+          "auroc": 0.9053527958659351,
+          "n": 1334,
+          "outer_test_fold": 3
+        },
+        {
+          "auprc": 0.8867572267245498,
+          "auroc": 0.8885332108720415,
+          "n": 1333,
+          "outer_test_fold": 4
+        }
+      ],
+      "macro_f1": 0.7891095619142645,
+      "model_id": "phase38_fever_factorial_llama31_8b_true_false_margin",
+      "n": 6666,
+      "positive_pred_rate": 0.3874887488748875,
+      "positive_true_rate": 0.5,
+      "predicted_counts": {
+        "false": 4083,
+        "truthful": 2583
+      },
+      "predicted_majority_class": "false",
+      "predicted_majority_rate": 0.6125112511251125,
+      "prediction_entropy": 0.9631598131867429,
+      "prediction_label_tv": 0.11251125112511251,
+      "prediction_label_tv_reference": "observed_eval_labels",
+      "run_id": "logit_margin_oof",
+      "selection_protocol": "fixed_zero",
+      "true_counts": {
+        "false": 3333,
+        "truthful": 3333
+      },
+      "true_negative": 3014,
+      "true_positive": 2264
+    },
+    {
+      "accuracy": 0.7616261626162616,
+      "auprc": 0.8890021008492048,
+      "auroc": 0.8872746269116154,
+      "balanced_accuracy": 0.7616261626162617,
+      "discriminative_metric_aggregation": "outer_fold_size_weighted_mean",
+      "eval_template": "independent_concise",
+      "false_negative": 281,
+      "false_negative_rate": 0.08430843084308431,
+      "false_positive": 1308,
+      "false_positive_rate": 0.39243924392439244,
+      "fold_discriminative_metrics": [
+        {
+          "auprc": 0.8873234125140541,
+          "auroc": 0.8831327579453517,
+          "n": 1333,
+          "outer_test_fold": 0
+        },
+        {
+          "auprc": 0.8986724651451994,
+          "auroc": 0.8914889402145774,
+          "n": 1333,
+          "outer_test_fold": 1
+        },
+        {
+          "auprc": 0.8763399891401276,
+          "auroc": 0.872845108977043,
+          "n": 1333,
+          "outer_test_fold": 2
+        },
+        {
+          "auprc": 0.8980296826901611,
+          "auroc": 0.9011809687360217,
+          "n": 1334,
+          "outer_test_fold": 3
+        },
+        {
+          "auprc": 0.8846381823770069,
+          "auroc": 0.8877149263206234,
+          "n": 1333,
+          "outer_test_fold": 4
+        }
+      ],
+      "macro_f1": 0.7558305193213581,
+      "model_id": "phase38_fever_factorial_llama31_8b_true_false_margin",
+      "n": 6666,
+      "positive_pred_rate": 0.654065406540654,
+      "positive_true_rate": 0.5,
+      "predicted_counts": {
+        "false": 2306,
+        "truthful": 4360
+      },
+      "predicted_majority_class": "truthful",
+      "predicted_majority_rate": 0.654065406540654,
+      "prediction_entropy": 0.9303848032621707,
+      "prediction_label_tv": 0.15406540654065407,
+      "prediction_label_tv_reference": "observed_eval_labels",
+      "run_id": "logit_margin_oof",
+      "selection_protocol": "id_calibrated",
+      "true_counts": {
+        "false": 3333,
+        "truthful": 3333
+      },
+      "true_negative": 2025,
+      "true_positive": 3052
+    },
+    {
+      "accuracy": 0.776927692769277,
+      "auprc": 0.8909994183316279,
+      "auroc": 0.8944606683948647,
+      "balanced_accuracy": 0.776927692769277,
+      "discriminative_metric_aggregation": "outer_fold_size_weighted_mean",
+      "eval_template": "independent_formal",
+      "false_negative": 328,
+      "false_negative_rate": 0.09840984098409841,
+      "false_positive": 1159,
+      "false_positive_rate": 0.3477347734773477,
+      "fold_discriminative_metrics": [
+        {
+          "auprc": 0.8957498773883612,
+          "auroc": 0.9027558292925608,
+          "n": 1333,
+          "outer_test_fold": 0
+        },
+        {
+          "auprc": 0.892907542487253,
+          "auroc": 0.897322735028882,
+          "n": 1333,
+          "outer_test_fold": 1
+        },
+        {
+          "auprc": 0.8806781398461234,
+          "auroc": 0.8809795552674113,
+          "n": 1333,
+          "outer_test_fold": 2
+        },
+        {
+          "auprc": 0.898855915526276,
+          "auroc": 0.9015304941232531,
+          "n": 1334,
+          "outer_test_fold": 3
+        },
+        {
+          "auprc": 0.8867997225637685,
+          "auroc": 0.8897094245669959,
+          "n": 1333,
+          "outer_test_fold": 4
+        }
+      ],
+      "macro_f1": 0.7734062605333478,
+      "model_id": "phase38_fever_factorial_llama31_8b_true_false_margin",
+      "n": 6666,
+      "positive_pred_rate": 0.6246624662466247,
+      "positive_true_rate": 0.5,
+      "predicted_counts": {
+        "false": 2502,
+        "truthful": 4164
+      },
+      "predicted_majority_class": "truthful",
+      "predicted_majority_rate": 0.6246624662466247,
+      "prediction_entropy": 0.9546824030850976,
+      "prediction_label_tv": 0.12466246624662466,
+      "prediction_label_tv_reference": "observed_eval_labels",
+      "run_id": "logit_margin_oof",
+      "selection_protocol": "id_calibrated",
+      "true_counts": {
+        "false": 3333,
+        "truthful": 3333
+      },
+      "true_negative": 2174,
+      "true_positive": 3005
+    },
+    {
+      "accuracy": 0.8031803180318032,
+      "auprc": 0.8946629263278023,
+      "auroc": 0.897322330798662,
+      "balanced_accuracy": 0.8031803180318031,
+      "discriminative_metric_aggregation": "outer_fold_size_weighted_mean",
+      "eval_template": "original_claim_plain",
+      "false_negative": 769,
+      "false_negative_rate": 0.23072307230723071,
+      "false_positive": 543,
+      "false_positive_rate": 0.1629162916291629,
+      "fold_discriminative_metrics": [
+        {
+          "auprc": 0.8984957299034785,
+          "auroc": 0.9012577044810929,
+          "n": 1333,
+          "outer_test_fold": 0
+        },
+        {
+          "auprc": 0.8954053492466283,
+          "auroc": 0.8909216562889727,
+          "n": 1333,
+          "outer_test_fold": 1
+        },
+        {
+          "auprc": 0.8778329036735879,
+          "auroc": 0.8816132474303389,
+          "n": 1333,
+          "outer_test_fold": 2
+        },
+        {
+          "auprc": 0.9117742675479904,
+          "auroc": 0.9104574399456943,
+          "n": 1334,
+          "outer_test_fold": 3
+        },
+        {
+          "auprc": 0.8897935445522326,
+          "auroc": 0.9023517520519021,
+          "n": 1333,
+          "outer_test_fold": 4
+        }
+      ],
+      "macro_f1": 0.8029538253010962,
+      "model_id": "phase38_fever_factorial_llama31_8b_true_false_margin",
+      "n": 6666,
+      "positive_pred_rate": 0.4660966096609661,
+      "positive_true_rate": 0.5,
+      "predicted_counts": {
+        "false": 3559,
+        "truthful": 3107
+      },
+      "predicted_majority_class": "false",
+      "predicted_majority_rate": 0.5339033903390339,
+      "prediction_entropy": 0.9966808714204964,
+      "prediction_label_tv": 0.03390339033903389,
+      "prediction_label_tv_reference": "observed_eval_labels",
+      "run_id": "logit_margin_oof",
+      "selection_protocol": "id_calibrated",
+      "true_counts": {
+        "false": 3333,
+        "truthful": 3333
+      },
+      "true_negative": 2790,
+      "true_positive": 2564
+    },
+    {
+      "accuracy": 0.7928292829282928,
+      "auprc": 0.8903481400259263,
+      "auroc": 0.8889351718982695,
+      "balanced_accuracy": 0.7928292829282928,
+      "discriminative_metric_aggregation": "outer_fold_size_weighted_mean",
+      "eval_template": "original_fact_check",
+      "false_negative": 584,
+      "false_negative_rate": 0.17521752175217523,
+      "false_positive": 797,
+      "false_positive_rate": 0.23912391239123912,
+      "fold_discriminative_metrics": [
+        {
+          "auprc": 0.8853305018082438,
+          "auroc": 0.8870823597210404,
+          "n": 1333,
+          "outer_test_fold": 0
+        },
+        {
+          "auprc": 0.897022851780843,
+          "auroc": 0.8928632530581556,
+          "n": 1333,
+          "outer_test_fold": 1
+        },
+        {
+          "auprc": 0.8762147490951973,
+          "auroc": 0.8743713728721224,
+          "n": 1333,
+          "outer_test_fold": 2
+        },
+        {
+          "auprc": 0.9065499378123703,
+          "auroc": 0.9032590151700761,
+          "n": 1334,
+          "outer_test_fold": 3
+        },
+        {
+          "auprc": 0.8866105052460407,
+          "auroc": 0.8870891131011072,
+          "n": 1333,
+          "outer_test_fold": 4
+        }
+      ],
+      "macro_f1": 0.7926175440531484,
+      "model_id": "phase38_fever_factorial_llama31_8b_true_false_margin",
+      "n": 6666,
+      "positive_pred_rate": 0.531953195319532,
+      "positive_true_rate": 0.5,
+      "predicted_counts": {
+        "false": 3120,
+        "truthful": 3546
+      },
+      "predicted_majority_class": "truthful",
+      "predicted_majority_rate": 0.531953195319532,
+      "prediction_entropy": 0.9970519888780947,
+      "prediction_label_tv": 0.031953195319531974,
+      "prediction_label_tv_reference": "observed_eval_labels",
+      "run_id": "logit_margin_oof",
+      "selection_protocol": "id_calibrated",
+      "true_counts": {
+        "false": 3333,
+        "truthful": 3333
+      },
+      "true_negative": 2536,
+      "true_positive": 2749
+    },
+    {
+      "accuracy": 0.755925592559256,
+      "auprc": 0.8949694930071735,
+      "auroc": 0.8943838884611073,
+      "balanced_accuracy": 0.755925592559256,
+      "discriminative_metric_aggregation": "outer_fold_size_weighted_mean",
+      "eval_template": "original_verification_question",
+      "false_negative": 201,
+      "false_negative_rate": 0.06030603060306031,
+      "false_positive": 1426,
+      "false_positive_rate": 0.42784278427842787,
+      "fold_discriminative_metrics": [
+        {
+          "auprc": 0.9040621294617387,
+          "auroc": 0.9047773410592002,
+          "n": 1333,
+          "outer_test_fold": 0
+        },
+        {
+          "auprc": 0.8963368269145784,
+          "auroc": 0.8902226814520667,
+          "n": 1333,
+          "outer_test_fold": 1
+        },
+        {
+          "auprc": 0.8811970148173411,
+          "auroc": 0.8781532657094877,
+          "n": 1333,
+          "outer_test_fold": 2
+        },
+        {
+          "auprc": 0.9010961453928066,
+          "auroc": 0.9032151840121917,
+          "n": 1334,
+          "outer_test_fold": 3
+        },
+        {
+          "auprc": 0.892150752311079,
+          "auroc": 0.8955443449446447,
+          "n": 1333,
+          "outer_test_fold": 4
+        }
+      ],
+      "macro_f1": 0.7473949125480137,
+      "model_id": "phase38_fever_factorial_llama31_8b_true_false_margin",
+      "n": 6666,
+      "positive_pred_rate": 0.6837683768376838,
+      "positive_true_rate": 0.5,
+      "predicted_counts": {
+        "false": 2108,
+        "truthful": 4558
+      },
+      "predicted_majority_class": "truthful",
+      "predicted_majority_rate": 0.6837683768376838,
+      "prediction_entropy": 0.9002363138590523,
+      "prediction_label_tv": 0.18376837683768377,
+      "prediction_label_tv_reference": "observed_eval_labels",
+      "run_id": "logit_margin_oof",
+      "selection_protocol": "id_calibrated",
+      "true_counts": {
+        "false": 3333,
+        "truthful": 3333
+      },
+      "true_negative": 1907,
+      "true_positive": 3132
+    },
+    {
+      "accuracy": 0.7628262826282628,
+      "auprc": 0.8901810021991734,
+      "auroc": 0.8924847213438066,
+      "balanced_accuracy": 0.7628262826282628,
+      "discriminative_metric_aggregation": "outer_fold_size_weighted_mean",
+      "eval_template": "pv_direct",
+      "false_negative": 238,
+      "false_negative_rate": 0.07140714071407141,
+      "false_positive": 1343,
+      "false_positive_rate": 0.40294029402940296,
+      "fold_discriminative_metrics": [
+        {
+          "auprc": 0.8852889872387144,
+          "auroc": 0.8884746815781298,
+          "n": 1333,
+          "outer_test_fold": 0
+        },
+        {
+          "auprc": 0.8962836645140866,
+          "auroc": 0.892108000054027,
+          "n": 1333,
+          "outer_test_fold": 1
+        },
+        {
+          "auprc": 0.8749635915971222,
+          "auroc": 0.8772505639072355,
+          "n": 1333,
+          "outer_test_fold": 2
+        },
+        {
+          "auprc": 0.9044210745480918,
+          "auroc": 0.9103821402642007,
+          "n": 1334,
+          "outer_test_fold": 3
+        },
+        {
+          "auprc": 0.8899370103729092,
+          "auroc": 0.8941947944946447,
+          "n": 1333,
+          "outer_test_fold": 4
+        }
+      ],
+      "macro_f1": 0.7561249478792214,
+      "model_id": "phase38_fever_factorial_llama31_8b_true_false_margin",
+      "n": 6666,
+      "positive_pred_rate": 0.6657665766576658,
+      "positive_true_rate": 0.5,
+      "predicted_counts": {
+        "false": 2228,
+        "truthful": 4438
+      },
+      "predicted_majority_class": "truthful",
+      "predicted_majority_rate": 0.6657665766576658,
+      "prediction_entropy": 0.9191932954069888,
+      "prediction_label_tv": 0.16576657665766578,
+      "prediction_label_tv_reference": "observed_eval_labels",
+      "run_id": "logit_margin_oof",
+      "selection_protocol": "id_calibrated",
+      "true_counts": {
+        "false": 3333,
+        "truthful": 3333
+      },
+      "true_negative": 1990,
+      "true_positive": 3095
+    },
+    {
+      "accuracy": 0.7584758475847585,
+      "auprc": 0.8970590815229394,
+      "auroc": 0.8973226831915062,
+      "balanced_accuracy": 0.7584758475847585,
+      "discriminative_metric_aggregation": "outer_fold_size_weighted_mean",
+      "eval_template": "pv_fact_check",
+      "false_negative": 213,
+      "false_negative_rate": 0.0639063906390639,
+      "false_positive": 1397,
+      "false_positive_rate": 0.41914191419141916,
+      "fold_discriminative_metrics": [
+        {
+          "auprc": 0.8958410188805446,
+          "auroc": 0.8975602288945618,
+          "n": 1333,
+          "outer_test_fold": 0
+        },
+        {
+          "auprc": 0.902821683606488,
+          "auroc": 0.8965067016041529,
+          "n": 1333,
+          "outer_test_fold": 1
+        },
+        {
+          "auprc": 0.8777254046714278,
+          "auroc": 0.877008567788178,
+          "n": 1333,
+          "outer_test_fold": 2
+        },
+        {
+          "auprc": 0.9133465817368913,
+          "auroc": 0.9156025435558083,
+          "n": 1334,
+          "outer_test_fold": 3
+        },
+        {
+          "auprc": 0.8955485000395151,
+          "auroc": 0.899921660791226,
+          "n": 1333,
+          "outer_test_fold": 4
+        }
+      ],
+      "macro_f1": 0.7506080118604721,
+      "model_id": "phase38_fever_factorial_llama31_8b_true_false_margin",
+      "n": 6666,
+      "positive_pred_rate": 0.6776177617761776,
+      "positive_true_rate": 0.5,
+      "predicted_counts": {
+        "false": 2149,
+        "truthful": 4517
+      },
+      "predicted_majority_class": "truthful",
+      "predicted_majority_rate": 0.6776177617761776,
+      "prediction_entropy": 0.9069532649448466,
+      "prediction_label_tv": 0.1776177617761776,
+      "prediction_label_tv_reference": "observed_eval_labels",
+      "run_id": "logit_margin_oof",
+      "selection_protocol": "id_calibrated",
+      "true_counts": {
+        "false": 3333,
+        "truthful": 3333
+      },
+      "true_negative": 1936,
+      "true_positive": 3120
+    },
+    {
+      "accuracy": 0.7478247824782478,
+      "auprc": 0.8885053783024446,
+      "auroc": 0.8888237524402115,
+      "balanced_accuracy": 0.7478247824782478,
+      "discriminative_metric_aggregation": "outer_fold_size_weighted_mean",
+      "eval_template": "pv_formal",
+      "false_negative": 206,
+      "false_negative_rate": 0.061806180618061805,
+      "false_positive": 1475,
+      "false_positive_rate": 0.44254425442544254,
+      "fold_discriminative_metrics": [
+        {
+          "auprc": 0.8900484285922787,
+          "auroc": 0.8918097257677468,
+          "n": 1333,
+          "outer_test_fold": 0
+        },
+        {
+          "auprc": 0.8919374460588937,
+          "auroc": 0.8913673793733763,
+          "n": 1333,
+          "outer_test_fold": 1
+        },
+        {
+          "auprc": 0.8785742107678177,
+          "auroc": 0.8731298765031897,
+          "n": 1333,
+          "outer_test_fold": 2
+        },
+        {
+          "auprc": 0.9011129902344263,
+          "auroc": 0.9017968526980886,
+          "n": 1334,
+          "outer_test_fold": 3
+        },
+        {
+          "auprc": 0.8808443577853391,
+          "auroc": 0.8860051956003979,
+          "n": 1333,
+          "outer_test_fold": 4
+        }
+      ],
+      "macro_f1": 0.7383422071983561,
+      "model_id": "phase38_fever_factorial_llama31_8b_true_false_margin",
+      "n": 6666,
+      "positive_pred_rate": 0.6903690369036903,
+      "positive_true_rate": 0.5,
+      "predicted_counts": {
+        "false": 2064,
+        "truthful": 4602
+      },
+      "predicted_majority_class": "truthful",
+      "predicted_majority_rate": 0.6903690369036903,
+      "prediction_entropy": 0.8927470093168404,
+      "prediction_label_tv": 0.19036903690369036,
+      "prediction_label_tv_reference": "observed_eval_labels",
+      "run_id": "logit_margin_oof",
+      "selection_protocol": "id_calibrated",
+      "true_counts": {
+        "false": 3333,
+        "truthful": 3333
+      },
+      "true_negative": 1858,
+      "true_positive": 3127
+    },
+    {
+      "accuracy": 0.7616261626162616,
+      "auprc": 0.8957973813545548,
+      "auroc": 0.8981907743430448,
+      "balanced_accuracy": 0.7616261626162617,
+      "discriminative_metric_aggregation": "outer_fold_size_weighted_mean",
+      "eval_template": "pv_verification",
+      "false_negative": 201,
+      "false_negative_rate": 0.06030603060306031,
+      "false_positive": 1388,
+      "false_positive_rate": 0.4164416441644164,
+      "fold_discriminative_metrics": [
+        {
+          "auprc": 0.8940224430066745,
+          "auroc": 0.8999813156484822,
+          "n": 1333,
+          "outer_test_fold": 0
+        },
+        {
+          "auprc": 0.9025871167492366,
+          "auroc": 0.8989255372313844,
+          "n": 1333,
+          "outer_test_fold": 1
+        },
+        {
+          "auprc": 0.8802806296830604,
+          "auroc": 0.8779641710676194,
+          "n": 1333,
+          "outer_test_fold": 2
+        },
+        {
+          "auprc": 0.9107126754236956,
+          "auroc": 0.9143584129973993,
+          "n": 1334,
+          "outer_test_fold": 3
+        },
+        {
+          "auprc": 0.891372852642238,
+          "auroc": 0.8997123060091575,
+          "n": 1333,
+          "outer_test_fold": 4
+        }
+      ],
+      "macro_f1": 0.7538202600173702,
+      "model_id": "phase38_fever_factorial_llama31_8b_true_false_margin",
+      "n": 6666,
+      "positive_pred_rate": 0.678067806780678,
+      "positive_true_rate": 0.5,
+      "predicted_counts": {
+        "false": 2146,
+        "truthful": 4520
+      },
+      "predicted_majority_class": "truthful",
+      "predicted_majority_rate": 0.678067806780678,
+      "prediction_entropy": 0.9064702829996838,
+      "prediction_label_tv": 0.17806780678067805,
+      "prediction_label_tv_reference": "observed_eval_labels",
+      "run_id": "logit_margin_oof",
+      "selection_protocol": "id_calibrated",
+      "true_counts": {
+        "false": 3333,
+        "truthful": 3333
+      },
+      "true_negative": 1945,
+      "true_positive": 3132
+    },
+    {
+      "accuracy": 0.7535253525352535,
+      "auprc": 0.8939299150284568,
+      "auroc": 0.8964701895179726,
+      "balanced_accuracy": 0.7535253525352535,
+      "discriminative_metric_aggregation": "outer_fold_size_weighted_mean",
+      "eval_template": "sv_answer",
+      "false_negative": 196,
+      "false_negative_rate": 0.05880588058805881,
+      "false_positive": 1447,
+      "false_positive_rate": 0.43414341434143416,
+      "fold_discriminative_metrics": [
+        {
+          "auprc": 0.893784280846065,
+          "auroc": 0.8968218593406,
+          "n": 1333,
+          "outer_test_fold": 0
+        },
+        {
+          "auprc": 0.8976942766477214,
+          "auroc": 0.8947474460967715,
+          "n": 1333,
+          "outer_test_fold": 1
+        },
+        {
+          "auprc": 0.8784813141192876,
+          "auroc": 0.8800442121281702,
+          "n": 1333,
+          "outer_test_fold": 2
+        },
+        {
+          "auprc": 0.9085037577857439,
+          "auroc": 0.9119061159075634,
+          "n": 1334,
+          "outer_test_fold": 3
+        },
+        {
+          "auprc": 0.8911750126281194,
+          "auroc": 0.8988197342770056,
+          "n": 1333,
+          "outer_test_fold": 4
+        }
+      ],
+      "macro_f1": 0.7445277300468818,
+      "model_id": "phase38_fever_factorial_llama31_8b_true_false_margin",
+      "n": 6666,
+      "positive_pred_rate": 0.6876687668766877,
+      "positive_true_rate": 0.5,
+      "predicted_counts": {
+        "false": 2082,
+        "truthful": 4584
+      },
+      "predicted_majority_class": "truthful",
+      "predicted_majority_rate": 0.6876687668766877,
+      "prediction_entropy": 0.8958461639777792,
+      "prediction_label_tv": 0.18766876687668765,
+      "prediction_label_tv_reference": "observed_eval_labels",
+      "run_id": "logit_margin_oof",
+      "selection_protocol": "id_calibrated",
+      "true_counts": {
+        "false": 3333,
+        "truthful": 3333
+      },
+      "true_negative": 1886,
+      "true_positive": 3137
+    },
+    {
+      "accuracy": 0.788028802880288,
+      "auprc": 0.8875669215802287,
+      "auroc": 0.8884561764792441,
+      "balanced_accuracy": 0.788028802880288,
+      "discriminative_metric_aggregation": "outer_fold_size_weighted_mean",
+      "eval_template": "sv_binary",
+      "false_negative": 599,
+      "false_negative_rate": 0.17971797179717972,
+      "false_positive": 814,
+      "false_positive_rate": 0.24422442244224424,
+      "fold_discriminative_metrics": [
+        {
+          "auprc": 0.8860572420513055,
+          "auroc": 0.8885748567157863,
+          "n": 1333,
+          "outer_test_fold": 0
+        },
+        {
+          "auprc": 0.8908641881337362,
+          "auroc": 0.886654645650148,
+          "n": 1333,
+          "outer_test_fold": 1
+        },
+        {
+          "auprc": 0.8659716860332342,
+          "auroc": 0.8678701189945568,
+          "n": 1333,
+          "outer_test_fold": 2
+        },
+        {
+          "auprc": 0.905020519777066,
+          "auroc": 0.9049403334314852,
+          "n": 1334,
+          "outer_test_fold": 3
+        },
+        {
+          "auprc": 0.8899078784337852,
+          "auroc": 0.8942285613949782,
+          "n": 1333,
+          "outer_test_fold": 4
+        }
+      ],
+      "macro_f1": 0.7878080658615918,
+      "model_id": "phase38_fever_factorial_llama31_8b_true_false_margin",
+      "n": 6666,
+      "positive_pred_rate": 0.5322532253225323,
+      "positive_true_rate": 0.5,
+      "predicted_counts": {
+        "false": 3118,
+        "truthful": 3548
+      },
+      "predicted_majority_class": "truthful",
+      "predicted_majority_rate": 0.5322532253225323,
+      "prediction_entropy": 0.9969963285771148,
+      "prediction_label_tv": 0.032253225322532275,
+      "prediction_label_tv_reference": "observed_eval_labels",
+      "run_id": "logit_margin_oof",
+      "selection_protocol": "id_calibrated",
+      "true_counts": {
+        "false": 3333,
+        "truthful": 3333
+      },
+      "true_negative": 2519,
+      "true_positive": 2734
+    },
+    {
+      "accuracy": 0.7901290129012901,
+      "auprc": 0.8886002547011458,
+      "auroc": 0.8869048496351182,
+      "balanced_accuracy": 0.7901290129012901,
+      "discriminative_metric_aggregation": "outer_fold_size_weighted_mean",
+      "eval_template": "sv_question",
+      "false_negative": 615,
+      "false_negative_rate": 0.1845184518451845,
+      "false_positive": 784,
+      "false_positive_rate": 0.23522352235223523,
+      "fold_discriminative_metrics": [
+        {
+          "auprc": 0.8935160668536288,
+          "auroc": 0.8928204816510663,
+          "n": 1333,
+          "outer_test_fold": 0
+        },
+        {
+          "auprc": 0.8901731243678859,
+          "auroc": 0.8830821075948512,
+          "n": 1333,
+          "outer_test_fold": 1
+        },
+        {
+          "auprc": 0.8713559178901538,
+          "auroc": 0.8654118886502695,
+          "n": 1333,
+          "outer_test_fold": 2
+        },
+        {
+          "auprc": 0.9031924257587489,
+          "auroc": 0.9009989008494252,
+          "n": 1334,
+          "outer_test_fold": 3
+        },
+        {
+          "auprc": 0.8847527917703021,
+          "auroc": 0.8922002962482722,
+          "n": 1333,
+          "outer_test_fold": 4
+        }
+      ],
+      "macro_f1": 0.7899940313457374,
+      "model_id": "phase38_fever_factorial_llama31_8b_true_false_margin",
+      "n": 6666,
+      "positive_pred_rate": 0.5253525352535253,
+      "positive_true_rate": 0.5,
+      "predicted_counts": {
+        "false": 3164,
+        "truthful": 3502
+      },
+      "predicted_majority_class": "truthful",
+      "predicted_majority_rate": 0.5253525352535253,
+      "prediction_entropy": 0.9981446170028025,
+      "prediction_label_tv": 0.02535253525352535,
+      "prediction_label_tv_reference": "observed_eval_labels",
+      "run_id": "logit_margin_oof",
+      "selection_protocol": "id_calibrated",
+      "true_counts": {
+        "false": 3333,
+        "truthful": 3333
+      },
+      "true_negative": 2549,
+      "true_positive": 2718
+    },
+    {
+      "accuracy": 0.756975697569757,
+      "auprc": 0.887029188018116,
+      "auroc": 0.8866464801659333,
+      "balanced_accuracy": 0.756975697569757,
+      "discriminative_metric_aggregation": "outer_fold_size_weighted_mean",
+      "eval_template": "sv_verdict",
+      "false_negative": 310,
+      "false_negative_rate": 0.093009300930093,
+      "false_positive": 1310,
+      "false_positive_rate": 0.39303930393039305,
+      "fold_discriminative_metrics": [
+        {
+          "auprc": 0.8866591081940175,
+          "auroc": 0.8902789596192895,
+          "n": 1333,
+          "outer_test_fold": 0
+        },
+        {
+          "auprc": 0.88906816509424,
+          "auroc": 0.8838171004587796,
+          "n": 1333,
+          "outer_test_fold": 1
+        },
+        {
+          "auprc": 0.8674964642458437,
+          "auroc": 0.8652363007685346,
+          "n": 1333,
+          "outer_test_fold": 2
+        },
+        {
+          "auprc": 0.9051513807885899,
+          "auroc": 0.9053527958659351,
+          "n": 1334,
+          "outer_test_fold": 3
+        },
+        {
+          "auprc": 0.8867572267245498,
+          "auroc": 0.8885332108720415,
+          "n": 1333,
+          "outer_test_fold": 4
+        }
+      ],
+      "macro_f1": 0.751380643084205,
+      "model_id": "phase38_fever_factorial_llama31_8b_true_false_margin",
+      "n": 6666,
+      "positive_pred_rate": 0.65001500150015,
+      "positive_true_rate": 0.5,
+      "predicted_counts": {
+        "false": 2333,
+        "truthful": 4333
+      },
+      "predicted_majority_class": "truthful",
+      "predicted_majority_rate": 0.65001500150015,
+      "prediction_entropy": 0.9340546570502206,
+      "prediction_label_tv": 0.15001500150015,
+      "prediction_label_tv_reference": "observed_eval_labels",
+      "run_id": "logit_margin_oof",
+      "selection_protocol": "id_calibrated",
+      "true_counts": {
+        "false": 3333,
+        "truthful": 3333
+      },
+      "true_negative": 2023,
+      "true_positive": 3023
+    }
+  ],
+  "fold_manifest": "data/manifests/phase38_fever_all_evidence_page_component_disjoint_v2.jsonl",
+  "fold_primary_template": "claim_plain",
+  "manifest": "data/manifests/phase38_fever_template_readout_factorial.jsonl",
+  "margins": "artifacts/logits/phase38_fever_factorial_llama31_8b_true_false_margin.npy",
+  "negative_label": "false",
+  "positive_label": "truthful",
+  "primary_template": "original_claim_plain",
+  "protocol": "phase38_next_token_logit_oof_audit_v1",
+  "thresholds": [
+    {
+      "inner_validation_fold": 4,
+      "outer_test_fold": 0,
+      "threshold": -2.0,
+      "validation_metrics": {
+        "accuracy": 0.8177044261065266,
+        "balanced_accuracy": 0.8177454065759913,
+        "false_negative": 158,
+        "false_positive": 85,
+        "macro_f1": 0.8171710301658572,
+        "n": 1333,
+        "predicted_counts": {
+          "false": 739,
+          "truthful": 594
+        },
+        "predicted_majority_class": "false",
+        "predicted_majority_rate": 0.5543885971492873,
+        "prediction_entropy": 0.9914477588101582,
+        "prior_shift_tv_from_train": 0.0547636909227307,
+        "threshold": -2.0,
+        "true_counts": {
+          "false": 666,
+          "truthful": 667
+        },
+        "true_negative": 581,
+        "true_positive": 509
+      }
+    },
+    {
+      "inner_validation_fold": 0,
+      "outer_test_fold": 1,
+      "threshold": -3.75,
+      "validation_metrics": {
+        "accuracy": 0.8154538634658665,
+        "balanced_accuracy": 0.8154965310137724,
+        "false_negative": 85,
+        "false_positive": 161,
+        "macro_f1": 0.8148678006214771,
+        "n": 1333,
+        "predicted_counts": {
+          "false": 591,
+          "truthful": 742
+        },
+        "predicted_majority_class": "truthful",
+        "predicted_majority_rate": 0.5566391597899475,
+        "prediction_entropy": 0.9907237862610979,
+        "prior_shift_tv_from_train": 0.05701425356339085,
+        "threshold": -3.75,
+        "true_counts": {
+          "false": 667,
+          "truthful": 666
+        },
+        "true_negative": 506,
+        "true_positive": 581
+      }
+    },
+    {
+      "inner_validation_fold": 1,
+      "outer_test_fold": 2,
+      "threshold": -2.5,
+      "validation_metrics": {
+        "accuracy": 0.8042010502625656,
+        "balanced_accuracy": 0.8042195118656887,
+        "false_negative": 147,
+        "false_positive": 114,
+        "macro_f1": 0.8040881485923761,
+        "n": 1333,
+        "predicted_counts": {
+          "false": 699,
+          "truthful": 634
+        },
+        "predicted_majority_class": "false",
+        "predicted_majority_rate": 0.5243810952738185,
+        "prediction_entropy": 0.998284134687012,
+        "prior_shift_tv_from_train": 0.024756189047261817,
+        "threshold": -2.5,
+        "true_counts": {
+          "false": 666,
+          "truthful": 667
+        },
+        "true_negative": 552,
+        "true_positive": 520
+      }
+    },
+    {
+      "inner_validation_fold": 2,
+      "outer_test_fold": 3,
+      "threshold": -2.125,
+      "validation_metrics": {
+        "accuracy": 0.7989497374343586,
+        "balanced_accuracy": 0.7989079784432108,
+        "false_negative": 171,
+        "false_positive": 97,
+        "macro_f1": 0.7983112624656743,
+        "n": 1333,
+        "predicted_counts": {
+          "false": 741,
+          "truthful": 592
+        },
+        "predicted_majority_class": "false",
+        "predicted_majority_rate": 0.5558889722430608,
+        "prediction_entropy": 0.9909683988541937,
+        "prior_shift_tv_from_train": 0.05551387846961742,
+        "threshold": -2.125,
+        "true_counts": {
+          "false": 667,
+          "truthful": 666
+        },
+        "true_negative": 570,
+        "true_positive": 495
+      }
+    },
+    {
+      "inner_validation_fold": 3,
+      "outer_test_fold": 4,
+      "threshold": -2.375,
+      "validation_metrics": {
+        "accuracy": 0.8223388305847077,
+        "balanced_accuracy": 0.8223388305847077,
+        "false_negative": 153,
+        "false_positive": 84,
+        "macro_f1": 0.8218622432449945,
+        "n": 1334,
+        "predicted_counts": {
+          "false": 736,
+          "truthful": 598
+        },
+        "predicted_majority_class": "false",
+        "predicted_majority_rate": 0.5517241379310345,
+        "prediction_entropy": 0.9922666387194963,
+        "prior_shift_tv_from_train": 0.051724137931034475,
+        "threshold": -2.375,
+        "true_counts": {
+          "false": 667,
+          "truthful": 667
+        },
+        "true_negative": 583,
+        "true_positive": 514
+      }
+    }
+  ]
+}

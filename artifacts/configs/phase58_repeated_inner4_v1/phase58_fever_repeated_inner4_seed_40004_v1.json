@@ -1,0 +1,84 @@
+{
+  "assignment_seed": 40004,
+  "bootstrap_samples": 20000,
+  "current_test_fold": 4,
+  "fold_protocol": "phase40_seeded_all_evidence_page_component_disjoint_v1",
+  "folds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "linearsvc_cs": [
+    0.01,
+    0.1,
+    1.0
+  ],
+  "logistic_cs": [
+    0.01,
+    0.1,
+    1.0
+  ],
+  "models": [
+    {
+      "activations": "artifacts/activations/qwen25_7b_fever_factuality_phase24_three_template.npz",
+      "activations_sha256": "a2409aa6b65c8959dbef7f30569f1f0836541f7d353259be2e1bd6ca0162f837",
+      "fixed_baseline": {
+        "config": {
+          "alpha": 1.0,
+          "classifier": "ridge"
+        },
+        "layer": 28
+      },
+      "layers": [
+        0,
+        14,
+        28
+      ],
+      "metadata": "./data/manifests/phase40_repeated_nested_v1/fever_phase40_page_folds_seed_40004_v1.jsonl",
+      "metadata_sha256": "a437a5aa8143b1fa88a0658219e96e14924944cb0d0dc81d2524f8a566c223db",
+      "model_id": "qwen25_7b"
+    },
+    {
+      "activations": "artifacts/activations/llama31_8b_fever_factuality_phase27_three_template.npz",
+      "activations_sha256": "0dba20a5713dd433c3daceb5c5432992b3a245cb5406326a4c8637c4aef4809d",
+      "fixed_baseline": {
+        "config": {
+          "alpha": 1.0,
+          "classifier": "ridge"
+        },
+        "layer": 28
+      },
+      "layers": [
+        0,
+        14,
+        28,
+        32
+      ],
+      "metadata": "./data/manifests/phase40_repeated_nested_v1/fever_phase40_page_folds_seed_40004_v1.jsonl",
+      "metadata_sha256": "a437a5aa8143b1fa88a0658219e96e14924944cb0d0dc81d2524f8a566c223db",
+      "model_id": "llama31_8b"
+    }
+  ],
+  "nested_selection_protocol": "true_inner_4fold_cv_v1",
+  "positive_label": "truthful",
+  "protocol_amendment_status": "post_audit_pre_frozen_true_inner4_sensitivity",
+  "ridge_alphas": [
+    0.1,
+    1.0,
+    10.0,
+    100.0,
+    1000.0
+  ],
+  "seed": 3803,
+  "source_single_inner_config": "artifacts/configs/phase40_repeated_nested_v1/phase40_fever_repeated_nested_seed_40004_v1.json",
+  "source_single_inner_config_sha256": "5a2cf9b64f3dd289ce2a2c34a97725055bd80945a9921a3b111b84911d0b78ed",
+  "stacker_incremental_bootstrap_samples": 5000,
+  "target": "target_label",
+  "templates": [
+    "claim_plain",
+    "fact_check",
+    "verification_question"
+  ]
+}

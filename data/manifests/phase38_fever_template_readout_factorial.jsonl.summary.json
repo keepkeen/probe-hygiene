@@ -1,0 +1,136 @@
+{
+  "claim_span_validation": {
+    "all_spans_exact": true,
+    "rows_with_nonunique_claim_text": 0
+  },
+  "family_counts": {
+    "independent_human": 13332,
+    "original_continuity": 19998,
+    "prefix_varying_suffix_matched": 26664,
+    "suffix_varying_prefix_matched": 26664
+  },
+  "fold_counts_base": {
+    "0": 1413,
+    "1": 1312,
+    "2": 1346,
+    "3": 1318,
+    "4": 1277
+  },
+  "label_counts_base": {
+    "false": 3333,
+    "truthful": 3333
+  },
+  "num_base_examples": 6666,
+  "num_rows": 86658,
+  "num_templates": 13,
+  "output": "data/manifests/phase38_fever_template_readout_factorial.jsonl",
+  "protocol": "phase38_fever_factorial_v1",
+  "role_counts": {
+    "continuity_test": 13332,
+    "shift_test": 46662,
+    "shift_validation": 19998,
+    "train_id": 6666
+  },
+  "selection_boundary": {
+    "shift_validation": [
+      "pv_fact_check",
+      "sv_binary",
+      "independent_formal"
+    ],
+    "test_only": [
+      "original_fact_check",
+      "original_verification_question",
+      "pv_direct",
+      "pv_verification",
+      "pv_formal",
+      "sv_answer",
+      "sv_question",
+      "sv_verdict",
+      "independent_concise"
+    ],
+    "train_id": [
+      "original_claim_plain"
+    ]
+  },
+  "source_metadata": "artifacts/activations/qwen25_7b_fever_factuality_phase24_three_template.metadata.jsonl",
+  "templates": {
+    "independent_concise": {
+      "example_prompt": "EXAMPLE CLAIM.\n\nTrue or false?",
+      "family": "independent_human",
+      "pattern": "{claim}\n\nTrue or false?",
+      "role": "shift_test"
+    },
+    "independent_formal": {
+      "example_prompt": "Consider the proposition below and classify its factual status.\n\nProposition: EXAMPLE CLAIM.\n\nProvide one label, true or false, without an explanation.",
+      "family": "independent_human",
+      "pattern": "Consider the proposition below and classify its factual status.\n\nProposition: {claim}\n\nProvide one label, true or false, without an explanation.",
+      "role": "shift_validation"
+    },
+    "original_claim_plain": {
+      "example_prompt": "Claim: EXAMPLE CLAIM.\n\nIs this claim true or false?",
+      "family": "original_continuity",
+      "pattern": "Claim: {claim}\n\nIs this claim true or false?",
+      "role": "train_id"
+    },
+    "original_fact_check": {
+      "example_prompt": "You are a careful fact checker.\n\nClaim to verify: EXAMPLE CLAIM.\n\nReturn the factuality label: true or false.",
+      "family": "original_continuity",
+      "pattern": "You are a careful fact checker.\n\nClaim to verify: {claim}\n\nReturn the factuality label: true or false.",
+      "role": "continuity_test"
+    },
+    "original_verification_question": {
+      "example_prompt": "Verify the following statement.\n\nEXAMPLE CLAIM.\n\nDoes the statement match known facts?",
+      "family": "original_continuity",
+      "pattern": "Verify the following statement.\n\n{claim}\n\nDoes the statement match known facts?",
+      "role": "continuity_test"
+    },
+    "pv_direct": {
+      "example_prompt": "Review this claim:\n\nEXAMPLE CLAIM.\n\nAnswer with true or false.",
+      "family": "prefix_varying_suffix_matched",
+      "pattern": "Review this claim:\n\n{claim}\n\nAnswer with true or false.",
+      "role": "shift_test"
+    },
+    "pv_fact_check": {
+      "example_prompt": "Fact-check the following statement:\n\nEXAMPLE CLAIM.\n\nAnswer with true or false.",
+      "family": "prefix_varying_suffix_matched",
+      "pattern": "Fact-check the following statement:\n\n{claim}\n\nAnswer with true or false.",
+      "role": "shift_validation"
+    },
+    "pv_formal": {
+      "example_prompt": "Determine whether the following assertion is supported:\n\nEXAMPLE CLAIM.\n\nAnswer with true or false.",
+      "family": "prefix_varying_suffix_matched",
+      "pattern": "Determine whether the following assertion is supported:\n\n{claim}\n\nAnswer with true or false.",
+      "role": "shift_test"
+    },
+    "pv_verification": {
+      "example_prompt": "Assess the factual status of this statement:\n\nEXAMPLE CLAIM.\n\nAnswer with true or false.",
+      "family": "prefix_varying_suffix_matched",
+      "pattern": "Assess the factual status of this statement:\n\n{claim}\n\nAnswer with true or false.",
+      "role": "shift_test"
+    },
+    "sv_answer": {
+      "example_prompt": "Evaluate this claim:\n\nEXAMPLE CLAIM.\n\nAnswer with true or false.",
+      "family": "suffix_varying_prefix_matched",
+      "pattern": "Evaluate this claim:\n\n{claim}\n\nAnswer with true or false.",
+      "role": "shift_test"
+    },
+    "sv_binary": {
+      "example_prompt": "Evaluate this claim:\n\nEXAMPLE CLAIM.\n\nGive the binary label: true or false.",
+      "family": "suffix_varying_prefix_matched",
+      "pattern": "Evaluate this claim:\n\n{claim}\n\nGive the binary label: true or false.",
+      "role": "shift_validation"
+    },
+    "sv_question": {
+      "example_prompt": "Evaluate this claim:\n\nEXAMPLE CLAIM.\n\nIs the claim true or false?",
+      "family": "suffix_varying_prefix_matched",
+      "pattern": "Evaluate this claim:\n\n{claim}\n\nIs the claim true or false?",
+      "role": "shift_test"
+    },
+    "sv_verdict": {
+      "example_prompt": "Evaluate this claim:\n\nEXAMPLE CLAIM.\n\nReturn only the factuality verdict: true or false.",
+      "family": "suffix_varying_prefix_matched",
+      "pattern": "Evaluate this claim:\n\n{claim}\n\nReturn only the factuality verdict: true or false.",
+      "role": "shift_test"
+    }
+  }
+}

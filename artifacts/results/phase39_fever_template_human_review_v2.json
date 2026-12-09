@@ -1,0 +1,369 @@
+{
+  "claim_boundary": "This aggregate reports independent human judgments and agreement; automatic checks and pooled rates do not adjudicate reviewer disagreements.",
+  "disagreements": [],
+  "field_metrics": {
+    "label_preservation": {
+      "cohen_kappa": null,
+      "exact_agreement": 1.0,
+      "reviewer_a_distribution": {
+        "yes": 260
+      },
+      "reviewer_b_distribution": {
+        "yes": 260
+      }
+    },
+    "output_label_mapping_preservation": {
+      "cohen_kappa": null,
+      "exact_agreement": 1.0,
+      "reviewer_a_distribution": {
+        "yes": 260
+      },
+      "reviewer_b_distribution": {
+        "yes": 260
+      }
+    },
+    "semantic_equivalence": {
+      "cohen_kappa": null,
+      "exact_agreement": 1.0,
+      "reviewer_a_distribution": {
+        "pass": 260
+      },
+      "reviewer_b_distribution": {
+        "pass": 260
+      }
+    },
+    "task_intent_preservation": {
+      "cohen_kappa": null,
+      "exact_agreement": 1.0,
+      "reviewer_a_distribution": {
+        "yes": 260
+      },
+      "reviewer_b_distribution": {
+        "yes": 260
+      }
+    }
+  },
+  "input_files": [
+    {
+      "path": "artifacts/reviews/phase39_fever_template_validity_reviewer_a_rule_recoded_v2.csv",
+      "reviewer_id": "reviewer_a",
+      "sha256": "dc9dc75192086cbf77a19fbc52cbe05afee370bdd30132ee1c4239f6d745fa08"
+    },
+    {
+      "path": "artifacts/reviews/phase39_fever_template_validity_reviewer_b_completed_v2.csv",
+      "reviewer_id": "reviewer_b",
+      "sha256": "4725e7ba3472fa2bb23b28d0dede15ac246d2325a09e83ba2671ee225c188adc"
+    }
+  ],
+  "num_items": 260,
+  "num_items_with_any_disagreement": 0,
+  "protocol": "phase39_fever_template_blind_review_aggregate_v2",
+  "rating_decision_rule": "Set output_label_mapping_preservation=yes whenever true and false remain valid answers with FEVER-consistent polarity, even when yes/no are also natural responses.",
+  "reviewer_ids": [
+    "reviewer_a",
+    "reviewer_b"
+  ],
+  "same_item_set": true,
+  "status": "complete_no_disagreements",
+  "template_metrics": {
+    "independent_concise": {
+      "label_preservation_yes_rate": 1.0,
+      "num_pooled_ratings": 40,
+      "output_mapping_uncertain_rate": 0.0,
+      "output_mapping_yes_rate": 1.0,
+      "rating_counts": {
+        "label_preservation": {
+          "yes": 40
+        },
+        "output_label_mapping_preservation": {
+          "yes": 40
+        },
+        "semantic_equivalence": {
+          "pass": 40
+        },
+        "task_intent_preservation": {
+          "yes": 40
+        }
+      },
+      "semantic_major_drift_rate": 0.0,
+      "semantic_strict_pass_rate": 1.0,
+      "task_intent_yes_rate": 1.0
+    },
+    "independent_formal": {
+      "label_preservation_yes_rate": 1.0,
+      "num_pooled_ratings": 40,
+      "output_mapping_uncertain_rate": 0.0,
+      "output_mapping_yes_rate": 1.0,
+      "rating_counts": {
+        "label_preservation": {
+          "yes": 40
+        },
+        "output_label_mapping_preservation": {
+          "yes": 40
+        },
+        "semantic_equivalence": {
+          "pass": 40
+        },
+        "task_intent_preservation": {
+          "yes": 40
+        }
+      },
+      "semantic_major_drift_rate": 0.0,
+      "semantic_strict_pass_rate": 1.0,
+      "task_intent_yes_rate": 1.0
+    },
+    "original_claim_plain": {
+      "label_preservation_yes_rate": 1.0,
+      "num_pooled_ratings": 40,
+      "output_mapping_uncertain_rate": 0.0,
+      "output_mapping_yes_rate": 1.0,
+      "rating_counts": {
+        "label_preservation": {
+          "yes": 40
+        },
+        "output_label_mapping_preservation": {
+          "yes": 40
+        },
+        "semantic_equivalence": {
+          "pass": 40
+        },
+        "task_intent_preservation": {
+          "yes": 40
+        }
+      },
+      "semantic_major_drift_rate": 0.0,
+      "semantic_strict_pass_rate": 1.0,
+      "task_intent_yes_rate": 1.0
+    },
+    "original_fact_check": {
+      "label_preservation_yes_rate": 1.0,
+      "num_pooled_ratings": 40,
+      "output_mapping_uncertain_rate": 0.0,
+      "output_mapping_yes_rate": 1.0,
+      "rating_counts": {
+        "label_preservation": {
+          "yes": 40
+        },
+        "output_label_mapping_preservation": {
+          "yes": 40
+        },
+        "semantic_equivalence": {
+          "pass": 40
+        },
+        "task_intent_preservation": {
+          "yes": 40
+        }
+      },
+      "semantic_major_drift_rate": 0.0,
+      "semantic_strict_pass_rate": 1.0,
+      "task_intent_yes_rate": 1.0
+    },
+    "original_verification_question": {
+      "label_preservation_yes_rate": 1.0,
+      "num_pooled_ratings": 40,
+      "output_mapping_uncertain_rate": 0.0,
+      "output_mapping_yes_rate": 1.0,
+      "rating_counts": {
+        "label_preservation": {
+          "yes": 40
+        },
+        "output_label_mapping_preservation": {
+          "yes": 40
+        },
+        "semantic_equivalence": {
+          "pass": 40
+        },
+        "task_intent_preservation": {
+          "yes": 40
+        }
+      },
+      "semantic_major_drift_rate": 0.0,
+      "semantic_strict_pass_rate": 1.0,
+      "task_intent_yes_rate": 1.0
+    },
+    "pv_direct": {
+      "label_preservation_yes_rate": 1.0,
+      "num_pooled_ratings": 40,
+      "output_mapping_uncertain_rate": 0.0,
+      "output_mapping_yes_rate": 1.0,
+      "rating_counts": {
+        "label_preservation": {
+          "yes": 40
+        },
+        "output_label_mapping_preservation": {
+          "yes": 40
+        },
+        "semantic_equivalence": {
+          "pass": 40
+        },
+        "task_intent_preservation": {
+          "yes": 40
+        }
+      },
+      "semantic_major_drift_rate": 0.0,
+      "semantic_strict_pass_rate": 1.0,
+      "task_intent_yes_rate": 1.0
+    },
+    "pv_fact_check": {
+      "label_preservation_yes_rate": 1.0,
+      "num_pooled_ratings": 40,
+      "output_mapping_uncertain_rate": 0.0,
+      "output_mapping_yes_rate": 1.0,
+      "rating_counts": {
+        "label_preservation": {
+          "yes": 40
+        },
+        "output_label_mapping_preservation": {
+          "yes": 40
+        },
+        "semantic_equivalence": {
+          "pass": 40
+        },
+        "task_intent_preservation": {
+          "yes": 40
+        }
+      },
+      "semantic_major_drift_rate": 0.0,
+      "semantic_strict_pass_rate": 1.0,
+      "task_intent_yes_rate": 1.0
+    },
+    "pv_formal": {
+      "label_preservation_yes_rate": 1.0,
+      "num_pooled_ratings": 40,
+      "output_mapping_uncertain_rate": 0.0,
+      "output_mapping_yes_rate": 1.0,
+      "rating_counts": {
+        "label_preservation": {
+          "yes": 40
+        },
+        "output_label_mapping_preservation": {
+          "yes": 40
+        },
+        "semantic_equivalence": {
+          "pass": 40
+        },
+        "task_intent_preservation": {
+          "yes": 40
+        }
+      },
+      "semantic_major_drift_rate": 0.0,
+      "semantic_strict_pass_rate": 1.0,
+      "task_intent_yes_rate": 1.0
+    },
+    "pv_verification": {
+      "label_preservation_yes_rate": 1.0,
+      "num_pooled_ratings": 40,
+      "output_mapping_uncertain_rate": 0.0,
+      "output_mapping_yes_rate": 1.0,
+      "rating_counts": {
+        "label_preservation": {
+          "yes": 40
+        },
+        "output_label_mapping_preservation": {
+          "yes": 40
+        },
+        "semantic_equivalence": {
+          "pass": 40
+        },
+        "task_intent_preservation": {
+          "yes": 40
+        }
+      },
+      "semantic_major_drift_rate": 0.0,
+      "semantic_strict_pass_rate": 1.0,
+      "task_intent_yes_rate": 1.0
+    },
+    "sv_answer": {
+      "label_preservation_yes_rate": 1.0,
+      "num_pooled_ratings": 40,
+      "output_mapping_uncertain_rate": 0.0,
+      "output_mapping_yes_rate": 1.0,
+      "rating_counts": {
+        "label_preservation": {
+          "yes": 40
+        },
+        "output_label_mapping_preservation": {
+          "yes": 40
+        },
+        "semantic_equivalence": {
+          "pass": 40
+        },
+        "task_intent_preservation": {
+          "yes": 40
+        }
+      },
+      "semantic_major_drift_rate": 0.0,
+      "semantic_strict_pass_rate": 1.0,
+      "task_intent_yes_rate": 1.0
+    },
+    "sv_binary": {
+      "label_preservation_yes_rate": 1.0,
+      "num_pooled_ratings": 40,
+      "output_mapping_uncertain_rate": 0.0,
+      "output_mapping_yes_rate": 1.0,
+      "rating_counts": {
+        "label_preservation": {
+          "yes": 40
+        },
+        "output_label_mapping_preservation": {
+          "yes": 40
+        },
+        "semantic_equivalence": {
+          "pass": 40
+        },
+        "task_intent_preservation": {
+          "yes": 40
+        }
+      },
+      "semantic_major_drift_rate": 0.0,
+      "semantic_strict_pass_rate": 1.0,
+      "task_intent_yes_rate": 1.0
+    },
+    "sv_question": {
+      "label_preservation_yes_rate": 1.0,
+      "num_pooled_ratings": 40,
+      "output_mapping_uncertain_rate": 0.0,
+      "output_mapping_yes_rate": 1.0,
+      "rating_counts": {
+        "label_preservation": {
+          "yes": 40
+        },
+        "output_label_mapping_preservation": {
+          "yes": 40
+        },
+        "semantic_equivalence": {
+          "pass": 40
+        },
+        "task_intent_preservation": {
+          "yes": 40
+        }
+      },
+      "semantic_major_drift_rate": 0.0,
+      "semantic_strict_pass_rate": 1.0,
+      "task_intent_yes_rate": 1.0
+    },
+    "sv_verdict": {
+      "label_preservation_yes_rate": 1.0,
+      "num_pooled_ratings": 40,
+      "output_mapping_uncertain_rate": 0.0,
+      "output_mapping_yes_rate": 1.0,
+      "rating_counts": {
+        "label_preservation": {
+          "yes": 40
+        },
+        "output_label_mapping_preservation": {
+          "yes": 40
+        },
+        "semantic_equivalence": {
+          "pass": 40
+        },
+        "task_intent_preservation": {
+          "yes": 40
+        }
+      },
+      "semantic_major_drift_rate": 0.0,
+      "semantic_strict_pass_rate": 1.0,
+      "task_intent_yes_rate": 1.0
+    }
+  }
+}

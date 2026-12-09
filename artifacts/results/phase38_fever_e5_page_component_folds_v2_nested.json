@@ -1,0 +1,128 @@
+{
+  "accuracy_bootstrap_95": [
+    0.7365736573657365,
+    0.7572757275727573
+  ],
+  "c_values": [
+    0.01,
+    0.1,
+    1.0,
+    10.0
+  ],
+  "embeddings": "artifacts/embeddings/phase38_fever_e5_large_v2_claims.npy",
+  "fold_manifest": "data/manifests/phase38_fever_all_evidence_page_component_disjoint_v2.jsonl",
+  "metadata": "artifacts/embeddings/phase38_fever_e5_large_v2_claims.metadata.jsonl",
+  "metrics": {
+    "accuracy": 0.746924692469247,
+    "auprc": 0.8148659791636906,
+    "auroc": 0.829626191173759,
+    "balanced_accuracy": 0.746924692469247,
+    "discriminative_metric_aggregation": "outer_fold_size_weighted_mean",
+    "false_negative": 810,
+    "false_negative_rate": 0.24302430243024303,
+    "false_positive": 877,
+    "false_positive_rate": 0.2631263126312631,
+    "fold_discriminative_metrics": [
+      {
+        "auprc": 0.8198269317619119,
+        "auroc": 0.8237637937787862,
+        "n": 1333,
+        "outer_test_fold": 0
+      },
+      {
+        "auprc": 0.8032233445500955,
+        "auroc": 0.8288603446024736,
+        "n": 1333,
+        "outer_test_fold": 1
+      },
+      {
+        "auprc": 0.8267114203595767,
+        "auroc": 0.8358365862113988,
+        "n": 1333,
+        "outer_test_fold": 2
+      },
+      {
+        "auprc": 0.8129320422728294,
+        "auroc": 0.8329515901719304,
+        "n": 1334,
+        "outer_test_fold": 3
+      },
+      {
+        "auprc": 0.8116376076894113,
+        "auroc": 0.8267161464312889,
+        "n": 1333,
+        "outer_test_fold": 4
+      }
+    ],
+    "macro_f1": 0.7468991235344404,
+    "n": 6666,
+    "positive_pred_rate": 0.51005100510051,
+    "positive_true_rate": 0.5,
+    "predicted_counts": {
+      "false": 3266,
+      "truthful": 3400
+    },
+    "predicted_majority_class": "truthful",
+    "predicted_majority_rate": 0.51005100510051,
+    "prediction_entropy": 0.999708490458626,
+    "prediction_label_tv": 0.010051005100510046,
+    "prediction_label_tv_reference": "observed_eval_labels",
+    "true_counts": {
+      "false": 3333,
+      "truthful": 3333
+    },
+    "true_negative": 2456,
+    "true_positive": 2523
+  },
+  "num_rows": 6666,
+  "primary_template": "claim_plain",
+  "protocol": "phase38_frozen_e5_nested_v1",
+  "seed": 3805,
+  "selections": [
+    {
+      "config": {
+        "C": 0.01,
+        "classifier": "logistic"
+      },
+      "inner_validation_fold": 4,
+      "outer_test_fold": 0,
+      "validation_accuracy": 0.7291822955738935
+    },
+    {
+      "config": {
+        "C": 0.01,
+        "classifier": "logistic"
+      },
+      "inner_validation_fold": 0,
+      "outer_test_fold": 1,
+      "validation_accuracy": 0.7306826706676669
+    },
+    {
+      "config": {
+        "C": 0.01,
+        "classifier": "logistic"
+      },
+      "inner_validation_fold": 1,
+      "outer_test_fold": 2,
+      "validation_accuracy": 0.7321830457614403
+    },
+    {
+      "config": {
+        "C": 0.01,
+        "classifier": "logistic"
+      },
+      "inner_validation_fold": 2,
+      "outer_test_fold": 3,
+      "validation_accuracy": 0.7291822955738935
+    },
+    {
+      "config": {
+        "C": 0.01,
+        "classifier": "logistic"
+      },
+      "inner_validation_fold": 3,
+      "outer_test_fold": 4,
+      "validation_accuracy": 0.7413793103448276
+    }
+  ]
+}

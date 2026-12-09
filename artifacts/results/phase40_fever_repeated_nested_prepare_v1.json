@@ -1,0 +1,187 @@
+{
+  "manifest_fold_protocol": "phase40_seeded_all_evidence_page_component_disjoint_v1",
+  "manifests": [
+    {
+      "assignment_seed": 40001,
+      "assignment_sha256": "8c9ef836cce35f7104a69cd63c6020ad2efa1fa4b3f635a8a246c0a1822a864d",
+      "cross_fold_component_overlap": 0,
+      "cross_fold_components": [],
+      "cross_fold_page_overlap": 0,
+      "cross_fold_pages": [],
+      "fold_label_counts": {
+        "0": {
+          "false": 666,
+          "truthful": 667
+        },
+        "1": {
+          "false": 668,
+          "truthful": 666
+        },
+        "2": {
+          "false": 666,
+          "truthful": 667
+        },
+        "3": {
+          "false": 668,
+          "truthful": 665
+        },
+        "4": {
+          "false": 665,
+          "truthful": 668
+        }
+      },
+      "manifest": "./data/manifests/phase40_repeated_nested_v1/fever_phase40_page_folds_seed_40001_v1.jsonl",
+      "manifest_sha256": "897d444e9cb1704ba277499adf9e807aa5b819ac12b3bc8b26cff49c9c086606"
+    },
+    {
+      "assignment_seed": 40002,
+      "assignment_sha256": "610c832c27488638c19ab7ddd1026b90a3f53451ea39da5214cddab5c79430c6",
+      "cross_fold_component_overlap": 0,
+      "cross_fold_components": [],
+      "cross_fold_page_overlap": 0,
+      "cross_fold_pages": [],
+      "fold_label_counts": {
+        "0": {
+          "false": 665,
+          "truthful": 667
+        },
+        "1": {
+          "false": 667,
+          "truthful": 666
+        },
+        "2": {
+          "false": 668,
+          "truthful": 667
+        },
+        "3": {
+          "false": 667,
+          "truthful": 666
+        },
+        "4": {
+          "false": 666,
+          "truthful": 667
+        }
+      },
+      "manifest": "./data/manifests/phase40_repeated_nested_v1/fever_phase40_page_folds_seed_40002_v1.jsonl",
+      "manifest_sha256": "054e28fead175e73640cff47b1cbddf55861049896f971141ea656bf721ffe70"
+    },
+    {
+      "assignment_seed": 40003,
+      "assignment_sha256": "5dce483aa1fcb6c49b23c44b37d95e7b1818dff9092eb7edd20a00cf45e23e36",
+      "cross_fold_component_overlap": 0,
+      "cross_fold_components": [],
+      "cross_fold_page_overlap": 0,
+      "cross_fold_pages": [],
+      "fold_label_counts": {
+        "0": {
+          "false": 666,
+          "truthful": 667
+        },
+        "1": {
+          "false": 666,
+          "truthful": 667
+        },
+        "2": {
+          "false": 665,
+          "truthful": 669
+        },
+        "3": {
+          "false": 668,
+          "truthful": 665
+        },
+        "4": {
+          "false": 668,
+          "truthful": 665
+        }
+      },
+      "manifest": "./data/manifests/phase40_repeated_nested_v1/fever_phase40_page_folds_seed_40003_v1.jsonl",
+      "manifest_sha256": "e47267d974b310122992f6ef9394c43152fb20b4f07a161b80dae9a08d810b3c"
+    },
+    {
+      "assignment_seed": 40004,
+      "assignment_sha256": "2dfd68d4626fcc14a4796119a47aecc4aa528987134e836c2388be475bf831a2",
+      "cross_fold_component_overlap": 0,
+      "cross_fold_components": [],
+      "cross_fold_page_overlap": 0,
+      "cross_fold_pages": [],
+      "fold_label_counts": {
+        "0": {
+          "false": 667,
+          "truthful": 666
+        },
+        "1": {
+          "false": 667,
+          "truthful": 666
+        },
+        "2": {
+          "false": 665,
+          "truthful": 668
+        },
+        "3": {
+          "false": 667,
+          "truthful": 666
+        },
+        "4": {
+          "false": 667,
+          "truthful": 667
+        }
+      },
+      "manifest": "./data/manifests/phase40_repeated_nested_v1/fever_phase40_page_folds_seed_40004_v1.jsonl",
+      "manifest_sha256": "a437a5aa8143b1fa88a0658219e96e14924944cb0d0dc81d2524f8a566c223db"
+    },
+    {
+      "assignment_seed": 40005,
+      "assignment_sha256": "12c1dea79f312bbd0ee67d93d0a838ddd75ccd6bc8526497b729d16d897dd10e",
+      "cross_fold_component_overlap": 0,
+      "cross_fold_components": [],
+      "cross_fold_page_overlap": 0,
+      "cross_fold_pages": [],
+      "fold_label_counts": {
+        "0": {
+          "false": 666,
+          "truthful": 667
+        },
+        "1": {
+          "false": 666,
+          "truthful": 667
+        },
+        "2": {
+          "false": 667,
+          "truthful": 666
+        },
+        "3": {
+          "false": 668,
+          "truthful": 666
+        },
+        "4": {
+          "false": 666,
+          "truthful": 667
+        }
+      },
+      "manifest": "./data/manifests/phase40_repeated_nested_v1/fever_phase40_page_folds_seed_40005_v1.jsonl",
+      "manifest_sha256": "b819f1db191a5ef56ff64255f8389cea8a0c5a50ef1431c038e345f5d46b7a47"
+    }
+  ],
+  "num_components": 518,
+  "num_folds": 5,
+  "num_rows": 19998,
+  "num_semantic_items": 6666,
+  "primary_template": "claim_plain",
+  "protocol": "phase40_seeded_repeated_nested_selection_manifests_v1",
+  "repeat_seeds": [
+    40001,
+    40002,
+    40003,
+    40004,
+    40005
+  ],
+  "source": "./data/manifests/phase38_fever_all_evidence_page_component_disjoint_v2.jsonl",
+  "source_protocol": "phase38_all_evidence_page_component_disjoint_v2",
+  "source_sha256": "c9fbe38736ab575f29e446eaa8dd968fa804d0fffb4d3e9a7e7fe50877c1073f",
+  "unique_assignment_count": 5,
+  "updated_fields_only": [
+    "semantic_fold",
+    "page_fold",
+    "fold_protocol"
+  ]
+}

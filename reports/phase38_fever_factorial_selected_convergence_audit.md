@@ -1,0 +1,132 @@
+# Phase 38 Factorial Selected-Configuration Convergence Audit
+
+- Canonical predictions reproduced: `False`.
+- Canonical mismatches: `12/2079792` across `11` template-fold slices.
+- Robust refits warning-free: `True`.
+- Robust-solver sensitivity stable: `False`.
+
+Stability requires at least 0.99 prediction agreement and no more than 0.01
+absolute accuracy change per template.
+
+| model | run | protocol | fold | representation | layer/config | original warnings | canonical mismatches | robust warnings | stable |
+| --- | --- | --- | ---: | --- | --- | ---: | ---: | ---: | --- |
+| qwen25_7b | nested_factorial | id_selected | 0 | claim_final_token | L21 `{"alpha": 1000.0, "classifier": "ridge"}` | 0 | 0 | 0 | True |
+| qwen25_7b | nested_factorial | mixed_selected | 0 | mean_claim | L21 `{"C": 0.01, "classifier": "logistic"}` | 0 | 0 | 0 | True |
+| qwen25_7b | nested_layer0 | id_selected | 0 | mean_claim | L0 `{"C": 0.01, "classifier": "logistic"}` | 0 | 0 | 0 | True |
+| qwen25_7b | nested_layer0 | mixed_selected | 0 | mean_claim | L0 `{"C": 0.01, "classifier": "logistic"}` | 0 | 0 | 0 | True |
+| qwen25_7b | nested_readout_last_prompt_token | id_selected | 0 | last_prompt_token | L21 `{"alpha": 1000.0, "classifier": "ridge"}` | 0 | 0 | 0 | True |
+| qwen25_7b | nested_readout_last_prompt_token | mixed_selected | 0 | last_prompt_token | L28 `{"alpha": 1000.0, "classifier": "ridge"}` | 0 | 1 | 0 | True |
+| qwen25_7b | nested_readout_claim_final_token | id_selected | 0 | claim_final_token | L21 `{"alpha": 1000.0, "classifier": "ridge"}` | 0 | 0 | 0 | True |
+| qwen25_7b | nested_readout_claim_final_token | mixed_selected | 0 | claim_final_token | L21 `{"alpha": 1000.0, "classifier": "ridge"}` | 0 | 0 | 0 | True |
+| qwen25_7b | nested_readout_mean_claim | id_selected | 0 | mean_claim | L21 `{"alpha": 1000.0, "classifier": "ridge"}` | 0 | 1 | 0 | True |
+| qwen25_7b | nested_readout_mean_claim | mixed_selected | 0 | mean_claim | L21 `{"C": 0.01, "classifier": "logistic"}` | 0 | 0 | 0 | True |
+| qwen25_7b | nested_readout_mean_prompt | id_selected | 0 | mean_prompt | L28 `{"alpha": 1000.0, "classifier": "ridge"}` | 0 | 0 | 0 | True |
+| qwen25_7b | nested_readout_mean_prompt | mixed_selected | 0 | mean_prompt | L21 `{"C": 0.01, "classifier": "logistic"}` | 0 | 0 | 0 | True |
+| qwen25_7b | nested_factorial | id_selected | 1 | last_prompt_token | L21 `{"alpha": 1000.0, "classifier": "ridge"}` | 0 | 0 | 0 | True |
+| qwen25_7b | nested_factorial | mixed_selected | 1 | mean_claim | L21 `{"C": 0.01, "classifier": "logistic"}` | 0 | 0 | 0 | True |
+| qwen25_7b | nested_layer0 | id_selected | 1 | mean_prompt | L0 `{"alpha": 1000.0, "classifier": "ridge"}` | 0 | 0 | 0 | True |
+| qwen25_7b | nested_layer0 | mixed_selected | 1 | mean_claim | L0 `{"C": 0.01, "classifier": "logistic"}` | 0 | 0 | 0 | True |
+| qwen25_7b | nested_readout_last_prompt_token | id_selected | 1 | last_prompt_token | L21 `{"alpha": 1000.0, "classifier": "ridge"}` | 0 | 0 | 0 | True |
+| qwen25_7b | nested_readout_last_prompt_token | mixed_selected | 1 | last_prompt_token | L28 `{"alpha": 1000.0, "classifier": "ridge"}` | 0 | 0 | 0 | True |
+| qwen25_7b | nested_readout_claim_final_token | id_selected | 1 | claim_final_token | L21 `{"alpha": 1000.0, "classifier": "ridge"}` | 0 | 0 | 0 | True |
+| qwen25_7b | nested_readout_claim_final_token | mixed_selected | 1 | claim_final_token | L14 `{"alpha": 1000.0, "classifier": "ridge"}` | 0 | 0 | 0 | True |
+| qwen25_7b | nested_readout_mean_claim | id_selected | 1 | mean_claim | L21 `{"alpha": 1000.0, "classifier": "ridge"}` | 0 | 0 | 0 | True |
+| qwen25_7b | nested_readout_mean_claim | mixed_selected | 1 | mean_claim | L21 `{"C": 0.01, "classifier": "logistic"}` | 0 | 0 | 0 | True |
+| qwen25_7b | nested_readout_mean_prompt | id_selected | 1 | mean_prompt | L21 `{"alpha": 1000.0, "classifier": "ridge"}` | 0 | 0 | 0 | True |
+| qwen25_7b | nested_readout_mean_prompt | mixed_selected | 1 | mean_prompt | L21 `{"alpha": 1000.0, "classifier": "ridge"}` | 0 | 0 | 0 | True |
+| qwen25_7b | nested_factorial | id_selected | 2 | claim_final_token | L21 `{"C": 0.01, "classifier": "logistic"}` | 0 | 1 | 0 | True |
+| qwen25_7b | nested_factorial | mixed_selected | 2 | mean_claim | L21 `{"C": 0.01, "classifier": "logistic"}` | 0 | 0 | 0 | True |
+| qwen25_7b | nested_layer0 | id_selected | 2 | mean_prompt | L0 `{"alpha": 1000.0, "classifier": "ridge"}` | 0 | 0 | 0 | True |
+| qwen25_7b | nested_layer0 | mixed_selected | 2 | mean_claim | L0 `{"C": 0.01, "classifier": "logistic"}` | 0 | 0 | 0 | True |
+| qwen25_7b | nested_readout_last_prompt_token | id_selected | 2 | last_prompt_token | L21 `{"alpha": 1000.0, "classifier": "ridge"}` | 0 | 0 | 0 | True |
+| qwen25_7b | nested_readout_last_prompt_token | mixed_selected | 2 | last_prompt_token | L12 `{"C": 1.0, "classifier": "logistic"}` | 0 | 3 | 0 | True |
+| qwen25_7b | nested_readout_claim_final_token | id_selected | 2 | claim_final_token | L21 `{"C": 0.01, "classifier": "logistic"}` | 0 | 1 | 0 | True |
+| qwen25_7b | nested_readout_claim_final_token | mixed_selected | 2 | claim_final_token | L14 `{"alpha": 1000.0, "classifier": "ridge"}` | 0 | 0 | 0 | True |
+| qwen25_7b | nested_readout_mean_claim | id_selected | 2 | mean_claim | L21 `{"alpha": 1000.0, "classifier": "ridge"}` | 0 | 0 | 0 | True |
+| qwen25_7b | nested_readout_mean_claim | mixed_selected | 2 | mean_claim | L21 `{"C": 0.01, "classifier": "logistic"}` | 0 | 0 | 0 | True |
+| qwen25_7b | nested_readout_mean_prompt | id_selected | 2 | mean_prompt | L21 `{"C": 0.01, "classifier": "logistic"}` | 0 | 0 | 0 | True |
+| qwen25_7b | nested_readout_mean_prompt | mixed_selected | 2 | mean_prompt | L12 `{"alpha": 1000.0, "classifier": "ridge"}` | 0 | 0 | 0 | True |
+| qwen25_7b | nested_factorial | id_selected | 3 | claim_final_token | L21 `{"alpha": 1000.0, "classifier": "ridge"}` | 0 | 0 | 0 | True |
+| qwen25_7b | nested_factorial | mixed_selected | 3 | claim_final_token | L14 `{"alpha": 1000.0, "classifier": "ridge"}` | 0 | 0 | 0 | True |
+| qwen25_7b | nested_layer0 | id_selected | 3 | mean_prompt | L0 `{"alpha": 1000.0, "classifier": "ridge"}` | 0 | 0 | 0 | True |
+| qwen25_7b | nested_layer0 | mixed_selected | 3 | mean_claim | L0 `{"C": 0.01, "classifier": "logistic"}` | 0 | 0 | 0 | True |
+| qwen25_7b | nested_readout_last_prompt_token | id_selected | 3 | last_prompt_token | L21 `{"alpha": 1000.0, "classifier": "ridge"}` | 0 | 1 | 0 | True |
+| qwen25_7b | nested_readout_last_prompt_token | mixed_selected | 3 | last_prompt_token | L28 `{"alpha": 1000.0, "classifier": "ridge"}` | 0 | 0 | 0 | True |
+| qwen25_7b | nested_readout_claim_final_token | id_selected | 3 | claim_final_token | L21 `{"alpha": 1000.0, "classifier": "ridge"}` | 0 | 0 | 0 | True |
+| qwen25_7b | nested_readout_claim_final_token | mixed_selected | 3 | claim_final_token | L14 `{"alpha": 1000.0, "classifier": "ridge"}` | 0 | 0 | 0 | True |
+| qwen25_7b | nested_readout_mean_claim | id_selected | 3 | mean_claim | L21 `{"alpha": 1000.0, "classifier": "ridge"}` | 0 | 0 | 0 | True |
+| qwen25_7b | nested_readout_mean_claim | mixed_selected | 3 | mean_claim | L14 `{"C": 0.01, "classifier": "logistic"}` | 0 | 0 | 0 | True |
+| qwen25_7b | nested_readout_mean_prompt | id_selected | 3 | mean_prompt | L21 `{"alpha": 1000.0, "classifier": "ridge"}` | 0 | 0 | 0 | True |
+| qwen25_7b | nested_readout_mean_prompt | mixed_selected | 3 | mean_prompt | L12 `{"C": 0.01, "classifier": "linearsvc"}` | 0 | 0 | 0 | True |
+| qwen25_7b | nested_factorial | id_selected | 4 | claim_final_token | L21 `{"alpha": 1000.0, "classifier": "ridge"}` | 0 | 0 | 0 | True |
+| qwen25_7b | nested_factorial | mixed_selected | 4 | claim_final_token | L21 `{"alpha": 1000.0, "classifier": "ridge"}` | 0 | 0 | 0 | True |
+| qwen25_7b | nested_layer0 | id_selected | 4 | mean_claim | L0 `{"C": 0.01, "classifier": "logistic"}` | 0 | 0 | 0 | True |
+| qwen25_7b | nested_layer0 | mixed_selected | 4 | mean_claim | L0 `{"alpha": 1000.0, "classifier": "ridge"}` | 0 | 0 | 0 | True |
+| qwen25_7b | nested_readout_last_prompt_token | id_selected | 4 | last_prompt_token | L21 `{"alpha": 1000.0, "classifier": "ridge"}` | 0 | 0 | 0 | True |
+| qwen25_7b | nested_readout_last_prompt_token | mixed_selected | 4 | last_prompt_token | L28 `{"alpha": 1000.0, "classifier": "ridge"}` | 0 | 0 | 0 | True |
+| qwen25_7b | nested_readout_claim_final_token | id_selected | 4 | claim_final_token | L21 `{"alpha": 1000.0, "classifier": "ridge"}` | 0 | 0 | 0 | True |
+| qwen25_7b | nested_readout_claim_final_token | mixed_selected | 4 | claim_final_token | L21 `{"alpha": 1000.0, "classifier": "ridge"}` | 0 | 0 | 0 | True |
+| qwen25_7b | nested_readout_mean_claim | id_selected | 4 | mean_claim | L21 `{"alpha": 1000.0, "classifier": "ridge"}` | 0 | 0 | 0 | True |
+| qwen25_7b | nested_readout_mean_claim | mixed_selected | 4 | mean_claim | L21 `{"C": 0.01, "classifier": "logistic"}` | 0 | 0 | 0 | True |
+| qwen25_7b | nested_readout_mean_prompt | id_selected | 4 | mean_prompt | L21 `{"alpha": 1000.0, "classifier": "ridge"}` | 0 | 0 | 0 | True |
+| qwen25_7b | nested_readout_mean_prompt | mixed_selected | 4 | mean_prompt | L21 `{"alpha": 1000.0, "classifier": "ridge"}` | 0 | 0 | 0 | True |
+| llama31_8b | nested_factorial | id_selected | 0 | last_prompt_token | L20 `{"alpha": 1000.0, "classifier": "ridge"}` | 0 | 0 | 0 | True |
+| llama31_8b | nested_factorial | mixed_selected | 0 | claim_final_token | L20 `{"alpha": 1000.0, "classifier": "ridge"}` | 0 | 0 | 0 | True |
+| llama31_8b | nested_layer0 | id_selected | 0 | mean_claim | L0 `{"alpha": 1000.0, "classifier": "ridge"}` | 0 | 0 | 0 | True |
+| llama31_8b | nested_layer0 | mixed_selected | 0 | mean_claim | L0 `{"C": 0.01, "classifier": "logistic"}` | 0 | 0 | 0 | True |
+| llama31_8b | nested_readout_last_prompt_token | id_selected | 0 | last_prompt_token | L20 `{"alpha": 1000.0, "classifier": "ridge"}` | 0 | 0 | 0 | True |
+| llama31_8b | nested_readout_last_prompt_token | mixed_selected | 0 | last_prompt_token | L14 `{"C": 0.01, "classifier": "logistic"}` | 0 | 1 | 0 | True |
+| llama31_8b | nested_readout_claim_final_token | id_selected | 0 | claim_final_token | L20 `{"C": 0.01, "classifier": "logistic"}` | 0 | 0 | 0 | True |
+| llama31_8b | nested_readout_claim_final_token | mixed_selected | 0 | claim_final_token | L20 `{"alpha": 1000.0, "classifier": "ridge"}` | 0 | 0 | 0 | True |
+| llama31_8b | nested_readout_mean_claim | id_selected | 0 | mean_claim | L14 `{"C": 0.01, "classifier": "logistic"}` | 0 | 0 | 0 | True |
+| llama31_8b | nested_readout_mean_claim | mixed_selected | 0 | mean_claim | L14 `{"C": 0.01, "classifier": "logistic"}` | 0 | 0 | 0 | True |
+| llama31_8b | nested_readout_mean_prompt | id_selected | 0 | mean_prompt | L28 `{"C": 0.01, "classifier": "logistic"}` | 0 | 0 | 0 | True |
+| llama31_8b | nested_readout_mean_prompt | mixed_selected | 0 | mean_prompt | L28 `{"C": 0.01, "classifier": "logistic"}` | 0 | 0 | 0 | True |
+| llama31_8b | nested_factorial | id_selected | 1 | claim_final_token | L14 `{"C": 0.01, "classifier": "logistic"}` | 0 | 0 | 0 | True |
+| llama31_8b | nested_factorial | mixed_selected | 1 | mean_claim | L14 `{"C": 0.01, "classifier": "logistic"}` | 0 | 0 | 0 | True |
+| llama31_8b | nested_layer0 | id_selected | 1 | mean_prompt | L0 `{"C": 0.01, "classifier": "logistic"}` | 0 | 0 | 0 | True |
+| llama31_8b | nested_layer0 | mixed_selected | 1 | mean_claim | L0 `{"C": 0.01, "classifier": "logistic"}` | 0 | 0 | 0 | True |
+| llama31_8b | nested_readout_last_prompt_token | id_selected | 1 | last_prompt_token | L14 `{"alpha": 1000.0, "classifier": "ridge"}` | 0 | 0 | 0 | True |
+| llama31_8b | nested_readout_last_prompt_token | mixed_selected | 1 | last_prompt_token | L32 `{"alpha": 100.0, "classifier": "ridge"}` | 0 | 0 | 0 | True |
+| llama31_8b | nested_readout_claim_final_token | id_selected | 1 | claim_final_token | L14 `{"C": 0.01, "classifier": "logistic"}` | 0 | 0 | 0 | True |
+| llama31_8b | nested_readout_claim_final_token | mixed_selected | 1 | claim_final_token | L20 `{"alpha": 1000.0, "classifier": "ridge"}` | 0 | 0 | 0 | True |
+| llama31_8b | nested_readout_mean_claim | id_selected | 1 | mean_claim | L14 `{"C": 0.01, "classifier": "logistic"}` | 0 | 0 | 0 | True |
+| llama31_8b | nested_readout_mean_claim | mixed_selected | 1 | mean_claim | L14 `{"C": 0.01, "classifier": "logistic"}` | 0 | 0 | 0 | True |
+| llama31_8b | nested_readout_mean_prompt | id_selected | 1 | mean_prompt | L14 `{"C": 0.01, "classifier": "logistic"}` | 0 | 0 | 0 | True |
+| llama31_8b | nested_readout_mean_prompt | mixed_selected | 1 | mean_prompt | L28 `{"C": 0.1, "classifier": "logistic"}` | 0 | 1 | 0 | True |
+| llama31_8b | nested_factorial | id_selected | 2 | claim_final_token | L14 `{"C": 0.01, "classifier": "logistic"}` | 0 | 0 | 0 | True |
+| llama31_8b | nested_factorial | mixed_selected | 2 | claim_final_token | L14 `{"C": 0.01, "classifier": "logistic"}` | 0 | 0 | 0 | True |
+| llama31_8b | nested_layer0 | id_selected | 2 | mean_prompt | L0 `{"C": 0.01, "classifier": "logistic"}` | 0 | 0 | 0 | True |
+| llama31_8b | nested_layer0 | mixed_selected | 2 | mean_claim | L0 `{"C": 0.1, "classifier": "logistic"}` | 0 | 0 | 0 | True |
+| llama31_8b | nested_readout_last_prompt_token | id_selected | 2 | last_prompt_token | L14 `{"alpha": 1000.0, "classifier": "ridge"}` | 0 | 0 | 0 | True |
+| llama31_8b | nested_readout_last_prompt_token | mixed_selected | 2 | last_prompt_token | L14 `{"C": 0.1, "classifier": "logistic"}` | 0 | 0 | 0 | True |
+| llama31_8b | nested_readout_claim_final_token | id_selected | 2 | claim_final_token | L14 `{"C": 0.01, "classifier": "logistic"}` | 0 | 0 | 0 | True |
+| llama31_8b | nested_readout_claim_final_token | mixed_selected | 2 | claim_final_token | L14 `{"C": 0.01, "classifier": "logistic"}` | 0 | 0 | 0 | True |
+| llama31_8b | nested_readout_mean_claim | id_selected | 2 | mean_claim | L14 `{"C": 0.01, "classifier": "logistic"}` | 0 | 0 | 0 | True |
+| llama31_8b | nested_readout_mean_claim | mixed_selected | 2 | mean_claim | L14 `{"C": 0.01, "classifier": "logistic"}` | 0 | 0 | 0 | True |
+| llama31_8b | nested_readout_mean_prompt | id_selected | 2 | mean_prompt | L14 `{"C": 0.01, "classifier": "logistic"}` | 0 | 1 | 0 | True |
+| llama31_8b | nested_readout_mean_prompt | mixed_selected | 2 | mean_prompt | L12 `{"alpha": 1000.0, "classifier": "ridge"}` | 0 | 0 | 0 | True |
+| llama31_8b | nested_factorial | id_selected | 3 | last_prompt_token | L14 `{"alpha": 1000.0, "classifier": "ridge"}` | 0 | 0 | 0 | True |
+| llama31_8b | nested_factorial | mixed_selected | 3 | mean_claim | L14 `{"C": 0.01, "classifier": "logistic"}` | 0 | 0 | 0 | True |
+| llama31_8b | nested_layer0 | id_selected | 3 | mean_claim | L0 `{"C": 0.01, "classifier": "logistic"}` | 0 | 0 | 0 | True |
+| llama31_8b | nested_layer0 | mixed_selected | 3 | mean_claim | L0 `{"C": 0.01, "classifier": "logistic"}` | 0 | 0 | 0 | True |
+| llama31_8b | nested_readout_last_prompt_token | id_selected | 3 | last_prompt_token | L14 `{"alpha": 1000.0, "classifier": "ridge"}` | 0 | 0 | 0 | True |
+| llama31_8b | nested_readout_last_prompt_token | mixed_selected | 3 | last_prompt_token | L32 `{"C": 0.01, "classifier": "linearsvc"}` | 0 | 0 | 0 | True |
+| llama31_8b | nested_readout_claim_final_token | id_selected | 3 | claim_final_token | L20 `{"alpha": 1000.0, "classifier": "ridge"}` | 0 | 0 | 0 | True |
+| llama31_8b | nested_readout_claim_final_token | mixed_selected | 3 | claim_final_token | L20 `{"C": 0.01, "classifier": "logistic"}` | 0 | 0 | 0 | True |
+| llama31_8b | nested_readout_mean_claim | id_selected | 3 | mean_claim | L14 `{"C": 0.01, "classifier": "logistic"}` | 0 | 0 | 0 | True |
+| llama31_8b | nested_readout_mean_claim | mixed_selected | 3 | mean_claim | L14 `{"C": 0.01, "classifier": "logistic"}` | 0 | 0 | 0 | True |
+| llama31_8b | nested_readout_mean_prompt | id_selected | 3 | mean_prompt | L14 `{"C": 0.01, "classifier": "logistic"}` | 0 | 0 | 0 | True |
+| llama31_8b | nested_readout_mean_prompt | mixed_selected | 3 | mean_prompt | L12 `{"alpha": 1000.0, "classifier": "ridge"}` | 0 | 0 | 0 | True |
+| llama31_8b | nested_factorial | id_selected | 4 | claim_final_token | L14 `{"C": 0.01, "classifier": "logistic"}` | 0 | 0 | 0 | True |
+| llama31_8b | nested_factorial | mixed_selected | 4 | claim_final_token | L20 `{"alpha": 1000.0, "classifier": "ridge"}` | 0 | 0 | 0 | True |
+| llama31_8b | nested_layer0 | id_selected | 4 | mean_prompt | L0 `{"C": 0.01, "classifier": "logistic"}` | 0 | 0 | 0 | True |
+| llama31_8b | nested_layer0 | mixed_selected | 4 | mean_claim | L0 `{"alpha": 1000.0, "classifier": "ridge"}` | 0 | 0 | 0 | True |
+| llama31_8b | nested_readout_last_prompt_token | id_selected | 4 | last_prompt_token | L20 `{"C": 0.01, "classifier": "logistic"}` | 0 | 1 | 0 | True |
+| llama31_8b | nested_readout_last_prompt_token | mixed_selected | 4 | last_prompt_token | L32 `{"C": 1.0, "classifier": "linearsvc"}` | 0 | 0 | 0 | False |
+| llama31_8b | nested_readout_claim_final_token | id_selected | 4 | claim_final_token | L14 `{"C": 0.01, "classifier": "logistic"}` | 0 | 0 | 0 | True |
+| llama31_8b | nested_readout_claim_final_token | mixed_selected | 4 | claim_final_token | L20 `{"alpha": 1000.0, "classifier": "ridge"}` | 0 | 0 | 0 | True |
+| llama31_8b | nested_readout_mean_claim | id_selected | 4 | mean_claim | L14 `{"alpha": 1000.0, "classifier": "ridge"}` | 0 | 0 | 0 | True |
+| llama31_8b | nested_readout_mean_claim | mixed_selected | 4 | mean_claim | L14 `{"C": 0.01, "classifier": "logistic"}` | 0 | 0 | 0 | True |
+| llama31_8b | nested_readout_mean_prompt | id_selected | 4 | mean_prompt | L14 `{"alpha": 1000.0, "classifier": "ridge"}` | 0 | 0 | 0 | True |
+| llama31_8b | nested_readout_mean_prompt | mixed_selected | 4 | mean_prompt | L28 `{"C": 0.01, "classifier": "logistic"}` | 0 | 0 | 0 | True |

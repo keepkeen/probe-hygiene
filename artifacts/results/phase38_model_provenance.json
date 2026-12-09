@@ -1,0 +1,150 @@
+{
+  "config": "configs/phase38_model_provenance.json",
+  "exact_weight_content_identity": true,
+  "models": [
+    {
+      "all_weight_shards_hashed": true,
+      "architectures": [
+        "Qwen2ForCausalLM"
+      ],
+      "chat_template_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+      "declared_torch_dtype": "bfloat16",
+      "hf_repo_id": "Qwen/Qwen2.5-7B-Instruct",
+      "local_path": "models/Qwen2.5-7B-Instruct",
+      "local_snapshot_revision": "not_recorded",
+      "metadata_files": [
+        {
+          "bytes": 663,
+          "name": "config.json",
+          "sha256": "7463bb0ea78315365e6c6b74de4e73bbcc8359dfb0c5a737584e077d42c0b03c"
+        },
+        {
+          "bytes": 7305,
+          "name": "tokenizer_config.json",
+          "sha256": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583"
+        },
+        {
+          "bytes": 7031645,
+          "name": "tokenizer.json",
+          "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+        },
+        {
+          "bytes": 27752,
+          "name": "model.safetensors.index.json",
+          "sha256": "624bf7c47cd12468fdc16e38a47cf4f19e0415b859a223ba3c027eed2f0e1028"
+        },
+        {
+          "bytes": 243,
+          "name": "generation_config.json",
+          "sha256": "3a8f9087e486054c8a4a08dae2e5a3ba62e23da212b5b8c08bc42cb983c3459f"
+        }
+      ],
+      "missing_optional_metadata_files": [
+        "special_tokens_map.json"
+      ],
+      "model_id": "qwen25_7b",
+      "model_type": "qwen2",
+      "quantization_config_present": false,
+      "tokenizer_class": "Qwen2Tokenizer",
+      "total_weight_bytes": 15231271888,
+      "transformers_version_in_config": "4.43.1",
+      "weight_shard_count": 4,
+      "weight_shards": [
+        {
+          "bytes": 3945441440,
+          "name": "model-00001-of-00004.safetensors",
+          "sha256": "a1333e6293854747c481288ea83b348226af178dd565c49b6f9495ba1966aba7"
+        },
+        {
+          "bytes": 3864726352,
+          "name": "model-00002-of-00004.safetensors",
+          "sha256": "f5d25a2772cb825164a2a2c0fb6d51a87e282abf21e4dd75bc5cfb3cd0ea6185"
+        },
+        {
+          "bytes": 3864726424,
+          "name": "model-00003-of-00004.safetensors",
+          "sha256": "8efdec4c1bc12317ae1a38dc42b595ce777738a64deea3fcb8a0a91381bcdfd5"
+        },
+        {
+          "bytes": 3556377672,
+          "name": "model-00004-of-00004.safetensors",
+          "sha256": "1a72d403cdf0c1ec3cb7f289f17b394a01e64394c2e9b3c0f94dbce3faf879bd"
+        }
+      ]
+    },
+    {
+      "all_weight_shards_hashed": true,
+      "architectures": [
+        "LlamaForCausalLM"
+      ],
+      "chat_template_sha256": "e10ca381b1ccc5cf9db52e371f3b6651576caee0a630b452e2816b2d404d4b65",
+      "declared_torch_dtype": "bfloat16",
+      "hf_repo_id": "meta-llama/Meta-Llama-3.1-8B-Instruct",
+      "local_path": "models/Meta-Llama-3.1-8B-Instruct",
+      "local_snapshot_revision": "not_recorded",
+      "metadata_files": [
+        {
+          "bytes": 855,
+          "name": "config.json",
+          "sha256": "29e4c210b0d6ac178b16b2a255a568bdb23b581e50ca1ef6a6d071dd85704e6e"
+        },
+        {
+          "bytes": 55351,
+          "name": "tokenizer_config.json",
+          "sha256": "177c7b61e616fecb84c17ce0591acb92c6c4d60e9ac5ababfb940ff23bbcd424"
+        },
+        {
+          "bytes": 9085657,
+          "name": "tokenizer.json",
+          "sha256": "79e3e522635f3171300913bb421464a87de6222182a0570b9b2ccba2a964b2b4"
+        },
+        {
+          "bytes": 23950,
+          "name": "model.safetensors.index.json",
+          "sha256": "146776fce3f6db1103aa6f249e65ee5544c5923ce6f971b092eee79aa6e5d37b"
+        },
+        {
+          "bytes": 184,
+          "name": "generation_config.json",
+          "sha256": "189fb0c0d7fd8a527db217c0a60a0e013f0394cd8800f9697a666a9e75e5f7fd"
+        },
+        {
+          "bytes": 296,
+          "name": "special_tokens_map.json",
+          "sha256": "6f38c73729248f6c127296386e3cdde96e254636cc58b4169d3fd32328d9a8ec"
+        }
+      ],
+      "missing_optional_metadata_files": [],
+      "model_id": "llama31_8b",
+      "model_type": "llama",
+      "quantization_config_present": false,
+      "tokenizer_class": "PreTrainedTokenizerFast",
+      "total_weight_bytes": 16060556376,
+      "transformers_version_in_config": "4.42.3",
+      "weight_shard_count": 4,
+      "weight_shards": [
+        {
+          "bytes": 4976698672,
+          "name": "model-00001-of-00004.safetensors",
+          "sha256": "2b1879f356aed350030bb40eb45ad362c89d9891096f79a3ab323d3ba5607668"
+        },
+        {
+          "bytes": 4999802720,
+          "name": "model-00002-of-00004.safetensors",
+          "sha256": "09d433f650646834a83c580877bd60c6d1f88f7755305c12576b5c7058f9af15"
+        },
+        {
+          "bytes": 4915916176,
+          "name": "model-00003-of-00004.safetensors",
+          "sha256": "fc1cdddd6bfa91128d6e94ee73d0ce62bfcdb7af29e978ddcab30c66ae9ea7fa"
+        },
+        {
+          "bytes": 1168138808,
+          "name": "model-00004-of-00004.safetensors",
+          "sha256": "92ecfe1a2414458b4821ac8c13cf8cb70aed66b5eea8dc5ad9eeb4ff309d6d7b"
+        }
+      ]
+    }
+  ],
+  "protocol": "local_hf_checkpoint_provenance_v1"
+}

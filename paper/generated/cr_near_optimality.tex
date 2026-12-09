@@ -1,0 +1,16 @@
+\begin{table}[!htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}cllrr@{}}
+\toprule
+Fold & Single-inner choice & Four-fold choice & Gap under four-fold & Gap under single \\
+\midrule
+1 & L14 Ridge-1000 & L14 Log.-0.01 & 0.02 & 0.07 \\
+2 & L14 Ridge-1000 & L28 Log.-0.01 & 0.15 & 0.38 \\
+3 & L32 Log.-0.01 & L14 Log.-0.01 & 2.57 & 0.53 \\
+\bottomrule
+\end{tabular}
+\caption{Cross-procedure development gaps (percentage points) for Llama one-shift selection on the canonical page-component folds. Each procedure's choice is scored by the other procedure's worst-environment development score; the gap is the distance to that score's optimum. ID-only choices coincide in all five folds, as do both selectors for Qwen. The two folds with gaps below 0.4 points under both scores make the procedures development-equivalent there at that tolerance; fold 3 is not (2.57 points under the four-fold score).}
+\label{tab:supp-cross-procedure-gaps}
+\end{table}

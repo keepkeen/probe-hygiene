@@ -1,0 +1,26 @@
+\begin{table}[!htbp]
+\centering
+\caption{Dominant selected configurations for Qwen2.5-7B. Full fold-level frequencies remain in the machine-readable result.}
+\label{tab:supp-factorial-selection-qwen25_7b}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}llL{0.39\textwidth}rr@{}}
+\toprule
+Run & Protocol & Most frequent configuration & Folds & Unique \\
+\midrule
+Joint readout selection & ID-only & Claim final, L21 ridge alpha=1000 & 3/5 & 3 \\
+Joint readout selection & three-shift & Mean claim, L21 logistic C=0.01 & 3/5 & 3 \\
+Layer 0 input baseline & ID-only & Mean prompt, L0 ridge alpha=1000 & 3/5 & 2 \\
+Layer 0 input baseline & three-shift & Mean claim, L0 logistic C=0.01 & 4/5 & 2 \\
+Final-claim token & ID-only & Claim final, L21 ridge alpha=1000 & 4/5 & 2 \\
+Final-claim token & three-shift & Claim final, L14 ridge alpha=1000 & 3/5 & 2 \\
+Last-prompt token & ID-only & Last prompt, L21 ridge alpha=1000 & 5/5 & 1 \\
+Last-prompt token & three-shift & Last prompt, L28 ridge alpha=1000 & 4/5 & 2 \\
+Mean-claim span & ID-only & Mean claim, L21 ridge alpha=1000 & 5/5 & 1 \\
+Mean-claim span & three-shift & Mean claim, L21 logistic C=0.01 & 4/5 & 2 \\
+Mean-prompt representation & ID-only & Mean prompt, L21 ridge alpha=1000 & 3/5 & 3 \\
+Mean-prompt representation & three-shift & Mean prompt, L21 ridge alpha=1000 & 2/5 & 4 \\
+\bottomrule
+\end{tabular}
+\end{table}
