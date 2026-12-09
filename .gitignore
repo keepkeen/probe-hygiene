@@ -20,4 +20,3 @@ paper/*.out
 paper/*.fls
 paper/*.fdb_latexmk
 paper/main.pdf
-paper/supplementary.pdf
