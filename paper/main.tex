@@ -57,17 +57,17 @@
 Linear probing is widely used to argue that a model's hidden states encode a target property, assuming that a favorable held-out score reflects the model rather than the surrounding evaluation pipeline. We show that this inference can be pipeline-conditional: the same activation cache and held-out examples can support opposing answers to a comparative question---whether choosing a probe with shifted prompts improves accuracy on an unseen prompt---while both pipelines retain strong predictive accuracy. We introduce \textbf{Probe Hygiene}, a three-stage audit based on paired prompt interventions, nested configuration selection, and strong text- and output-based baselines. Across controlled reasoning tasks, TruthfulQA, and claim-only FEVER, paired interventions reduce planted-shortcut accuracy from 0.76--0.97 to at most 0.009, exposing shortcuts that semantic grouping misses. On claim-only FEVER with Llama-3.1-8B, two defensible inner-validation rules give shift-aware selection a locked-test accuracy effect of $-1.74$ or $+1.56$ points on identical outer folds; the gain shrinks to $+0.17$ points once a 0.2-point validation margin is required, coincides with lower AUROC, and averages $-0.07$ and $+0.46$ points over five further fold assignments. Readout choice alone can also reverse the sign of a shift-selection effect. These results motivate a graded claim ladder in which evidence for recoverability does not automatically establish robustness, incremental construct evidence, or behavioral specificity.
 \end{abstract}
 
-% TODO(camera-ready): replace with the public repository / extended-version URLs.
+% TODO(camera-ready): add \link{Extended version}{https://arxiv.org/abs/<id>} once the arXiv ID is assigned.
 \begin{links}
-    \link{Code}{https://github.com/TO-BE-FILLED}
-    \link{Extended version}{https://arxiv.org/abs/TO-BE-FILLED}
+    \link{Code}{https://github.com/keepkeen/probe-hygiene}
 \end{links}
 
 \section{Introduction}
 
 The standard workflow for linear probing is elegant in its simplicity: extract hidden states from a frozen language model, fit a lightweight classifier, and---if held-out accuracy clears a threshold---conclude that the model internally represents the property of interest. This procedure anchors work on linguistic encoding \citep{belinkov2022probing}, truthfulness geometry and steering \citep{marks2023geometry,li2023iti}, deception and safety monitoring \citep{goldowskydill2025deception,mckenzie2025highstakes}, and factual-confidence estimation \citep{mahaut2024factual}. The elegance, however, conceals a consequential problem: the conclusion depends not only on what the hidden states contain, but on how the evaluation was assembled.
 
-\suppressfloats[t]
+
+This conclusion is harder to earn than it appears. A probe does not need to recover semantic content; it needs only to find any feature that correlates with the label under the training distribution.
 
 \begin{figure}[!t]
 \centering
@@ -75,8 +75,6 @@ The standard workflow for linear probing is elegant in its simplicity: extract h
 \caption{The question this paper audits: does selecting the probe with a shifted prompt improve accuracy on an unseen prompt? Identical hidden states and outer folds give opposite signs under two defensible inner-validation rules (Llama-3.1-8B, claim-only FEVER; 95\% intervals resample evidence-page components and are conditional on the fitted pipelines). Both pipelines remain strong predictors; the effect is small and specific to this model, dataset, assignment, and operating point.}
 \label{fig:problem_teaser}
 \end{figure}
-
-This conclusion is harder to earn than it appears. A probe does not need to recover semantic content; it needs only to find any feature that correlates with the label under the training distribution.
 
 Template identity, response format, text length, topic distribution, and negation structure can all sustain accurate but ultimately misleading classifiers \citep{gururangan2018annotation,geirhos2020shortcut}. Consider a single claim---``Snow is white''---rendered as a declarative statement, a fact-check query, and a verification question. If the probe's decision boundary tracks the wrapper rather than the content, the same hidden states support mutually contradictory scientific conclusions about what the model ``knows.''
 
