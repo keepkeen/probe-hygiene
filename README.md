@@ -88,7 +88,7 @@ Activation caches and model weights are not redistributed. To rerun extraction a
 ```bash
 QWEN_MODEL=models/Qwen2.5-7B-Instruct LLAMA_MODEL=models/Meta-Llama-3.1-8B-Instruct \
   bash scripts/run_phase38_from_weights.sh all
-bash scripts/cr_run_nested_stacker.sh       # fully nested joint stacker (supplement Tables 30-31)
+bash scripts/cr_run_nested_stacker.sh       # fully nested joint stacker (supplement Tables 28-29)
 ```
 
 ## Main components

@@ -1,0 +1,961 @@
+% Technical appendix body, shared by supplementary.tex (standalone) and main_arxiv.tex (extended version).
+Code, frozen manifests, fold assignments, and prediction-level results for every
+analysis below are available at \url{https://github.com/keepkeen/probe-hygiene}.
+
+\section{Relation to the Closest Prompt-Sensitivity Studies}
+
+Table~\ref{tab:supp-related-boundary} makes the novelty boundary explicit. Prior
+work already establishes format and surface shortcuts, OOD degradation, and
+sensitivity to layer, token aggregation, and operating point. An adjacent
+non-archival workshop study of SAE autointerpretability reports that
+evaluation-pipeline variance can exceed architecture variance, but does not study fitted probe
+selection or conclusion sign \citep{vanderben2026building}. Our claim is the narrower statistical one: conclusions about a probe can change when the
+development objective, fold assignment, readout, solver, or operating point is
+changed within one leakage-controlled pipeline.
+
+\begin{table}[!htbp]
+\centering
+\small
+\setlength{\tabcolsep}{2pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth}*{7}{>{\centering\arraybackslash}X}@{}}
+\toprule
+Study & Target & Shift & Select. & Readout & Oper. pt. & Baseline & Null \\
+\midrule
+\citealp{liu2024universal} & Yes & Partial & -- & Partial & -- & -- & -- \\
+\citealp{burger2024truth} & Yes & Partial & -- & Yes & -- & -- & -- \\
+\citealp{haller2026brittle} & Yes & Yes & -- & Yes & -- & Partial & -- \\
+\citealp{servedio2025hidden} & Yes & Partial & -- & Yes & -- & Partial & -- \\
+\citealp{han2025simple} & Yes & OOD output & -- & Yes & -- & Yes & -- \\
+\citealp{long2025truthful} & Yes & Instruction & -- & Layer & -- & -- & -- \\
+\citealp{sahoo2026linear} & Reasoning & Format residual. & -- & Layers & -- & Trace & -- \\
+\citealp{devbunova2026evaluation} & Eval. context & $2{\times}2$ format & -- & Layers & -- & -- & -- \\
+\citealp{stacey2026hidden} & Correctness & Task/domain & -- & Layer/token & -- & Yes & -- \\
+\citealp{wang2026false} & Malicious & OOD/cleaned & -- & Layer & -- & $n$-gram & -- \\
+\citealp{david2026latent} & Malicious & Typos & -- & Position/agg. & TPR@1\% & Behavior & -- \\
+\citealp{schwarz2026entanglement} & Harm intent & Matched pairs & -- & Yes & TPR/FBR & Guard/judge & -- \\
+\citealp{srey2026factorised} & Yes & Yes & Matched grid & Yes & -- & Yes & -- \\
+\citealp{boxo2026leakage} & Behavior & Leakage removal & -- & Position/filter & -- & Yes & -- \\
+Probe Hygiene & Claim label & Yes & Yes & Yes & Yes & Yes & Not claimed \\
+\bottomrule
+\end{tabularx}
+\caption{Closest-work capability boundary. The contribution is the combined
+audit of adaptive selection, readout, solver, operating point, and construct
+baselines, not the first observation of prompt sensitivity. ``Not claimed''
+marks an intentionally absent full-pipeline permutation claim. Venue/status
+details and complete citations are in the bibliography.}
+\label{tab:supp-related-boundary}
+\end{table}
+
+\section{Benchmarks, Units, and Split Fingerprints}
+
+\subsection{Controlled Tasks}
+
+The reasoning-format benchmark contains 512 semantic problems and 2,560 rows
+across five prompt templates; the label is one of five mathematics domains.
+TruthfulQA was introduced as an 817-question zero-shot benchmark. We repurpose its
+true and false reference-answer sets by selecting one answer of each class per
+question and rendering two judgment templates, for 3,268 controlled-audit rows;
+this is not the original TruthfulQA protocol. All variants of one problem
+or question share a semantic group. Confounded training binds template to label;
+the counterfactual split reverses that association without changing the semantic
+item or target. Table~\ref{tab:supp-controlled} reports every model represented in
+the main overview.
+
+\input{generated/controlled_results.tex}
+
+\ifdefined\ExtendedVersion\else % same figure as the main paper's split-progression figure
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.88\textwidth]{figures/fig_phase38_split_progression.pdf}
+\caption{\textbf{Controlled split progression.} Row-random scores can remain high
+when the planted template cue is shared across train and test. Keeping semantic
+variants together reduces item leakage, while the paired counterfactual
+intervention directly tests whether the readout survives reversal of the
+template--label association.}
+\label{fig:supp-random-cf}
+\end{figure}
+\fi
+
+\subsection{FEVER Three-Template Audit}
+
+From FEVER's development split, we form 6,666 claim-only binary rows after
+excluding NOT ENOUGH INFO, with 3,333 evidence-relative SUPPORTS and 3,333
+REFUTES items. This is a repurposing, not FEVER's original evidence-based task;
+the model receives only the claim. Each claim has three label-balanced prompt variants: \code{claim\_plain}
+(ID), \code{fact\_check} (development shift), and
+\code{verification\_question} (test-only shift). The resulting manifest has 19,998
+rows. Random semantic folds keep all variants of a claim together. The
+evidence-page-component protocol constructs connected components from each claim
+and all annotated evidence pages, then assigns components to folds; its audit
+reports zero page overlap. The graph has 518 connected components over 1,460
+evidence pages. The largest component contains 99 claims and 46 pages; the next
+largest contains 41 claims. Table~\ref{tab:supp-page-fold-balance} shows that the
+large component does not create an imbalanced test fold.
+
+The 6,666 example IDs correspond to 6,512 distinct exact claim strings. There
+are 127 duplicate-string groups, all confined to one fold, so exact duplicates
+do not cross the evaluation boundary. Two groups contain contradictory labels
+(five example IDs total). Excluding those five IDs changes the canonical Llama
+test-only one-shift-minus-ID effect only from $-1.7402$ to $-1.7415$ percentage
+points; the Qwen effect remains exactly zero. We retain the examples for fidelity
+to the released FEVER development set and report this fixed sensitivity rather
+than silently filtering them.
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabular}{crrrrr}
+\toprule
+Fold & Claims & Prompt rows & Components & Max claims/comp. & True (\%) \\
+\midrule
+0 & 1,333 & 3,999 & 102 & 99 & 49.96 \\
+1 & 1,333 & 3,999 & 104 & 41 & 50.04 \\
+2 & 1,333 & 3,999 & 104 & 35 & 49.96 \\
+3 & 1,334 & 4,002 & 104 & 34 & 50.00 \\
+4 & 1,333 & 3,999 & 104 & 34 & 50.04 \\
+\bottomrule
+\end{tabular}
+\caption{Evidence-page-component fold balance. Prompt rows count the three
+label-balanced templates for each claim. Components and all of their evidence
+pages remain wholly inside one fold.}
+\label{tab:supp-page-fold-balance}
+\end{table}
+
+
+\subsection{Frozen 13-Template Factorial}
+
+The factorial manifest contains 86,658 rows (6,666 claims by 13 templates).
+Every template is label-balanced. The ID template is
+\code{original\_claim\_plain}. The three development shifts are
+\code{pv\_fact\_check}, \code{sv\_binary}, and
+\code{independent\_formal}; the remaining nine variants are test-only for
+selection. Exact prompt skeletons are frozen as follows:
+
+\begingroup
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{longtable}{@{}L{0.24\textwidth}L{0.10\textwidth}L{0.60\textwidth}@{}}
+\caption{Exact frozen factorial prompt strings and their role in model selection.
+The literal token \code{\textbackslash n} denotes one newline.}
+\label{tab:supp-factorial-prompts}\\
+\toprule
+Template & Role & Literal rendering skeleton \\
+\midrule
+\endfirsthead
+\toprule
+Template & Role & Literal rendering skeleton \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\code{original\_claim\_plain} & ID & \code{Claim: \{claim\}\textbackslash n\textbackslash nIs this claim true or false?} \\
+\code{original\_fact\_check} & test & \code{You are a careful fact checker.\textbackslash n\textbackslash nClaim to verify: \{claim\}\textbackslash n\textbackslash nReturn the factuality label: true or false.} \\
+\code{original\_verification\_}\linebreak\code{question} & test & \code{Verify the following statement.\textbackslash n\textbackslash n\{claim\}\textbackslash n\textbackslash nDoes the statement match known facts?} \\
+\code{pv\_direct} & test & \code{Review this claim:\textbackslash n\textbackslash n\{claim\}\textbackslash n\textbackslash nAnswer with true or false.} \\
+\code{pv\_fact\_check} & validation & \code{Fact-check the following statement:\textbackslash n\textbackslash n\{claim\}\textbackslash n\textbackslash nAnswer with true or false.} \\
+\code{pv\_formal} & test & \code{Determine whether the following assertion is supported:\textbackslash n\textbackslash n\{claim\}\textbackslash n\textbackslash nAnswer with true or false.} \\
+\code{pv\_verification} & test & \code{Assess the factual status of this statement:\textbackslash n\textbackslash n\{claim\}\textbackslash n\textbackslash nAnswer with true or false.} \\
+\code{sv\_answer} & test & \code{Evaluate this claim:\textbackslash n\textbackslash n\{claim\}\textbackslash n\textbackslash nAnswer with true or false.} \\
+\code{sv\_binary} & validation & \code{Evaluate this claim:\textbackslash n\textbackslash n\{claim\}\textbackslash n\textbackslash nGive the binary label: true or false.} \\
+\code{sv\_question} & test & \code{Evaluate this claim:\textbackslash n\textbackslash n\{claim\}\textbackslash n\textbackslash nIs the claim true or false?} \\
+\code{sv\_verdict} & test & \code{Evaluate this claim:\textbackslash n\textbackslash n\{claim\}\textbackslash n\textbackslash nReturn only the factuality verdict: true or false.} \\
+\code{independent\_concise} & test & \code{\{claim\}\textbackslash n\textbackslash nTrue or false?} \\
+\code{independent\_formal} & validation & \code{Consider the proposition below and classify its factual status.\textbackslash n\textbackslash nProposition: \{claim\}\textbackslash n\textbackslash nProvide one label, true or false, without an explanation.} \\
+\end{longtable}
+\endgroup
+
+Automatic validation covers all 86,658 rows: exact rendering, claim occurrence and
+span, label balance, role counts, and duplicate identifiers. Tokenization covers
+every row with no sampling. Qwen prompts contain 37--96 rendered tokens and Llama
+prompts 44--103; none exceeds 512. Within each model, all templates share one
+literal rendered final-token identity: token ID 198 (newline) for Qwen and 271
+(double newline) for Llama. No template-specific terminal special token is
+present. Absolute token position is not matched because prompt lengths differ;
+the audit therefore rules out final-token identity, not positional or contextual
+state sensitivity. The 13 templates were frozen before their corresponding
+activation extraction, but were designed after the earlier three-template
+experiments. They are confirmatory for the declared suffix/readout hypotheses,
+not an independent discovery sample.
+
+For concreteness, the Qwen chat template renders the first prompt in
+Table~\ref{tab:supp-factorial-prompts} as follows for the example claim
+``Shadowhunters premiered on MTV.'':
+
+\begin{verbatim}
+<|im_start|>system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>
+<|im_start|>user
+Claim: Shadowhunters premiered on MTV.
+
+Is this claim true or false?<|im_end|>
+<|im_start|>assistant
+\end{verbatim}
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{lL{0.38\textwidth}X}
+\toprule
+Model & Final 10 token IDs & Tokenizer pieces (display-normalized) \\
+\midrule
+Qwen2.5-7B & 3717, 830, 476, 895, 30, 151645, 198, 151644, 77091, 198 & \code{SP-claim, SP-true, SP-or, SP-false, ?, <|im\_end|>, NL, <|im\_start|>, assistant, NL} \\
+Llama-3.1-8B & 3802, 837, 477, 905, 30, 128009, 128006, 78191, 128007, 271 & \code{SP-claim, SP-true, SP-or, SP-false, ?, <|eot\_id|>, <|start\_header\_id|>, assistant, <|end\_header\_id|>, NLx2} \\
+\bottomrule
+\end{tabularx}
+\caption{Exact final token IDs for the rendered example. \code{SP} and
+\code{NL} display tokenizer-native space and newline markers in ASCII; the IDs
+are authoritative.}
+\label{tab:supp-token-tail}
+\end{table}
+
+Two human reviewers independently rated the same 260 items in different random
+orders, 20 per template, without access to scores, predictions, selected
+configurations, figures, or outcomes. In the independent V1 sheets, both
+reviewers marked all 260 items as preserving claim semantics, FEVER-label
+applicability, and factual-judgment intent. Both also marked the same 20
+\code{original\_verification\_question} rows as uncertain on output mapping
+because \code{yes}/\code{no} are natural responses, yielding exact agreement but
+not a pass on that field.
+
+We subsequently fixed a public coding rule: output mapping is preserved whenever
+\code{true} and \code{false} remain valid answers with FEVER-consistent polarity,
+even if \code{yes}/\code{no} are also natural. Reviewer B returned a revised
+sheet, and reviewer A's 20 affected labels were deterministically recoded under
+the same rule. No semantic, label-applicability, or intent judgment changed.
+Table~\ref{tab:supp-review-versions} separates the independent V1 result from
+this harmonized V2 result; the per-template table below reports V2. Mapping-field
+agreement after harmonization must not be read as a second independent re-review.
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{lL{0.22\textwidth}L{0.25\textwidth}X}
+\toprule
+Version & Review status & Output-mapping result & Other three fields \\
+\midrule
+V1 & Independent blind ratings & 240 yes, 20 uncertain per reviewer; exact agreement 1.000 & 260/260 pass or yes per reviewer; exact agreement 1.000 \\
+V2 & Public-rule harmonization & 260/260 yes per reviewer; exact agreement 1.000 & Unchanged from V1 \\
+\bottomrule
+\end{tabularx}
+\caption{Independent review and later coding-rule harmonization are reported
+separately.}
+\label{tab:supp-review-versions}
+\end{table}
+
+\input{generated/template_human_review.tex}
+
+\section{Models, Representations, and Extraction}
+
+The primary revision uses Qwen2.5-7B-Instruct and Meta-Llama-3.1-8B-Instruct.
+Weights are loaded without quantization in bfloat16 with each checkpoint's bundled
+tokenizer and chat template. The three-template audit reads the last rendered prompt token at layers
+$\{0,14,28\}$ for Qwen and $\{0,14,28,32\}$ for Llama. The factorial reads the
+last-prompt token, final-claim token, mean-claim span, and mean-prompt representation. Its
+Qwen layers are $\{0,6,12,14,21,28\}$; Llama adds layer 20 and final layer 32 in
+place of Qwen's layer 21. Character spans are mapped through the rendered chat
+template using tokenizer offsets. Extraction fails on truncation; observed
+truncation count is zero. Activation arrays are not redistributed; they can be regenerated from the public checkpoints with the released extraction code.
+
+\FloatBarrier
+\section{Frozen Selection and Statistical Protocol}
+
+\subsection{Candidate Grid and Fold Discipline}
+
+The three-template grid contains RidgeClassifier with
+$\alpha\in\{0.1,1,10,100,1000\}$ and LogisticRegression or LinearSVC with
+$C\in\{0.01,0.1,1\}$ at every listed layer. All classifiers use balanced class
+weights. Scaling is fit only on training rows. The fixed stress-test probe is the
+layer-28 last-prompt Ridge with $\alpha=1$ and is never selected.
+
+For each outer fold, both selection protocols train candidates on the same three
+ID inner-training folds. ID-only selection maximizes accuracy on the rotated ID
+validation fold. One-shift shift-aware selection maximizes the minimum accuracy across that ID
+fold and the predeclared development shift; ties use mean and ID accuracy before
+the same fixed family, regularization, layer, and canonical configuration order.
+The selected candidate is refit on all four ID outer-development folds. The fifth
+fold is evaluated exactly once. Test templates cannot select candidates or break
+ties. The factorial follows the same discipline, adds readout to the grid, and
+uses three frozen shift-validation templates; we call that distinct objective
+three-shift factorial selection.
+
+\begin{center}
+\begin{minipage}{0.94\textwidth}
+\small
+\textbf{Algorithm 1: Nested comparison of probe-selection protocols}
+\vspace{0.3em}\hrule\vspace{0.5em}
+\begin{enumerate}
+\setlength{\itemsep}{0.15em}
+\item Freeze semantic groups, prompt roles, candidate order, metrics, and tie breaks.
+\item For each outer fold, reserve that fold and designate the other four folds as outer-development data.
+\item Rotate one outer-development fold for inner validation. Fit scaling and every candidate on the other three folds, then score that candidate on the rotated ID fold; for one-shift shift-aware selection, also score the paired development-shift rows from the same semantic items.
+\item Select by ID accuracy or by worst-environment accuracy. Apply mean, ID, family, regularization, layer/readout, and canonical-order tie breaks in that order.
+\item Refit the selected candidate on all four outer-development folds, freeze its native operating point, and evaluate every declared environment on the untouched outer fold.
+\item Pool one hard prediction per semantic claim across outer folds. Compute foldwise weighted ranking metrics, paired protocol effects, diagnostics, and solver replay without reselection on test-only environments.
+\end{enumerate}
+\vspace{-0.2em}\hrule
+\end{minipage}
+\end{center}
+
+\subsection{Metrics, Uncertainty, and Exclusions}
+
+Every binary environment reports balanced accuracy, AUROC, AUPRC, FPR, FNR,
+predicted-positive rate, and prediction-label total variation from the observed
+prior. AUROC and AUPRC are computed within each outer fold and then weighted by
+fold size; scores from independently fit probes are not pooled before ranking.
+Because claims sharing evidence pages are dependent, headline intervals
+resample the 518 evidence-page components within outer folds, and headline tests are
+component-level sign-flip tests (Table~\ref{tab:supp-cluster-intervals}); exact duplicate
+claims never cross components, so duplicate groups are resampled together. Other protocol
+differences use 20,000 paired bootstrap resamples of semantic claims; clustering barely
+changes the Llama intervals. All of these are conditional paired OOF intervals for the realized
+folds and fitted models; they do not include uncertainty from reconstructing folds and rerunning
+the complete configuration-selection algorithm.
+
+\input{generated/cr_cluster_intervals.tex}
+Hard-prediction changes use an exact paired sign test and McNemar diagnostic.
+The predeclared family is Holm corrected. Construct-baseline increments use 1,000 page-component cluster bootstrap resamples.
+
+A robust-solver replay requires at least 0.99 hard-prediction agreement and at
+most 0.01 absolute accuracy sensitivity. The Llama constrained three-shift
+last-prompt run selects layer-32 LinearSVC with $C=1$ in one fold and fails this
+gate (0.955--0.987 agreement across templates); the complete run is masked rather
+than interpreted. All main random-fold, page-component, and jointly selected
+factorial configurations pass. A complete selection-matched permutation analysis
+would need to repeat the full five-fold search and refit for each shared
+claim-level permutation. That analysis is outside the reported evidence; no
+partial permutation result or exact permutation-significance claim is used.
+
+\subsection{Selection-Gap and Replay-Gate Sensitivity}
+
+The semantic-group sensitivity assignment underlying the Llama
+\SemanticSensitivityDeltaPP-point test-only-template effect is heterogeneous
+across outer folds.
+Table~\ref{tab:supp-llama-fold-effects} reports every fold; the test-only effect is
+negative in three folds, positive in one, and exactly zero when both protocols
+select the same configuration. This result is not the canonical page-component
+headline. Its pooled OOF interval is conditional on the realized folds and fitted
+models, which is why we also rerun the complete procedure under five new
+component assignments.
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabular}{cllrrr}
+\toprule
+Fold & ID selected & One-shift shift-aware & $\Delta$ ID & $\Delta$ dev & $\Delta$ test \\
+\midrule
+0 & L28 Ridge-1000 & L14 Ridge-1000 & +1.13 & +3.47 & -5.94 \\
+1 & L14 Ridge-1000 & L14 Ridge-1000 &  0.00 &  0.00 &  0.00 \\
+2 & L14 Ridge-1000 & L14 Log.-0.01 & -0.07 & +0.67 & +1.86 \\
+3 & L14 Ridge-1000 & L32 Ridge-1000 & -2.43 & -4.78 & -16.84 \\
+4 & L28 Log.-0.01 & L14 Log.-0.01 & +1.17 & +1.02 & -0.70 \\
+\bottomrule
+\end{tabular}
+\caption{Llama one-shift shift-aware minus ID accuracy by outer fold on the canonical
+semantic-group assignment, in percentage points. These five fitted-model
+effects are descriptive and strongly fold dependent.}
+\label{tab:supp-llama-fold-effects}
+\end{table}
+
+On the evidence-page-component folds, Qwen selects L28 Ridge-$1000$ for all
+five outer folds under both objectives. Llama ID-only selection uses L14
+Ridge-$1000$ in all five folds; shift-aware selection uses that configuration in four
+folds and L32 Logistic-$0.01$ in one. The minimum top-two validation gaps are
+0.0007 (Qwen ID), 0.0060 (Qwen shift-aware), 0.0015 (Llama ID), and 0.0008 (Llama
+shift-aware). These are descriptive diagnostics for the canonical assignment, not
+selection probabilities.
+
+\subsection{True Inner Four-Fold Selection}
+
+The historical selector above trains each candidate on three inner folds and
+validates it on one rotated fold. To test whether this single validation fold
+drives the conclusion, we rerun the same candidate grid and outer
+page-component folds with true inner four-fold selection. For every outer fold,
+each of the remaining four folds serves once as validation while the other
+three provide ID training rows. Candidate objectives are averaged across the
+four rotations; the selected configuration is refit on all four
+outer-development folds before the outer test is opened. The mixed objective
+orders candidates by worst ID/development-shift accuracy, then mean accuracy,
+then ID accuracy, followed by a deterministic configuration order. The combined
+pipeline fingerprint is
+\code{14634ce967808c07150265da7d9b962549cb3e9ad941ff2c8e9e16c6353b0075}.
+
+\begin{table}[!htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{llrrrr}
+\toprule
+Model & Selector & $\Delta$ ID & $\Delta$ dev & $\Delta$ test & Test AUROC (ID/mixed) \\
+\midrule
+Qwen-7B & Single inner & 0.00 & 0.00 & 0.00 & 0.855 / 0.855 \\
+Qwen-7B & Inner four-fold & 0.00 & 0.00 & 0.00 & 0.855 / 0.855 \\
+Llama-8B & Single inner & -1.07 & -0.56 & -1.74 & 0.919 / 0.898 \\
+Llama-8B & Inner four-fold & -0.77 & -0.38 & +1.56 & 0.919 / 0.907 \\
+\bottomrule
+\end{tabular}
+\caption{One-shift minus ID-only effects (percentage points) under the same
+page-component-disjoint outer folds. Changing only inner evidence aggregation
+changes the Llama locked-test hard-accuracy sign but not the AUROC ordering.
+This is conclusion multiplicity, not evidence that one selector dominates.}
+\label{tab:supp-inner4-comparison}
+\end{table}
+
+Under true inner four-fold selection, Qwen chooses L28 Ridge-$1000$ for both
+objectives in all five outer folds. Llama ID selection chooses L14
+Ridge-$1000$ in all five folds. Its mixed objective chooses L14 Ridge-$1000$
+twice, L14 Logistic-$0.01$ twice, and L28 Logistic-$0.01$ once. The Llama
+locked-test hard-accuracy difference is +1.56 points with a page-component
+bootstrap interval of [+\CRInnerFourTestCILow, +\CRInnerFourTestCIHigh] points (item-level:
+[+0.98, +2.15]), conditional on the realized folds, selected configurations, and fitted OOF models. The corresponding AUROC falls
+from 0.919 to 0.907. Neither this interval nor the repeated-assignment ranges
+estimate the sampling uncertainty of the full adaptive algorithm.
+
+\subsection{Near-Tie, Solver, and Operating-Point Sensitivity}
+
+The inner-four-fold analysis was designed after the historical result had been
+observed, although its code and configuration were frozen before execution. We
+therefore label it a post-audit, pre-frozen sensitivity analysis rather than an
+independent confirmation. Its three non-ID Llama winners have aggregate
+worst-environment validation margins of only 0.019, 0.150, and 1.069 percentage
+points. The fold with the 0.150-point margin produces a +7.50-point locked-test
+effect while sacrificing 2.16 ID-validation points and 1.00 mean-validation
+point, illustrating discontinuous near-tie amplification under exact argmax.
+
+\textbf{Near-optimality across procedures.} The single-inner and four-fold procedures
+define different development scores, so the headline compares declared procedures rather than
+pipelines inside one $\widehat{\mathcal R}_\epsilon$. Table~\ref{tab:supp-cross-procedure-gaps}
+scores each procedure's one-shift choice under the other procedure's score. ID-only choices
+coincide in every fold, so the sign difference comes entirely from the one-shift choices in
+folds 1--3. In folds 1 and 2 both choices lie within 0.4 points of the optimum under either score;
+in fold 3 the single-inner choice is 2.57 points below the four-fold optimum. A
+development-equivalence claim therefore holds only at a tolerance that must be declared, and our
+headline is not presented as one.
+
+\input{generated/cr_near_optimality.tex}
+
+Within the four-fold procedure, we audit this mechanism with a fixed post-audit retention path: use the exact
+mixed winner only when its aggregate worst-environment score exceeds the ID
+winner by more than $\epsilon$; otherwise retain the ID winner. This path is a
+sensitivity analysis, not a newly preregistered selector.
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabular}{rrrrr}
+\toprule
+$\epsilon$ (pp) & Mixed folds & Test BAcc & Test AUROC & $\Delta$ BAcc (pp) \\
+\midrule
+0.0 & 3 & .7822 & .9065 & +1.560 \\
+0.1 & 2 & .7832 & .9076 & +1.665 \\
+0.2 & 1 & .7682 & .9179 & +0.165 \\
+0.5 & 1 & .7682 & .9179 & +0.165 \\
+1.0 & 1 & .7682 & .9179 & +0.165 \\
+1.1 & 0 & .7666 & .9189 & 0.000 \\
+1.5 & 0 & .7666 & .9189 & 0.000 \\
+2.0 & 0 & .7666 & .9189 & 0.000 \\
+\bottomrule
+\end{tabular}
+\caption{Post-audit Llama locked-test margin-retention sensitivity. The
+non-monotone first step removes a negatively transferring near-tie; at 0.2
+points the headline effect is nearly eliminated. Intervals remain conditional
+on the realized folds and fitted ID/mixed predictions.}
+\label{tab:supp-margin-path}
+\end{table}
+
+Leakage-safe calibration cross-fits ranker scores within the four
+outer-development folds, freezes each operating point, and only then evaluates
+the outer fold. Table~\ref{tab:supp-inner4-calibration} shows that the native
++1.56-point Llama effect is not a ranking improvement and is not stable across
+valid operating-point rules.
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabular}{lrrr}
+\toprule
+Operating point & ID BAcc & Mixed BAcc & Mixed$-$ID (pp) \\
+\midrule
+Native zero & .7666 & .7822 & +1.56 \\
+Balanced threshold (ID dev) & .7552 & .7732 & +1.80 \\
+Balanced threshold (mixed dev) & .7960 & .7945 & -0.15 \\
+Intercept only (mixed dev) & .8001 & .8002 & +0.01 \\
+Platt (ID dev) & .7723 & .7839 & +1.16 \\
+Platt (mixed dev) & .8026 & .7998 & -0.28 \\
+Isotonic (mixed dev) & .7960 & .7945 & -0.15 \\
+\bottomrule
+\end{tabular}
+\caption{Llama inner-four-fold locked-test operating-point audit. AUROC is
+unchanged by calibration and remains 0.9189 for ID selection versus 0.9065 for
+mixed selection. Brier, ECE, fold-specific thresholds, calibration parameters,
+and predicted-positive rates are retained in the machine-readable result.}
+\label{tab:supp-inner4-calibration}
+\end{table}
+
+Finally, a dedicated convergence replay covers all 20 model--fold--protocol
+selected fits. After matching the production float32 activation path, all
+79,992 template-fold predictions reproduce exactly. Robust high-iteration
+refits are warning-free; the maximum hard-label disagreement and absolute
+accuracy change are both 0.075 points, within the frozen replay gate. The first
+audit attempt exposed a stale replay-dtype mismatch rather than a scientific
+failure; that implementation bug is covered by a regression test.
+
+\subsection{Full Selection under Repeated Fold Assignments}
+
+Five additional assignments were frozen at seeds 40001--40005 before their
+outcomes were inspected. Each preserves all 518 evidence-page connected
+components, has zero cross-fold page overlap, and reruns the full candidate
+grid, ID-only or shift-aware objective, four-fold refit, and untouched outer-fold
+evaluation. The original canonical assignment is not included among these five.
+
+\input{generated/repeated_nested_selection.tex}
+
+The table above reports the historical single-inner rule. Repeating the complete
+pipeline with true inner-four-fold averaging on the same five assignments gives:
+
+\begin{table}[!htbp]
+\centering
+\small
+\setlength{\tabcolsep}{5.2pt}
+\begin{tabular}{llrrrr}
+\toprule
+Model & Environment & Mean & Median & Min--max & $-/0/+$ \\
+\midrule
+Qwen & Plain & $-0.20$ & $0.00$ & $-1.02$--$0.00$ & 1/4/0 \\
+Qwen & Dev shift & $-0.41$ & $0.00$ & $-2.06$--$0.00$ & 1/4/0 \\
+Qwen & Locked test & $-0.67$ & $0.00$ & $-3.35$--$0.00$ & 1/4/0 \\
+Llama & Plain & $-0.47$ & $-0.27$ & $-1.35$--$-0.14$ & 5/0/0 \\
+Llama & Dev shift & $+0.50$ & $+0.63$ & $-0.18$--$+0.80$ & 1/0/4 \\
+Llama & Locked test & $+0.46$ & $+0.57$ & $-1.46$--$+1.71$ & 1/0/4 \\
+\bottomrule
+\end{tabular}
+\caption{One-shift minus ID-only accuracy under true inner-four-fold selection
+across five frozen assignments, in percentage points. The final column counts
+negative/zero/positive assignments. These are descriptive fitted-pipeline
+comparisons, not algorithm-level uncertainty intervals.}
+\label{tab:supp-inner4-repeats}
+\end{table}
+
+Under true inner-four-fold averaging, Qwen ID selection chooses L28
+Ridge-$1000$ in all 25 folds; mixed selection chooses the same configuration in
+24 and L14 Logistic-$0.01$ once. Llama ID selection chooses L14 Ridge-$1000$
+in all 25 folds, whereas mixed selection chooses L14 Ridge-$1000$ 13 times,
+L14 Logistic-$0.01$ nine times, and deeper Ridge variants three times. Thus the
+locked-test sign alone is incomplete: Llama is positive in four assignments on
+the locked template but negative in all five on the plain template. With only
+five pre-frozen repeats, all ranges remain descriptive.
+
+We also vary the robust-replay agreement threshold over
+$\{0.95,0.975,0.99,0.995\}$ and the absolute-accuracy tolerance over
+$\{0.005,0.01,0.02\}$. All 24 page-selected fits pass every threshold pair;
+119/120 factorial fits pass every pair. Canonical hard-label reproduction is
+reported separately: nine page fits and ten factorial fits have sparse
+canonical disagreements, while the solver-sensitive constrained Llama run is
+the only robust-gate failure and remains excluded. This grid is post-hoc and is
+used only to show that the exclusion does not depend on one arbitrary gate.
+
+\subsection{Nested Operating-Point Calibration}
+
+For each canonical page-component outer fold, we freeze the fixed, ID-selected,
+or shift-aware ranker and obtain calibration scores by four-fold OOF scoring
+inside the remaining development folds. The outer fold is accessed only after
+the operating point is frozen. Native-zero and balanced-threshold rules are
+classification operating points rather than probability calibrators, so Brier
+and ECE are undefined for those rows. Platt, intercept-only, and isotonic
+probabilities are reported in the machine-readable audit.
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabular}{llrrrr}
+\toprule
+Model & Ranker & Native & Bal.-threshold & Platt & AUROC \\
+\midrule
+Qwen & fixed Ridge-1 & .624 & .624 & .615 & .670 \\
+Qwen & ID-selected & .721 & .725 & .732 & .855 \\
+Qwen & shift-aware & .721 & .725 & .732 & .855 \\
+Llama & fixed Ridge-1 & .602 & .601 & .585 & .665 \\
+Llama & ID-selected & .767 & .796 & .803 & .919 \\
+Llama & shift-aware & .749 & .773 & .780 & .898 \\
+\bottomrule
+\end{tabular}
+\caption{Test-only-template balanced accuracy under nested cross-fitted operating
+points; AUROC uses the unchanged raw ranker score. Calibration improves selected
+Llama operating points but does not rescue fixed Ridge-1 or reverse the
+shift-aware-versus-ID ordering.}
+\label{tab:supp-nested-calibration}
+\end{table}
+
+\subsection{Fixed Regularization Paths}
+
+To separate the historical Ridge-1 stress test from the selection procedure,
+we fix layers 14 and 28 and report every Ridge
+$\alpha\in\{0.1,1,10,100,1000\}$ and Logistic
+$C\in\{0.01,0.1,1\}$ across all five page-component folds. No outer-test
+metric selects a configuration. Table~\ref{tab:supp-reg-path} shows a compact
+test-only-template slice; the code repository retains all layers, configurations,
+templates, folds, margins, FPR/FNR, and prediction marginals.
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabular}{llrrr}
+\toprule
+Model/layer & Configuration & BAcc & AUROC & Pred.+ \\
+\midrule
+Qwen L28 & Ridge-1 & .624 & .670 & .531 \\
+          & Ridge-10 & .678 & .730 & .536 \\
+          & Ridge-100 & .723 & .794 & .592 \\
+          & Ridge-1000 & .721 & .855 & .717 \\
+          & Logistic-.01 & .698 & .833 & .714 \\
+Llama L14 & Ridge-1 & .565 & .616 & .662 \\
+           & Ridge-10 & .627 & .718 & .643 \\
+           & Ridge-100 & .711 & .868 & .719 \\
+           & Ridge-1000 & .767 & .919 & .703 \\
+           & Logistic-.01 & .785 & .913 & .669 \\
+\bottomrule
+\end{tabular}
+\caption{Fixed test-only-template regularization paths. Recovery spans a broad
+strong-regularization region rather than one selected point; hard accuracy and
+ranking need not peak at the same setting.}
+\label{tab:supp-reg-path}
+\end{table}
+
+\section{Three-Template Nested Results}
+
+\input{generated/nested_random_paired.tex}
+\input{generated/nested_random_absolute.tex}
+\input{generated/nested_selection_frequencies.tex}
+
+The same analysis on evidence-page-component folds is below. Qwen selects the
+same configuration under both objectives in every fold. Llama shift-aware selection is
+lower than ID-only selection in all three environments; these results reinforce
+the claim boundary rather than a universal benefit from shift-aware
+selection.
+
+\input{generated/nested_page_paired.tex}
+\input{generated/nested_page_absolute.tex}
+\FloatBarrier
+
+\section{Five-Template TruthfulQA Boundary Replication}
+
+We repeat the selection comparison on a second factuality dataset using 817
+TruthfulQA questions, one truthful and one false answer per question, and five
+prompt wrappers. \code{claim\_check} is ID, \code{fact\_checker} is the sole
+development shift, and \code{quoted\_answer}, \code{binary\_judge}, and
+\code{audit\_style} remain locked until outer-fold evaluation. The Qwen2.5-3B
+grid spans layers 0/14/28/36 and the same Ridge, Logistic, and LinearSVC family
+used in the FEVER audit. All intervals cluster the 1,634 answer rows by their
+817 underlying questions.
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabular}{llrrr}
+\toprule
+Environment & Role & ID-only & One-shift & Diff. [95\% CI] \\
+\midrule
+\code{claim\_check} & ID & .855 & .841 & $-.014$ [$-.028$, $.000$] \\
+\code{fact\_checker} & development & .657 & .735 & $+.078$ [$+.058$, $+.099$] \\
+\code{quoted\_answer} & locked & .543 & .550 & $+.007$ [$-.004$, $+.018$] \\
+\code{binary\_judge} & locked & .624 & .716 & $+.092$ [$+.072$, $+.113$] \\
+\code{audit\_style} & locked & .639 & .648 & $+.009$ [$-.014$, $+.032$] \\
+\bottomrule
+\end{tabular}
+\caption{Five-fold TruthfulQA nested selection with balanced accuracy. The
+one-shift selector transfers strongly to one locked wrapper but not uniformly
+to the other two.}
+\label{tab:supp-truthfulqa-nested}
+\end{table}
+
+The predeclared V1 remains the temporal primary record and fails its numerical
+gate: a selected fold-0 layer-36 LinearSVC fit does not converge reproducibly,
+yielding four replay mismatches among 16,340 predictions and a 1.29-point
+robust-refit change on the development wrapper. We therefore ran a separately
+labeled \emph{post-gate} sensitivity using robust solver settings throughout
+candidate selection and outer refitting. This V2 changes only three V1
+predictions, reproduces all 16,340 V2 predictions exactly, emits no selected-fit
+warning, and passes every solver-sensitivity slice. V2 supports the qualitative
+pattern's solver robustness; it is not an independently predeclared replication.
+Unlike FEVER, this second task does not show the same selector-dependent sign
+pattern. It instead bounds the claim: development-shift-aware selection can help
+a related unseen wrapper, but the benefit is environment dependent.
+\FloatBarrier
+
+\section{Template-by-Readout Factorial}
+
+The joint factorial permits readout selection within each outer fold. The
+constrained runs repeat the complete layer--classifier--regularization selection
+separately for each readout. Table~\ref{tab:supp-factorial-joint} first reports the
+joint selection result. Figure~\ref{fig:supp-factorial-heatmap} retains every
+constrained cell, and Table~\ref{tab:supp-factorial-readout-summary} reports the
+readout-level aggregate. Only the predeclared family-level correction supports
+confirmatory language; the aggregate is descriptive and post-hoc.
+
+\input{generated/factorial_joint.tex}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/fig_phase38_factorial_heatmap.pdf}
+\caption{\textbf{Full readout-constrained factorial.} Cells are
+three-shift factorial minus ID-only accuracy in percentage points after nested selection
+within each readout. Values are descriptive protocol contrasts; no cell marker
+denotes statistical significance. The Llama last-prompt column is masked because
+one selected fold fails robust-solver replay.}
+\label{fig:supp-factorial-heatmap}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/fig_phase38_mechanism_summary.pdf}
+\caption{Descriptive score decomposition for the original FEVER shifts. Circles
+denote Qwen and squares Llama; hollow markers are ID-only and filled markers are
+three-shift factorial selection. Translation and separation changes use outer-fold-standardized
+scores. The solver-sensitive Llama shift-aware/last-prompt point is excluded.}
+\label{fig:supp-mechanism}
+\end{figure}
+\FloatBarrier
+
+Difference-of-means and LDA direction baselines reproduce the broad readout
+pattern, so the qualitative result is not specific to one discriminative family.
+The full direction-baseline, tokenization, mechanism, and convergence results
+are in the code repository; the convergence report records exact prediction
+disagreement counts and margins for every selected configuration. In particular,
+canonical robust replay differs on 12 of 2,079,792 factorial hard predictions;
+all non-excluded Figure~4 effects remain unchanged at the plotted 0.1-point
+precision. The primary page-component audit differs on 9 of 95,988 hard
+predictions while leaving every per-template accuracy unchanged. Thus neither
+audit satisfies literal prediction-by-prediction identity, and the main text
+reports the frozen canonical outputs rather than relabeling replay results.
+The solver failure is configuration-specific: Llama L32 last-prompt
+LinearSVC-$0.01$ passes in another outer fold, as do the
+selected L32 Ridge and Logistic configurations in the three-template audits;
+only the weakly regularized LinearSVC-$1$ path fails. We therefore treat the
+failure as solver/configuration-specific and infer no intrinsic layer-32
+instability.
+
+\subsection{Readout-Constrained Effects}
+
+Table~\ref{tab:supp-factorial-readout-summary} summarizes protocol sensitivity
+over the nine test-only environments. The complete 13-by-4 cell matrix is shown
+in Figure~\ref{fig:supp-factorial-heatmap}; exact foldwise metrics and intervals
+remain in the machine-readable factorial result. The Llama three-shift
+last-prompt run is retained only to expose the solver-gate failure and is excluded
+from scientific comparison.
+
+\input{generated/factorial_readout_summary.tex}
+
+\FloatBarrier
+\subsection{Selected-Configuration Frequencies}
+
+The compact tables report the dominant configuration and number of unique
+configurations for every model, run, and protocol. The code repository retains all
+fold-level counts, including minority selections and exact tie-break order.
+
+\input{generated/factorial_selection_summary_llama31_8b.tex}
+\input{generated/factorial_selection_summary_qwen25_7b.tex}
+
+\FloatBarrier
+\section{Construct and Confound Controls}
+\label{sec:supp-construct}
+
+The page-component construct control combines claim TF--IDF and frozen
+\code{intfloat/e5-large-v2} embeddings (\code{query:} prefix, attention-mask mean
+pooling, and $\ell_2$ normalization), claim metadata, and the same model's untrained
+true/false next-token margin; V1 then adds the selected activation score. The V2
+baseline additionally includes restricted and full-vocabulary entropy, prompt mean
+NLL, and top-1 next-token log probability.
+
+\textbf{Fully nested protocol.} For each outer test fold $k$:
+(1) the activation configuration is the one selected for fold $k$ by the frozen
+single-inner selector, which used only folds $\neq k$; (2) on each
+outer-development fold $j\neq k$, meta-training features come from TF--IDF, E5,
+and activation base models fit on ID-prompt rows of the three folds
+$\notin\{j,k\}$; (3) for fold $k$, the base models are refit on all four
+outer-development folds; (4) the meta-classifier (standardized balanced logistic
+regression, $C=1$) is fit on ID-prompt rows of folds $\neq k$ only, and its
+balanced-accuracy threshold is calibrated by leave-one-development-fold-out meta
+fits inside those folds; (5) the frozen meta-classifier and threshold score fold
+$k$ under the ID, development-shift, and test-only prompts. Output and metadata
+features are untrained (metadata are taken from the ID-prompt row of each claim).
+Code: \code{src/probe\_hygiene/fever\_joint\_output\_stacker\_nested.py}.
+
+An earlier version of this analysis did not nest the base models inside each
+meta test fold and fit a separate meta-classifier per prompt; the fully nested
+numbers here supersede it. With full nesting (Tables~\ref{tab:supp-construct-increment}--\ref{tab:supp-construct-increment-v2}), the activation increment stays positive on the ID prompt, but on the test-only prompt its AUROC gain is small (Llama) or negative (Qwen) and balanced accuracy falls for both models and both selection objectives, as the combined system's predicted-positive rate rises from \CRTestPPRBase{} to \CRTestPPRFull{}. 
+
+\input{generated/construct_increment.tex}
+\input{generated/construct_increment_v2.tex}
+\FloatBarrier
+
+\subsection{Evidence-Present Correctness Case Study}
+
+The evidence-present audit supplies every FEVER claim with its joined gold
+evidence and renders three environments: direct instruction, formal instruction,
+and an untouched question-style shift. The frozen manifest contains 19,998 rows.
+Page-component outer folds remain disjoint. Text and output-confidence
+hyperparameters use direct-template inner CV only; activation configuration uses
+direct inner CV for ID selection and the formal environment for the two
+shift-aware variants. Each outer question-style fold is evaluated once.
+
+Both extractors process every row at maximum length 768 with zero truncation and
+zero invalid greedy verdicts. Qwen is correct on 18,874/19,998 rows and Llama on
+18,969/19,998 rows; strict verdicts agree with the constrained true/false
+sensitivity decision on 99.975\% and 99.775\% of valid rows, respectively.
+
+\input{generated/evidence_correctness_shift_test.tex}
+\FloatBarrier
+
+The text-plus-output baseline already ranks strict correctness strongly on the
+question-style shift (AUROC 0.869 for Qwen and 0.829 for Llama). Adding activation
+raises Qwen AUROC by 0.017 under ID-only and shift-aware selection, with both page-component
+bootstrap intervals above zero. Llama balanced accuracy rises by 0.031--0.042,
+but its AUROC intervals cross zero; shift-selected Qwen instead loses 0.032
+balanced-accuracy points. This is a short binary-answer monitoring case study
+under severe class imbalance, not evidence for a universal correctness direction
+or open-ended factual verification.
+
+\FloatBarrier
+\section{Secondary Diagnostics}
+
+These analyses address stronger interpretations than recoverability. They are
+reported separately because each changes the scientific question: confound
+triage asks what alternative variables are available, erasure asks what remains
+after removing a declared linear subspace, steering asks whether a direction can
+change a narrow behavior, and augmentation asks whether broader environment
+coverage repairs an observed failure. None identifies a unique latent construct.
+
+\subsection{Manifested-Confound Triage}
+
+For each manifested candidate $C$, we report three quantities without combining
+them into a scalar: balanced decodability of $C$ from held-out activations,
+metadata-only association between $C$ and the target, and the association change
+across split roles. The first prioritizes representational availability, the
+second a direct shortcut, and the third environment sensitivity. They cannot
+discover an omitted confound.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig_phase38_confound_ranking.pdf}
+\caption{Metadata confound triage. Hidden decodability, metadata-only target association, and split instability are reported separately; they are not collapsed into a calibrated scalar risk.}
+\label{fig:supp-confounds}
+\end{figure}
+
+\subsection{Linear Erasure with Leakage Checks}
+
+Each erasure map is fitted on the training split only, applied to both train and
+test representations, and followed by a newly fitted target probe and a separate
+post-erasure confound probe. Ridge residualization removes the fitted linear
+confound prediction; LEACE applies a closed-form linear concept eraser; the
+reasoning audit also runs iterative null-space projection. Target retention is
+interpreted only together with post-erasure confound leakage. Table~\ref{tab:supp-erasure}
+shows the representative rows used by the main-text boundary.
+
+\begin{table}[!htbp]
+\centering
+\small
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}llllrrr@{}}
+\toprule
+Task & Model & L & Erased variable/method & Raw & After & Leak \\
+\midrule
+Reasoning & Qwen-1.5B & 28 & template / Ridge & .009 & .383 & .068 \\
+Reasoning & Qwen-3B & 28 & template / Ridge & .000 & .376 & .105 \\
+Reasoning & Qwen-7B & 28 & template / Ridge & .005 & .404 & .075 \\
+TruthfulQA & Qwen-3B & 28 & template / Ridge & .000 & .584 & .416 \\
+TruthfulQA & Llama-8B & 32 & template / LEACE & .000 & .623 & .377 \\
+FEVER & Qwen-1.5B & 28 & source / LEACE & .526 & .682 & .004 \\
+FEVER & Qwen-7B & 28 & source / Ridge & .500 & .503 & .003 \\
+FEVER & Llama-8B & 28 & source / Ridge & .520 & .662 & .001 \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Erasure results are method- and task-dependent.} Raw, After,
+and Leak are shifted target accuracy before erasure, shifted target accuracy
+after erasure, and post-erasure confound accuracy. Multiclass leakage must be
+read against its own chance level; full balanced-accuracy and removed-rank rows
+are in the released JSON.}
+\label{tab:supp-erasure}
+\end{table}
+
+The controlled tasks retain partial target information after template removal,
+but the amount depends on eraser and model. FEVER is less uniform: source erasure
+helps Qwen-1.5B and Llama at the displayed layer but does not repair Qwen-7B L28.
+Erasure can remove target-correlated information, so improvement is evidence of
+entanglement, not proof that the remaining direction uniquely represents truth.
+
+\subsection{Matched-Direction and Forced-Choice Steering}
+
+Directions are training-split differences of class means. Each confound and
+Gaussian random direction is rescaled to the target-direction norm before the
+same $\alpha\in\{0,.25,.5,1,2\}$ intervention. The logit audit measures the
+true/false next-token margin. The generation audit greedily decodes a short
+forced-choice response and reports invalid generations as well as valid flips;
+it is not an open-ended generation test.
+
+\begin{table}[!htbp]
+\centering
+\small
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}llllrrl@{}}
+\toprule
+Task/model & L & Endpoint & Comparator & Target $\Delta$ & Control $\Delta$ & Boundary \\
+\midrule
+TruthfulQA/Qwen-1.5B & 28 & generation & template & +.006 & +.006 & identical curves \\
+FEVER/Qwen-3B & 28 & generation & negation & +.060 & -.030 & target larger \\
+FEVER/Qwen-7B & 28 & generation & negation & +.250 & +.126 & confound active \\
+FEVER/Llama-8B & 28 & generation & negation & +.539 & +.299 & confound active \\
+FEVER/Llama-8B & 32 & generation & negation & +.706 & +.704 & non-specific \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Forced-choice effects at $\alpha=2$.} Deltas are changes in
+target accuracy from the unsteered baseline under target and matched-norm
+confound directions. Random-direction distributions and all intermediate
+strengths are retained in the result JSON.}
+\label{tab:supp-steering}
+\end{table}
+
+TruthfulQA supplies the clearest warning: the target and template directions
+are collinear and have identical curves. FEVER ranges from a more target-specific
+Qwen-3B row to nearly identical target and negation effects for Llama L32. Thus
+the interventions demonstrate behaviorally active linear directions only under
+the forced true/false endpoint.
+
+\subsection{Environment-Coverage Repair}
+
+The repair follow-up freezes four representative probes and compares training on
+the original template, one additional template, and all three templates. The
+ten-seed size-matched audit holds the training count fixed by semantic item; all
+variants of a selected item remain together. Evaluation stays on the two shifted
+templates, and paired intervals resample semantic claims.
+
+\begin{table}[!htbp]
+\centering
+\small
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}llrrl@{}}
+\toprule
+Model/configuration & Training & Fact-check & Verification & Marginal-TV \\
+\midrule
+Qwen L28 Ridge-1 & original only & .543 & .547 & .408 / -- \\
+                    & all three & .817 & .782 & .008 / .008 \\
+Qwen L28 Ridge-1000 & original only & .788 & .735 & -- / .199 \\
+                       & all three & .834 & .820 & .023 / .014 \\
+Llama L28 Logistic-.01 & original only & .780 & .741 & .190 / .126 \\
+                         & all three & .847 & .817 & .026 / .023 \\
+Llama L14 Logistic-.01 & original only & .846 & .814 & .083 / .152 \\
+                         & all three & .854 & .846 & .019 / .016 \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Covering all declared prompt environments repairs the
+single-split failures.} Entries are accuracy and marginal-TV on the two shifted
+templates. A dash marks a summary value not used in the corresponding comparison.}
+\label{tab:supp-coverage-repair}
+\end{table}
+
+For Qwen Ridge-1, all-three training improves fact-check by 0.273
+([0.240,0.306]) and verification by 0.236 ([0.203,0.268]). For Llama L14,
+the fact-check change is only 0.008 (interval crosses zero), whereas verification
+improves by 0.031 ([0.011,0.052]). Size-matched partial augmentation remains
+worse than all-three training on the omitted template. The result supports an
+environment-coverage repair on this single split; it is not a nested proof that
+more templates always improve robustness.
