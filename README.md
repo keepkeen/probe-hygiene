@@ -7,7 +7,7 @@ Northeastern University, Shenyang, China
 
 **AAAI 2027 (Main Technical Track)**
 
-[[Paper (arXiv)](https://arxiv.org/abs/TO-BE-FILLED)] ·
+[[Paper (arXiv)](https://arxiv.org/abs/2612.16903)] ·
 [[Supplementary material](paper/supplementary.pdf)] ·
 [[Reproduce in minutes](#reproduce-the-paper-cpu-minutes)] ·
 [[Citation](#citation)]
